@@ -68,6 +68,7 @@
     "./tooltip.css": "./dist/css/tooltip.css",
     "./preview-card.css": "./dist/css/preview-card.css",
     "./dialog.css": "./dist/css/dialog.css",
+    "./command-dialog.css": "./dist/css/command-dialog.css",
     "./alert-dialog.css": "./dist/css/alert-dialog.css",
     "./sheet.css": "./dist/css/sheet.css",
     "./drawer.css": "./dist/css/drawer.css",
@@ -240,6 +241,10 @@
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js"
+    },
+    "./command-dialog": {
+      "types": "./dist/command-dialog.d.ts",
+      "import": "./dist/command-dialog.js"
     },
     "./alert-dialog": {
       "types": "./dist/alert-dialog.d.ts",

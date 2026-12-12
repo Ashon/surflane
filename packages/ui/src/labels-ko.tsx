@@ -157,6 +157,19 @@ export const koLabels: SurflaneLabels = {
     left: '왼쪽 화살표',
     right: '오른쪽 화살표',
   },
+  commandDialog: {
+    trigger: '검색',
+    search: '검색',
+    placeholder: '',
+    results: (count) => `결과 ${count.toLocaleString('ko-KR')}개`,
+    resultCount: '결과 수',
+    resultList: '결과',
+    empty: '결과가 없습니다.',
+    close: '닫기',
+    choose: '선택',
+    open: '열기',
+    dismiss: '닫기',
+  },
   logStream: {
     search: '로그 검색',
     matches: (count) =>

@@ -1,4 +1,3 @@
-import type { KbdLabels } from '@surflane/ui'
 import type { Locale } from '../../i18n'
 
 const en = {
@@ -20,12 +19,10 @@ const en = {
   results: (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`,
   commandResults: 'Command results',
   noResults: 'No results. Try a shorter name or another category.',
-  pagesAndActions: 'Pages and actions',
   planned: 'Planned',
   keyChoose: 'Choose',
   keyOpen: 'Open',
   keyClose: 'Close',
-  keyLabels: {} as Partial<KbdLabels>,
   commandResult: 'Command result',
 }
 export const text: Record<Locale, typeof en> = {
@@ -50,12 +47,10 @@ export const text: Record<Locale, typeof en> = {
     results: (n: number) => `${n}개 결과`,
     commandResults: '명령 결과',
     noResults: '결과가 없습니다. 더 짧은 이름이나 다른 카테고리를 시도하세요.',
-    pagesAndActions: '페이지 및 액션',
     planned: '계획됨',
     keyChoose: '선택',
     keyOpen: '열기',
     keyClose: '닫기',
-    keyLabels: { up: '위쪽 화살표', down: '아래쪽 화살표' },
     commandResult: '명령 결과',
   },
 }

@@ -206,6 +206,11 @@ try {
     /<kbd class="surf-kbd"><kbd>Ctrl<\/kbd>\+<kbd>K<\/kbd><\/kbd>/,
     'Kbd writes the Ctrl form on the server',
   )
+  assert.match(
+    html,
+    /aria-keyshortcuts="Control\+K Meta\+K"[^>]*>Go to berth/,
+    'CommandDialog names both forms of its shortcut on the server',
+  )
   const pui = [...classes].filter((name) => name.startsWith('surf-'))
   console.log(
     `SSR: ${Buffer.byteLength(html)} bytes HTML, ${pui.length} distinct surf- classes`,

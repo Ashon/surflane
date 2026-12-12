@@ -76,6 +76,7 @@ export const exampleGroups = {
   tree: ['tree'],
   logStream: ['log-stream'],
   splitPane: ['split-pane'],
+  commandDialog: ['command-dialog'],
   commandSearch: ['command-search'],
   asyncJob: ['async-job'],
   errorRecovery: ['error-recovery'],

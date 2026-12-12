@@ -15,6 +15,7 @@
 @import './menu.css';
 @import './scroll-area.css';
 @import './dialog.css';
+@import './command-dialog.css';
 @import './panel.css';
 @import './drawer.css';
 @import './alert-dialog.css';

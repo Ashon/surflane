@@ -2387,18 +2387,6 @@ body,
   }
 }
 
-.command-search-results {
-  block-size: min(360px, 40dvh);
-  min-block-size: 0;
-}
-.command-search-body {
-  display: grid;
-  gap: var(--surf-space-3);
-}
-.command-search-body > p {
-  margin: 0;
-}
-
 .catalog-example-frame[data-kind='pattern'] {
   min-inline-size: 0;
   padding: var(--surf-space-6);

@@ -326,6 +326,7 @@ console.log(
 const hookClasses = new Set([
   'surf-code-copy',
   'surf-combobox-section',
+  'surf-command-dialog',
   'surf-date-range-picker',
   'surf-page-header-breadcrumb',
   'surf-preview-trigger',
@@ -415,6 +416,7 @@ const internalModules = [
   'table-sticky',
   'chart-shared',
   'time-axis',
+  'shortcut',
   'app-shell-context',
   'app-shell-menu-trigger',
   'app-shell-menu-sheet',

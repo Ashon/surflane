@@ -43,6 +43,7 @@ const client = [
   'heatmap',
   'log-stream',
   'split-pane',
+  'command-dialog',
   'theme-switch',
 ]
 

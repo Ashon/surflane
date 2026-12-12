@@ -461,6 +461,20 @@ export {
   type KbdProps,
 } from './kbd.js'
 export {
+  useShortcut,
+  matchesShortcut,
+  type Shortcut,
+  type ShortcutOptions,
+} from './shortcut.js'
+export {
+  CommandDialog,
+  matchCommand,
+  shortcutAria,
+  type CommandDialogLabels,
+  type CommandDialogProps,
+  type CommandItem,
+} from './command-dialog.js'
+export {
   Card,
   CardRoot,
   CardHeader,

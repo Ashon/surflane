@@ -13,6 +13,7 @@ import type { DescriptionListLabels } from './description-list.js'
 import type { FileUploadLabels } from './file-upload.js'
 import type { HeatmapLabels } from './heatmap.js'
 import type { KbdLabels } from './kbd.js'
+import type { CommandDialogLabels } from './command-dialog.js'
 import type { LogStreamLabels } from './log-stream.js'
 import type { MarkdownLabels } from './markdown.js'
 import type { NumberFieldLabels } from './number-field.js'
@@ -52,6 +53,7 @@ export type SurflaneLabels = {
   fileUpload: FileUploadLabels
   heatmap: HeatmapLabels
   kbd: KbdLabels
+  commandDialog: CommandDialogLabels
   logStream: LogStreamLabels
   markdown: MarkdownLabels & { label: string }
   /** NumberField's step buttons. */

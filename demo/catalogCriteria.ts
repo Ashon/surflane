@@ -66,6 +66,9 @@ const specializedCriteria: Record<string, string[]> = {
     'ARIA tree hierarchy, expansion, selection, arrow-key navigation, virtualization, and large data sets',
     'Headless Tree / TanStack Virtual, controlled state, focus recovery, RTL, and disabled nodes',
   ],
+  'command-dialog': [
+    'Opens from its trigger and ⌘K or Ctrl+K but not while typing, composing or behind a modal, a read result count, grouped and disabled results, and onSelect after focus returns',
+  ],
   'log-stream': [
     'A named log region that is not live, levels in words beside their dots, follow that pauses on scroll with a count of new lines, search with marked matches, wrapping, line copy, and virtualization past 10,000 lines',
   ],

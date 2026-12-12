@@ -195,6 +195,13 @@ const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
     0,
   ],
   [
+    'command-dialog',
+    'Command dialog',
+    'Overlays',
+    'Searches pages and actions from a shortcut, and runs the one chosen.',
+    2,
+  ],
+  [
     'alert-dialog',
     'Alert Dialog',
     'Overlays',
@@ -557,6 +564,7 @@ const nonBase = new Set([
   'tree',
   'log-stream',
   'split-pane',
+  'command-dialog',
   'line-chart',
   'area-chart',
   'bar-chart',
@@ -612,13 +620,15 @@ export const components: CatalogItem[] = definitions.map(
                       ? 'Headless Tree / TanStack Virtual composition'
                       : id === 'log-stream'
                         ? 'TanStack Virtual composition'
-                        : id === 'file-upload'
-                          ? 'Native file input / Base UI Field composition'
-                          : specialized.has(id)
-                            ? 'Library evaluation / product composition'
-                            : nonBase.has(id)
-                              ? 'Semantic HTML / product composition'
-                              : 'Base UI',
+                        : id === 'command-dialog'
+                          ? 'Base UI Dialog / Combobox composition'
+                          : id === 'file-upload'
+                            ? 'Native file input / Base UI Field composition'
+                            : specialized.has(id)
+                              ? 'Library evaluation / product composition'
+                              : nonBase.has(id)
+                                ? 'Semantic HTML / product composition'
+                                : 'Base UI',
     upstream: nonBase.has(id) ? undefined : base + id,
   }),
 )

@@ -20,6 +20,10 @@ const views: Record<ExampleGroup, ComponentType<ExampleProps>> = {
   tree: lazy(() => import('./TreeExample'), 'TreeExample'),
   logStream: lazy(() => import('./LogStreamExample'), 'LogStreamExample'),
   splitPane: lazy(() => import('./SplitPaneExample'), 'SplitPaneExample'),
+  commandDialog: lazy(
+    () => import('./CommandDialogExample'),
+    'CommandDialogExample',
+  ),
   commandSearch: lazy(
     () => import('./CommandSearchExample'),
     'CommandSearchExample',
