@@ -75,6 +75,8 @@
 @import './bar-list.css';
 @import './proportion-bar.css';
 @import './diverging-bar.css';
+@import './state-timeline.css';
+@import './heatmap.css';
 @import './dashboard.css';
 @import './inline-message.css';
 @import './syntax-highlighter.css';

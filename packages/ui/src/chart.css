@@ -6,6 +6,7 @@
 @import './button.css';
 @import './popover.css';
 @import './table.css';
+@import './chart-table.css';
 
 @layer surflane.components {
   .surf-chart {
@@ -320,30 +321,12 @@
   .surf-chart-empty p {
     margin: 0;
   }
-  .surf-chart-table {
-    min-width: 0;
-  }
-  .surf-chart-table summary {
-    width: fit-content;
-    cursor: pointer;
-    color: var(--surf-ink);
-    padding-block: var(--surf-ui-density-row-padding, var(--surf-space-2));
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   /* A compact chart's disclosure takes the caption role, and the row padding above
      and below: 26px, as compact as its table and still over the 24px target floor. */
   .surf-chart[data-density='compact'] .surf-chart-table summary {
     font-size: var(--surf-type-caption-size);
     line-height: var(--surf-type-caption-leading);
     letter-spacing: var(--surf-type-caption-tracking);
-  }
-  .surf-chart-table .surf-scroll-root {
-    margin-top: var(--surf-space-2);
-  }
-  /* The data table scrolls inside a bounded region, so long series stay compact. */
-  .surf-chart-table .surf-scroll-viewport {
-    max-block-size: 320px;
   }
   /* At the default density a chart's own words wait for use, so the data leads:
      the keyboard help shows while keyboard focus is inside the chart, and the readout keeps

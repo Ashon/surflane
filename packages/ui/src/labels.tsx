@@ -11,11 +11,13 @@ import type { DashboardPanelLabels } from './dashboard.js'
 import type { DataStateLabels } from './data-state.js'
 import type { DescriptionListLabels } from './description-list.js'
 import type { FileUploadLabels } from './file-upload.js'
+import type { HeatmapLabels } from './heatmap.js'
 import type { KbdLabels } from './kbd.js'
 import type { MarkdownLabels } from './markdown.js'
 import type { NumberFieldLabels } from './number-field.js'
 import type { PaginationLabels } from './pagination.js'
 import type { SelectMultipleLabels } from './select.js'
+import type { StateTimelineLabels } from './state-timeline.js'
 import type { ThemeSwitchLabels } from './theme-switch.js'
 import type { TimeRangePickerLabels } from './time-range-picker.js'
 import type { TreeLabels } from './tree.js'
@@ -47,6 +49,7 @@ export type SurflaneLabels = {
   /** Dialog and AlertDialog. */
   dialog: { close: string; focusBoundary: string }
   fileUpload: FileUploadLabels
+  heatmap: HeatmapLabels
   kbd: KbdLabels
   markdown: MarkdownLabels & { label: string }
   /** NumberField's step buttons. */
@@ -57,6 +60,7 @@ export type SurflaneLabels = {
   scatterChart: ScatterChartLabels
   /** Select with multiple. */
   select: SelectMultipleLabels
+  stateTimeline: StateTimelineLabels
   syntaxHighlighter: { label: string }
   themeSwitch: ThemeSwitchLabels
   timeRangePicker: TimeRangePickerLabels

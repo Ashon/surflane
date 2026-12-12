@@ -139,6 +139,14 @@ export const koLabels: SurflaneLabels = {
     size: fileSize,
     fileAction: (action, file) => `${file.name} ${action}`,
   },
+  heatmap: {
+    scale: '척도',
+    noData: '데이터 없음',
+    inspectHint:
+      '마우스를 올리거나 터치하거나 화살표 키로 칸의 값을 읽어 보세요.',
+    keyboardHelp:
+      '화살표 키로 칸 사이를 옮기고, Home과 End로 줄의 양 끝으로 갑니다.',
+  },
   kbd: {
     command: 'Command',
     control: 'Control',
@@ -169,6 +177,21 @@ export const koLabels: SurflaneLabels = {
   },
   panel: { close: '패널 닫기', focusBoundary: '패널 탐색 계속' },
   select: { all: '전체', none: '없음', count: (count) => `${count}개 선택` },
+  stateTimeline: {
+    states: '상태',
+    time: '시각',
+    keyboardHelp:
+      '위아래 화살표로 줄 사이를 옮기고, 왼쪽/오른쪽 화살표로 그 줄의 상태를 차례로 살펴보세요.',
+    inspectHint: '마우스를 올리거나 터치하거나 화살표 키로 상태를 살펴보세요.',
+    values: (title) => `${title} 구간`,
+    viewTable: '데이터 표로 보기',
+    table: (title) => `${title} 데이터 표`,
+    row: '줄',
+    state: '상태',
+    from: '시작',
+    to: '끝',
+    duration: '길이',
+  },
   syntaxHighlighter: { label: '강조된 소스' },
   themeSwitch: {
     label: '테마',

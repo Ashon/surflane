@@ -543,6 +543,21 @@ export {
 } from './proportion-bar.js'
 export { DivergingBar, type DivergingBarProps } from './diverging-bar.js'
 export {
+  StateTimeline,
+  type StateTimelineProps,
+  type StateTimelineRow,
+  type StateTimelineSegment,
+  type StateTimelineState,
+  type StateTimelineLabels,
+} from './state-timeline.js'
+export {
+  Heatmap,
+  type HeatmapProps,
+  type HeatmapRow,
+  type HeatmapColumn,
+  type HeatmapLabels,
+} from './heatmap.js'
+export {
   Dashboard,
   DashboardRoot,
   DashboardPanel,

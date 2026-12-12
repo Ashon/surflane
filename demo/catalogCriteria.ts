@@ -99,6 +99,12 @@ const specializedCriteria: Record<string, string[]> = {
   'diverging-bar': [
     'A named image that states the value, one scale for bars side by side, and a fill that grows from the logical start right to left',
   ],
+  'state-timeline': [
+    'A legend that names every state, gaps for times without data, a keyboard readout of each span with its length, and a data table',
+  ],
+  heatmap: [
+    'A real table whose cells read their row, column and value, one hue from light to strong, missing cells apart from zero, and the scale written at both ends',
+  ],
   banner: [
     'Spans the app shell above everything else, names its state in words, announces changes politely, and moves focus on when dismissed',
   ],

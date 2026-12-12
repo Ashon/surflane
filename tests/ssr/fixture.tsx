@@ -92,6 +92,8 @@ import { BarChart, LineChart, type ChartDatum } from '@surflane/ui/chart'
 import { ScatterChart } from '@surflane/ui/scatter-chart'
 import { BarList } from '@surflane/ui/bar-list'
 import { DivergingBar } from '@surflane/ui/diverging-bar'
+import { StateTimeline } from '@surflane/ui/state-timeline'
+import { Heatmap } from '@surflane/ui/heatmap'
 import { ProportionBar } from '@surflane/ui/proportion-bar'
 import { Dashboard } from '@surflane/ui/dashboard'
 import { Sparkline } from '@surflane/ui/sparkline'
@@ -1190,6 +1192,49 @@ export function Monitoring() {
                 label='Berths, 4 containers under plan'
               />
             </Stack>
+          </Dashboard.Panel>
+          <Dashboard.Panel title='Cranes'>
+            <StateTimeline
+              title='Crane status'
+              timeZone='UTC'
+              locale='en-US'
+              rows={[
+                {
+                  id: 'c1',
+                  label: 'Crane 1',
+                  segments: [
+                    {
+                      from: Date.UTC(2026, 9, 17, 6),
+                      to: Date.UTC(2026, 9, 17, 9),
+                      state: 'up',
+                    },
+                    {
+                      from: Date.UTC(2026, 9, 17, 9),
+                      to: Date.UTC(2026, 9, 17, 10),
+                      state: 'down',
+                    },
+                  ],
+                },
+              ]}
+              states={{
+                up: { label: 'Working', tone: 'success' },
+                down: { label: 'Stopped', tone: 'danger' },
+              }}
+            />
+          </Dashboard.Panel>
+          <Dashboard.Panel title='Moves by shift'>
+            <Heatmap
+              title='Moves by shift'
+              locale='en-US'
+              columns={[
+                { id: 'day', label: 'Day' },
+                { id: 'night', label: 'Night' },
+              ]}
+              rows={[
+                { id: 'north', label: 'North pier', values: [42, 18] },
+                { id: 'south', label: 'South pier', values: [35, null] },
+              ]}
+            />
           </Dashboard.Panel>
           <Dashboard.Panel
             title='Fuel on hand'

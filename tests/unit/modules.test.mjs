@@ -39,6 +39,8 @@ const client = [
   'dashboard',
   'time-range-picker',
   'scatter-chart',
+  'state-timeline',
+  'heatmap',
   'theme-switch',
 ]
 

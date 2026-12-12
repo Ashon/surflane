@@ -1053,6 +1053,22 @@ test('the data table disclosure is a full target on a phone, compact or not', as
   expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44)
 })
 
+test('after inspecting from the keyboard, a click on the data table summary opens it: the help that hides moves nothing above it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
+  const figure = page.locator('figure.surf-chart')
+  await figure.getByRole('application').first().focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(figure.locator('.surf-chart-help')).toHaveCSS(
+    'clip-path',
+    'none',
+  )
+  await figure.locator('.surf-chart-table summary').click()
+  await expect(figure.locator('.surf-chart-table')).toHaveAttribute('open', '')
+})
+
 test('emphasis keeps a series in color over the rest in context gray, and a legend entry lifts or solos its own', async ({
   page,
 }) => {

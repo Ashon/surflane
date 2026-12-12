@@ -22,84 +22,9 @@ export const stageLabels: Record<Stage, string> = {
   planned: 'Planned',
 }
 const base = 'https://base-ui.com/react/components/'
-const ready = new Set([
-  'syntax-highlighter',
-  'markdown',
-  'line-chart',
-  'area-chart',
-  'bar-chart',
-  'scatter-chart',
-  'date-picker',
-  'time-range-picker',
-  'tree',
-  'file-upload',
-  'toast',
-  'otp-field',
-  'navigation-menu',
-  'context-menu',
-  'preview-card',
-  'toggle',
-  'toggle-group',
-  'segmented-control',
-  'theme-switch',
-  'toolbar',
-  'menubar',
-  'autocomplete',
-  'slider',
-  'combobox',
-  'number-field',
-  'card',
-  'code',
-  'pagination',
-  'bottom-navigation',
-  'table',
-  'list',
-  'stat',
-  'description-list',
-  'timeline',
-  'sparkline',
-  'bar-list',
-  'proportion-bar',
-  'diverging-bar',
-  'inline-message',
-  'banner',
-  'empty-state',
-  'progress',
-  'meter',
-  'spinner',
-  'skeleton',
-  'data-state',
-  'tabs',
-  'accordion',
-  'collapsible',
-  'avatar',
-  'badge',
-  'kbd',
-  'separator',
-  'link',
-  'breadcrumbs',
-  'field',
-  'fieldset',
-  'form',
-  'textarea',
-  'checkbox',
-  'checkbox-group',
-  'radio-group',
-  'switch',
-  'button',
-  'input',
-  'select',
-  'native-select',
-  'popover',
-  'menu',
-  'tooltip',
-  'dialog',
-  'alert-dialog',
-  'sheet',
-  'drawer',
-  'scroll-area',
-])
-const raw = new Set<string>()
+// Components the catalog shows before they are finished: a bare wrapper (primitive)
+// or a page ahead of its component (planned). Every other definition is available.
+const unfinished: Record<string, Exclude<Stage, 'available'>> = {}
 const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
   ['button', 'Button', 'Actions', 'Runs an action with a clear label.', 0],
   ['input', 'Input', 'Forms', 'Accepts short text and identifiers.', 0],
@@ -502,6 +427,20 @@ const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
     2,
   ],
   [
+    'state-timeline',
+    'State timeline',
+    'Charts',
+    "Draws each row's states over time as a band, such as hosts up, degraded and down.",
+    2,
+  ],
+  [
+    'heatmap',
+    'Heatmap',
+    'Charts',
+    'Steps one measure over two dimensions, such as requests by weekday and hour, on one hue.',
+    2,
+  ],
+  [
     'scroll-area',
     'Scroll Area',
     'Structure',
@@ -599,6 +538,8 @@ const nonBase = new Set([
   'bar-list',
   'proportion-bar',
   'diverging-bar',
+  'state-timeline',
+  'heatmap',
   'tree',
   'line-chart',
   'area-chart',
@@ -623,7 +564,7 @@ const specialized = new Set([
   'scatter-chart',
 ])
 // The registry's Charts group is the one component group with its own section: the
-// eight chart pages read at /charts, so the group name is what puts them there.
+// chart pages read at /charts, so the group name is what puts them there.
 const chartGroup = 'Charts'
 export const components: CatalogItem[] = definitions.map(
   ([id, name, group, summary, phase]) => ({
@@ -634,7 +575,7 @@ export const components: CatalogItem[] = definitions.map(
     phase,
     kind: 'component',
     section: group === chartGroup ? 'charts' : undefined,
-    stage: ready.has(id) ? 'available' : raw.has(id) ? 'primitive' : 'planned',
+    stage: unfinished[id] ?? 'available',
     basis:
       id === 'syntax-highlighter'
         ? 'Shiki TextMate composition'

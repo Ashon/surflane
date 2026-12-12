@@ -1,0 +1,238 @@
+/* State timeline, with the styles of what it renders. */
+@layer surflane.tokens, surflane.themes, surflane.base, surflane.components,
+  surflane.sizes;
+@import './base.css';
+@import './sizing.css';
+@import './chart-table.css';
+
+@layer surflane.components {
+  .surf-state-timeline {
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--surf-ui-density-inset, var(--surf-space-3));
+    color: var(--surf-ink);
+    font-size: var(--surf-type-body-size);
+    line-height: var(--surf-type-body-leading);
+  }
+  .surf-state-timeline-caption strong {
+    font-weight: var(--surf-weight-medium);
+    font-size: var(--surf-type-subsection-size);
+    line-height: var(--surf-type-subsection-leading);
+  }
+  .surf-state-timeline-caption p {
+    margin: var(--surf-space-2) 0 0;
+    color: var(--surf-ink-muted);
+  }
+  /* The legend names every state with its mark, so a band is never read by color
+     alone. */
+  .surf-state-timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--surf-space-1) var(--surf-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--surf-ink-body);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+  }
+  .surf-state-timeline-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--surf-space-2);
+  }
+  .surf-state-timeline-swatch {
+    inline-size: var(--surf-space-3);
+    block-size: var(--surf-space-2);
+    border-radius: 1px;
+  }
+  /* The row names in their own column, the bands beside them on one time axis. */
+  .surf-state-timeline-rows {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: var(--surf-space-1) var(--surf-space-3);
+    align-items: center;
+  }
+  .surf-state-timeline-row {
+    display: contents;
+  }
+  .surf-state-timeline-label {
+    max-inline-size: 12rem;
+    overflow: hidden;
+    color: var(--surf-ink-body);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .surf-state-timeline-track {
+    position: relative;
+    block-size: var(--surf-space-4);
+    border-radius: 1px;
+    background: var(--surf-recessed);
+  }
+  /* A band fills its span with its status's mark. Its ends give a pixel each to the
+     track, so two states that meet keep a seam between them. */
+  .surf-state-timeline-segment {
+    position: absolute;
+    inset-block: 0;
+    box-sizing: border-box;
+    min-inline-size: calc(var(--surf-space-1) / 2);
+    border-inline: 1px solid transparent;
+    background-clip: padding-box;
+  }
+  .surf-state-timeline-segment,
+  .surf-state-timeline-swatch {
+    background-color: var(--surf-status-neutral-mark);
+  }
+  .surf-state-timeline-segment[data-tone='success'],
+  .surf-state-timeline-swatch[data-tone='success'] {
+    background-color: var(--surf-status-success-mark);
+  }
+  .surf-state-timeline-segment[data-tone='caution'],
+  .surf-state-timeline-swatch[data-tone='caution'] {
+    background-color: var(--surf-status-caution-mark);
+  }
+  .surf-state-timeline-segment[data-tone='danger'],
+  .surf-state-timeline-swatch[data-tone='danger'] {
+    background-color: var(--surf-status-danger-mark);
+  }
+  .surf-state-timeline-segment[data-tone='info'],
+  .surf-state-timeline-swatch[data-tone='info'] {
+    background-color: var(--surf-status-info-mark);
+  }
+  .surf-state-timeline-segment[data-tone='progress'],
+  .surf-state-timeline-swatch[data-tone='progress'] {
+    background-color: var(--surf-status-progress-mark);
+  }
+  /* The inspected band is ringed in ink, outside it, so its color stays whole. */
+  .surf-state-timeline-segment[data-active] {
+    z-index: 1;
+    outline: var(--surf-focus-ring-width) solid var(--surf-ink);
+    outline-offset: 1px;
+  }
+  .surf-state-timeline-axis,
+  .surf-state-timeline-x-label {
+    grid-column: 2;
+  }
+  /* The tick names hang in one line of caption text: the strut gives the axis its
+     height. */
+  .surf-state-timeline-axis {
+    position: relative;
+    color: var(--surf-ink-muted);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    font-variant-numeric: tabular-nums;
+  }
+  .surf-state-timeline-axis > span {
+    position: absolute;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .surf-state-timeline-axis > span:dir(rtl) {
+    translate: 50% 0;
+  }
+  .surf-state-timeline-axis::before {
+    content: '\200b';
+  }
+  /* The first and last names keep inside the track's ends. */
+  .surf-state-timeline-axis > span[data-edge='start'] {
+    translate: 0 0;
+  }
+  .surf-state-timeline-axis > span[data-edge='end'] {
+    translate: -100% 0;
+  }
+  .surf-state-timeline-axis > span[data-edge='end']:dir(rtl) {
+    translate: 100% 0;
+  }
+  .surf-state-timeline-x-label {
+    color: var(--surf-ink-muted);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    text-align: center;
+  }
+  /* The time under the pointer or the inspected band, drawn through every row and
+     across the gaps between them. */
+  .surf-state-timeline-cursor {
+    position: absolute;
+    z-index: 2;
+    inset-block: calc(var(--surf-space-1) / -2);
+    inline-size: 1px;
+    background: var(--surf-ink-muted);
+    pointer-events: none;
+  }
+  .surf-state-timeline-plot {
+    border-radius: var(--surf-radius-sm);
+    outline-offset: var(--surf-focus-ring-offset);
+  }
+  .surf-state-timeline-plot:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+  }
+  .surf-state-timeline-help,
+  .surf-state-timeline-readout {
+    margin: 0;
+    color: var(--surf-ink-muted);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+  }
+  .surf-state-timeline-readout[data-active] {
+    color: var(--surf-ink-body);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The keyboard help shows while keyboard focus is in the timeline; until then it
+     is for assistive technology, as a chart's is. */
+  .surf-state-timeline:not(:has(:focus-visible)) .surf-state-timeline-help {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* In a narrow region the row names sit over their bands. */
+  @container surf-region (width < 30rem) {
+    .surf-state-timeline-rows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .surf-state-timeline-axis,
+    .surf-state-timeline-x-label {
+      grid-column: 1;
+    }
+    .surf-state-timeline-label {
+      max-inline-size: none;
+    }
+  }
+  /* Forced colors keep the states apart with system colors, still named in the
+     legend. */
+  @media (forced-colors: active) {
+    .surf-state-timeline-track {
+      outline: 1px solid CanvasText;
+    }
+    .surf-state-timeline-segment,
+    .surf-state-timeline-swatch {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+    :is(.surf-state-timeline-segment, .surf-state-timeline-swatch):is(
+      [data-tone='success'],
+      [data-tone='progress'],
+      [data-tone='info']
+    ) {
+      background-color: CanvasText;
+    }
+    :is(
+      .surf-state-timeline-segment,
+      .surf-state-timeline-swatch
+    )[data-tone='caution'] {
+      background-color: Highlight;
+    }
+    :is(
+      .surf-state-timeline-segment,
+      .surf-state-timeline-swatch
+    )[data-tone='danger'] {
+      background-color: Mark;
+    }
+  }
+}

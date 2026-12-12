@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "eb7d6372462fbd8d5b3f8d526ed505c88a5f4937f6886bdcfd48d883b7a4588e",
+  "sourceHash": "e60e9fbf1fb6659885e1b5890ed60b90438ebfdbc0c1aaf5ceaf627d6dc20f9b",
   "sources": [
     "tokens.css",
     "foundation-tokens.css",
@@ -1046,6 +1046,56 @@
         }
       ],
       "aliases": []
+    },
+    {
+      "name": "--surf-chart-scale-high",
+      "category": "Color",
+      "tier": "component",
+      "type": "value",
+      "description": "A sequential scale's highest value: the accent bright on a dark theme, deep on a light one",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "var(--surf-chart-accent)",
+          "file": "tokens.css",
+          "line": 1030
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(from var(--surf-brand) 0.42 min(c, 0.1) h)",
+          "file": "tokens.css",
+          "line": 1034
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(from var(--surf-brand) 0.42 min(c, 0.1) h)",
+          "file": "tokens.css",
+          "line": 1038
+        }
+      ],
+      "aliases": [
+        "--surf-chart-accent",
+        "--surf-brand"
+      ]
+    },
+    {
+      "name": "--surf-chart-scale-low",
+      "category": "Color",
+      "tier": "component",
+      "type": "value",
+      "description": "A sequential scale's lowest value: the chart accent faint on the canvas",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "color-mix(in oklab, var(--surf-chart-accent) 14%, var(--surf-canvas))",
+          "file": "tokens.css",
+          "line": 1025
+        }
+      ],
+      "aliases": [
+        "--surf-chart-accent",
+        "--surf-canvas"
+      ]
     },
     {
       "name": "--surf-chart-series-1",
@@ -6645,7 +6695,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-plain)",
           "file": "tokens.css",
-          "line": 1029
+          "line": 1054
         }
       ],
       "aliases": [
@@ -6663,19 +6713,19 @@
           "context": ":root",
           "value": "oklch(0.7 0.012 250)",
           "file": "tokens.css",
-          "line": 1023
+          "line": 1048
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.47 0.012 250)",
           "file": "tokens.css",
-          "line": 1034
+          "line": 1059
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.47 0.012 250)",
           "file": "tokens.css",
-          "line": 1042
+          "line": 1067
         }
       ],
       "aliases": []
@@ -6691,19 +6741,19 @@
           "context": ":root",
           "value": "oklch(0.81 0.075 245)",
           "file": "tokens.css",
-          "line": 1027
+          "line": 1052
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.44 0.075 245)",
           "file": "tokens.css",
-          "line": 1038
+          "line": 1063
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.44 0.075 245)",
           "file": "tokens.css",
-          "line": 1046
+          "line": 1071
         }
       ],
       "aliases": []
@@ -6719,19 +6769,19 @@
           "context": ":root",
           "value": "oklch(0.78 0.08 295)",
           "file": "tokens.css",
-          "line": 1024
+          "line": 1049
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.08 295)",
           "file": "tokens.css",
-          "line": 1035
+          "line": 1060
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.08 295)",
           "file": "tokens.css",
-          "line": 1043
+          "line": 1068
         }
       ],
       "aliases": []
@@ -6747,19 +6797,19 @@
           "context": ":root",
           "value": "oklch(0.82 0.075 80)",
           "file": "tokens.css",
-          "line": 1026
+          "line": 1051
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.075 80)",
           "file": "tokens.css",
-          "line": 1037
+          "line": 1062
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.075 80)",
           "file": "tokens.css",
-          "line": 1045
+          "line": 1070
         }
       ],
       "aliases": []
@@ -6775,7 +6825,7 @@
           "context": ":root",
           "value": "var(--surf-ink-body)",
           "file": "tokens.css",
-          "line": 1022
+          "line": 1047
         }
       ],
       "aliases": [
@@ -6793,7 +6843,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-comment)",
           "file": "tokens.css",
-          "line": 1030
+          "line": 1055
         }
       ],
       "aliases": [
@@ -6811,19 +6861,19 @@
           "context": ":root",
           "value": "oklch(0.8 0.065 150)",
           "file": "tokens.css",
-          "line": 1025
+          "line": 1050
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.065 150)",
           "file": "tokens.css",
-          "line": 1036
+          "line": 1061
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.065 150)",
           "file": "tokens.css",
-          "line": 1044
+          "line": 1069
         }
       ],
       "aliases": []
@@ -6839,7 +6889,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-function)",
           "file": "tokens.css",
-          "line": 1028
+          "line": 1053
         }
       ],
       "aliases": [

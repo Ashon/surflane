@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "While the chart's room keeps changing, as while a sidebar slides, the plot holds the width it was drawn at, clipped to the chart, and redraws once the room settles.",
   ],
   anatomy:
-    'figure → figcaption(title + summary) + legend (groups, references) + named axes + focusable plot (Recharts ScatterChart) + persistent inline value readout + details → Table.Container → table of every point',
+    'figure → figcaption(title + summary) + legend (groups, references) + named axes + focusable plot (Recharts ScatterChart) + persistent inline value readout + details → Table.Container → table of every point + keyboard help, shown while keyboard focus is in the chart',
   tokens: [
     '--surf-chart-series-1',
     '--surf-chart-category-1',

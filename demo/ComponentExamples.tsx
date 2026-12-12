@@ -43,6 +43,7 @@ const views: Record<ExampleGroup, ComponentType<ExampleProps>> = {
   ),
   dashboard: lazy(() => import('./DashboardExample'), 'DashboardExample'),
   filterBar: lazy(() => import('./FilterBarExample'), 'FilterBarExample'),
+  monitoring: lazy(() => import('./MonitoringExamples'), 'MonitoringExample'),
   pageHeader: lazy(() => import('./PageHeaderExample'), 'PageHeaderExample'),
   basic: lazy(() => import('./BasicExamples'), 'BasicExample'),
   forms: lazy(() => import('./FormExamples'), 'FormExample'),

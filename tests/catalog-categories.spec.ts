@@ -57,7 +57,7 @@ test('the charts index holds every chart page and the component index holds none
     await expect(
       page.locator(`.catalog-item[href="${itemHref(item)}"]`),
     ).toHaveCount(0)
-  // A chart page walks the eight charts, not the component list they left.
+  // A chart page walks the charts, not the component list they left.
   await page.goto('/charts/line-chart')
   await waitForCatalogReady(page)
   const paging = page.getByRole('navigation', { name: 'Related pages' })

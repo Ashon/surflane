@@ -96,6 +96,7 @@ export const exampleGroups = {
   timeRange: ['time-range-picker'],
   navigationMenu: ['navigation-menu'],
   bottomNavigation: ['bottom-navigation'],
+  monitoring: ['state-timeline', 'heatmap'],
   pageHeader: ['page-header'],
   filterBar: ['filter-bar'],
   dashboard: ['dashboard'],

@@ -132,6 +132,8 @@ const markers = {
     'surf-proportion',
     'surf-diverging',
     'surf-chart',
+    'surf-state-timeline',
+    'surf-heatmap',
   ],
   scopes: ['ssr-scope-outside'],
 }

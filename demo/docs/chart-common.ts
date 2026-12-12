@@ -5,7 +5,7 @@ type Marks = 'line' | 'area' | 'bar'
 // LineChart, AreaChart and BarChart are one engine: they share the keyboard, the
 // readout, the data table and most props. Each page adds what its marks read.
 export const chartAnatomy =
-  'figure → figcaption(title + summary) + legend toggle buttons + named axes + responsive Recharts ComposedChart + persistent inline value readout + details → Table.Container → full data table'
+  'figure → figcaption(title + summary) + legend toggle buttons + named axes + responsive Recharts ComposedChart + persistent inline value readout + details → Table.Container → full data table + keyboard help, shown while keyboard focus is in the chart'
 export const chartTokens = [
   '--surf-chart-line-width',
   '--surf-chart-line-quiet-ratio',

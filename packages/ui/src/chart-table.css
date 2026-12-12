@@ -1,0 +1,27 @@
+/* The data table a chart or a state timeline keeps under a disclosure. */
+@layer surflane.tokens, surflane.themes, surflane.base, surflane.components,
+  surflane.sizes;
+@import './base.css';
+@import './table.css';
+@import './scroll-area.css';
+
+@layer surflane.components {
+  .surf-chart-table {
+    min-width: 0;
+  }
+  .surf-chart-table summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--surf-ink);
+    padding-block: var(--surf-ui-density-row-padding, var(--surf-space-2));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .surf-chart-table .surf-scroll-root {
+    margin-top: var(--surf-space-2);
+  }
+  /* The data table scrolls inside a bounded region, so long series stay compact. */
+  .surf-chart-table .surf-scroll-viewport {
+    max-block-size: 320px;
+  }
+}

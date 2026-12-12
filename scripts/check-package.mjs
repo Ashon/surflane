@@ -414,6 +414,7 @@ const internalModules = [
   'table-container',
   'table-sticky',
   'chart-shared',
+  'time-axis',
   'app-shell-context',
   'app-shell-menu-trigger',
   'app-shell-menu-sheet',

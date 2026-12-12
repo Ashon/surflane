@@ -566,11 +566,6 @@ export const ScatterChart = function ScatterChart({
           </div>
         )}
       </div>
-      {plotted.length > 0 && (
-        <p className='surf-chart-help' id={`${id}-keys`}>
-          {text.keyboardHelp}
-        </p>
-      )}
       <div
         className='surf-chart-inspector'
         ref={setHost}
@@ -669,6 +664,13 @@ export const ScatterChart = function ScatterChart({
           </Table.Container>
         )}
       </details>
+      {/* Last, so that showing it while focus is in the chart moves nothing a
+          pointer is about to press, such as the data table's summary. */}
+      {plotted.length > 0 && (
+        <p className='surf-chart-help' id={`${id}-keys`}>
+          {text.keyboardHelp}
+        </p>
+      )}
     </figure>
   )
 }

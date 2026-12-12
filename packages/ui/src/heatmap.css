@@ -1,0 +1,199 @@
+/* Heatmap, with the styles of what it renders. */
+@layer surflane.tokens, surflane.themes, surflane.base, surflane.components,
+  surflane.sizes;
+@import './base.css';
+@import './sizing.css';
+
+@layer surflane.components {
+  /* One hue from faint to strong: a value's share of the scale mixes the high end
+     into the low one. Set --surf-chart-scale-low and --surf-chart-scale-high on a
+     heatmap, or anywhere above it, for another scale. */
+  .surf-heatmap {
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--surf-ui-density-inset, var(--surf-space-3));
+    color: var(--surf-ink);
+    font-size: var(--surf-type-body-size);
+    line-height: var(--surf-type-body-leading);
+  }
+  .surf-heatmap-caption strong {
+    font-weight: var(--surf-weight-medium);
+    font-size: var(--surf-type-subsection-size);
+    line-height: var(--surf-type-subsection-leading);
+  }
+  .surf-heatmap-caption p {
+    margin: var(--surf-space-2) 0 0;
+    color: var(--surf-ink-muted);
+  }
+  /* The scale reads from its lowest value to its highest across the ramp. */
+  .surf-heatmap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--surf-space-2);
+    color: var(--surf-ink-body);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    font-variant-numeric: tabular-nums;
+  }
+  .surf-heatmap-ramp {
+    inline-size: calc(var(--surf-space-4) * 6);
+    block-size: var(--surf-space-2);
+    border-radius: 1px;
+    background: linear-gradient(
+      to right in oklab,
+      var(--surf-chart-scale-low),
+      var(--surf-chart-scale-high)
+    );
+  }
+  .surf-heatmap-ramp:dir(rtl) {
+    background: linear-gradient(
+      to left in oklab,
+      var(--surf-chart-scale-low),
+      var(--surf-chart-scale-high)
+    );
+  }
+  .surf-heatmap-legend-missing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--surf-space-2);
+    margin-inline-start: var(--surf-space-2);
+  }
+  .surf-heatmap-swatch {
+    inline-size: var(--surf-space-3);
+    block-size: var(--surf-space-2);
+    border-radius: 1px;
+    background: var(--surf-recessed);
+    box-shadow: inset 0 0 0 1px var(--surf-line);
+  }
+  .surf-heatmap-frame {
+    min-width: 0;
+    overflow-x: auto;
+  }
+  /* Cells keep a 2px seam of the page between them, so neighbors of one step stay
+     two cells. */
+  .surf-heatmap-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: calc(var(--surf-space-1) / 2);
+    table-layout: fixed;
+    margin: calc(var(--surf-space-1) / -2);
+    font-variant-numeric: tabular-nums;
+  }
+  .surf-heatmap-table th {
+    padding: 0;
+    color: var(--surf-ink-muted);
+    font-weight: var(--surf-weight-regular);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    white-space: nowrap;
+  }
+  .surf-heatmap-table th[scope='row'] {
+    inline-size: 1%;
+    max-inline-size: 12rem;
+    padding-inline-end: var(--surf-space-2);
+    overflow: hidden;
+    color: var(--surf-ink-body);
+    text-align: start;
+    text-overflow: ellipsis;
+  }
+  .surf-heatmap-corner {
+    inline-size: auto;
+  }
+  /* Column names show every nth one; the rest stay for assistive technology. */
+  .surf-heatmap-table th[scope='col'] {
+    padding-block-end: var(--surf-space-1);
+    text-align: start;
+    overflow: visible;
+  }
+  .surf-heatmap-table th[scope='col']:not([data-named]) > span,
+  .surf-heatmap-table:not([data-values]) .surf-heatmap-value,
+  .surf-heatmap-table tbody td[data-missing] .surf-heatmap-value {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .surf-heatmap-table tbody td {
+    block-size: var(--surf-space-6);
+    padding: 0 var(--surf-space-1);
+    border-radius: 1px;
+    background: color-mix(
+      in oklab,
+      var(--surf-chart-scale-high) calc(var(--surf-heatmap-share, 0) * 100%),
+      var(--surf-chart-scale-low)
+    );
+    color: var(--surf-ink);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A strong cell writes its value in the canvas color: white on the deep end of a
+     light theme, dark on the bright end of a dark one. */
+  .surf-heatmap-table tbody td[data-strong] {
+    color: var(--surf-canvas);
+  }
+  /* A missing cell writes a dash where values show; its words stay for assistive
+     technology. */
+  .surf-heatmap-table[data-values] tbody td[data-missing]::after {
+    content: '–' / '';
+  }
+  .surf-heatmap-table tbody td[data-missing] {
+    background: var(--surf-recessed);
+    box-shadow: inset 0 0 0 1px var(--surf-line);
+    color: var(--surf-ink-muted);
+  }
+  /* The cell under the pointer or the keyboard is ringed in ink. */
+  .surf-heatmap-table tbody td[data-active] {
+    outline: var(--surf-focus-ring-width) solid var(--surf-ink);
+    outline-offset: 0;
+  }
+  .surf-heatmap-table tbody td:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+    outline-offset: 0;
+  }
+  .surf-heatmap-help,
+  .surf-heatmap-readout {
+    margin: 0;
+    color: var(--surf-ink-muted);
+    font-size: var(--surf-type-caption-size);
+    line-height: var(--surf-type-caption-leading);
+  }
+  .surf-heatmap-readout[data-active] {
+    color: var(--surf-ink-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .surf-heatmap:not(:has(:focus-visible)) .surf-heatmap-help {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Forced colors drop the ramp, so every cell writes its value. */
+  @media (forced-colors: active) {
+    .surf-heatmap-table tbody td:not([data-missing]) .surf-heatmap-value {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      clip-path: none;
+    }
+    .surf-heatmap-table tbody td[data-missing]::after {
+      content: '–' / '';
+    }
+    .surf-heatmap-table tbody td {
+      outline: 1px solid CanvasText;
+    }
+    .surf-heatmap-ramp {
+      display: none;
+    }
+  }
+}

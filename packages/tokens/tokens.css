@@ -1014,6 +1014,31 @@
     }
   }
 
+  /* A sequential scale: one measure on one hue, as a heatmap steps it, from the
+   * accent faint on the canvas for the lowest value to the accent at its strongest
+   * against the canvas for the highest: bright on a dark theme, deep on a light one.
+   * A value's share of the scale mixes the high end into the low one, in oklab, so
+   * no step turns through another hue on its way from the canvas's gray. */
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --surf-chart-scale-low: color-mix(
+      in oklab,
+      var(--surf-chart-accent) 14%,
+      var(--surf-canvas)
+    );
+    --surf-chart-scale-high: var(--surf-chart-accent);
+  }
+  :root[data-theme='light'],
+  [data-theme='light'] {
+    --surf-chart-scale-high: oklch(from var(--surf-brand) 0.42 min(c, 0.1) h);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']):not([data-theme='light']) {
+      --surf-chart-scale-high: oklch(from var(--surf-brand) 0.42 min(c, 0.1) h);
+    }
+  }
+
   /* Platform Quiet: structure in cool hues, values in sage/amber; neutral details.
      Every role, including comments, meets 4.5:1 on code, canvas and surface. */
   :root,

@@ -99,6 +99,8 @@
     "./bar-list.css": "./dist/css/bar-list.css",
     "./proportion-bar.css": "./dist/css/proportion-bar.css",
     "./diverging-bar.css": "./dist/css/diverging-bar.css",
+    "./state-timeline.css": "./dist/css/state-timeline.css",
+    "./heatmap.css": "./dist/css/heatmap.css",
     "./dashboard.css": "./dist/css/dashboard.css",
     "./time-range-picker.css": "./dist/css/time-range-picker.css",
     "./tree.css": "./dist/css/tree.css",
@@ -372,6 +374,14 @@
     "./diverging-bar": {
       "types": "./dist/diverging-bar.d.ts",
       "import": "./dist/diverging-bar.js"
+    },
+    "./state-timeline": {
+      "types": "./dist/state-timeline.d.ts",
+      "import": "./dist/state-timeline.js"
+    },
+    "./heatmap": {
+      "types": "./dist/heatmap.d.ts",
+      "import": "./dist/heatmap.js"
     },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",

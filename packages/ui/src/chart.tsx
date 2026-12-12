@@ -33,6 +33,19 @@ import { useComponentDensity } from './sizing.js'
 import { useLabels } from './label-context.js'
 import { withUnit } from './format.js'
 import {
+  DAY,
+  TICK_GAP,
+  type TimeUnit,
+  dateFormat,
+  textWidth,
+  timeFormatFor,
+  timeTickLabel,
+  timeTicks,
+  wallDate,
+  zoneName,
+  zonedTimeTicks,
+} from './time-axis.js'
+import {
   axisStep,
   cueAt,
   isNumber,
@@ -311,143 +324,6 @@ const toneColors = {
   caution: 'var(--surf-status-caution-fg)',
   danger: 'var(--surf-status-danger-fg)',
 } as const
-const MINUTE = 60_000,
-  HOUR = 60 * MINUTE,
-  DAY = 24 * HOUR
-type TimeUnit = 'minute' | 'hour' | 'day' | 'month' | 'year'
-const timeSteps: [TimeUnit, number, number][] = [
-  ['minute', 1, MINUTE],
-  ['minute', 5, 5 * MINUTE],
-  ['minute', 15, 15 * MINUTE],
-  ['minute', 30, 30 * MINUTE],
-  ['hour', 1, HOUR],
-  ['hour', 3, 3 * HOUR],
-  ['hour', 6, 6 * HOUR],
-  ['hour', 12, 12 * HOUR],
-  ['day', 1, DAY],
-  ['day', 2, 2 * DAY],
-  ['day', 7, 7 * DAY],
-  ['month', 1, 30 * DAY],
-  ['month', 3, 91 * DAY],
-  ['month', 6, 182 * DAY],
-  ['year', 1, 365 * DAY],
-]
-/** Ticks on round local times, such as every 6 hours or the first of each month: at
- * most six across the span, and no more than fit, so their steps stay even. */
-function timeTicks(
-  min: number,
-  max: number,
-  fits: (unit: TimeUnit, ms: number) => boolean = () => true,
-) {
-  const [unit, count] =
-    timeSteps.find(
-      ([stepUnit, , ms]) => (max - min) / ms <= 6 && fits(stepUnit, ms),
-    ) ?? timeSteps[timeSteps.length - 1]
-  const date = new Date(min)
-  date.setSeconds(0, 0)
-  if (unit === 'minute')
-    date.setMinutes(Math.floor(date.getMinutes() / count) * count)
-  else date.setMinutes(0)
-  if (unit === 'hour')
-    date.setHours(Math.floor(date.getHours() / count) * count)
-  else if (unit !== 'minute') date.setHours(0)
-  if (unit === 'month')
-    date.setMonth(Math.floor(date.getMonth() / count) * count, 1)
-  if (unit === 'year') date.setMonth(0, 1)
-  const ticks: number[] = []
-  while (date.getTime() <= max && ticks.length < 100) {
-    if (date.getTime() >= min) ticks.push(date.getTime())
-    if (unit === 'minute') date.setMinutes(date.getMinutes() + count)
-    else if (unit === 'hour') date.setHours(date.getHours() + count)
-    else if (unit === 'day') date.setDate(date.getDate() + count)
-    else if (unit === 'month') date.setMonth(date.getMonth() + count)
-    else date.setFullYear(date.getFullYear() + count)
-  }
-  return { ticks, unit }
-}
-const wallFormats = new Map<string, Intl.DateTimeFormat>()
-/** An instant's wall-clock time in a time zone, as the UTC instant with the same date
- * and time, so UTC arithmetic on it steps the zone's calendar. */
-function wallTime(ms: number, timeZone: string) {
-  let format = wallFormats.get(timeZone)
-  if (!format) {
-    format = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-    })
-    wallFormats.set(timeZone, format)
-  }
-  const field: Record<string, number> = {}
-  for (const part of format.formatToParts(ms))
-    field[part.type] = Number(part.value)
-  return (
-    Date.UTC(
-      field.year,
-      field.month - 1,
-      field.day,
-      field.hour,
-      field.minute,
-      field.second,
-    ) +
-    (((ms % 1000) + 1000) % 1000)
-  )
-}
-/** The instant a wall-clock time in a zone names; in a daylight-saving gap, the
- * moment after it. */
-function fromWallTime(wall: number, timeZone: string) {
-  const guess = wall - (wallTime(wall, timeZone) - wall)
-  return wall - (wallTime(guess, timeZone) - guess)
-}
-/** timeTicks on a named zone's calendar: the same steps, on round times there. */
-function zonedTimeTicks(
-  min: number,
-  max: number,
-  timeZone: string,
-  fits: (unit: TimeUnit, ms: number) => boolean = () => true,
-) {
-  const [unit, count] =
-    timeSteps.find(
-      ([stepUnit, , ms]) => (max - min) / ms <= 6 && fits(stepUnit, ms),
-    ) ?? timeSteps[timeSteps.length - 1]
-  const date = new Date(wallTime(min, timeZone))
-  date.setUTCSeconds(0, 0)
-  if (unit === 'minute')
-    date.setUTCMinutes(Math.floor(date.getUTCMinutes() / count) * count)
-  else date.setUTCMinutes(0)
-  if (unit === 'hour')
-    date.setUTCHours(Math.floor(date.getUTCHours() / count) * count)
-  else if (unit !== 'minute') date.setUTCHours(0)
-  if (unit === 'month')
-    date.setUTCMonth(Math.floor(date.getUTCMonth() / count) * count, 1)
-  if (unit === 'year') date.setUTCMonth(0, 1)
-  const ticks: number[] = []
-  for (let step = 0; step < 200 && ticks.length < 100; step++) {
-    const tick = fromWallTime(date.getTime(), timeZone)
-    if (tick > max) break
-    // A step into a skipped hour lands on the next one; keep it once.
-    if (tick >= min && tick !== ticks[ticks.length - 1]) ticks.push(tick)
-    if (unit === 'minute') date.setUTCMinutes(date.getUTCMinutes() + count)
-    else if (unit === 'hour') date.setUTCHours(date.getUTCHours() + count)
-    else if (unit === 'day') date.setUTCDate(date.getUTCDate() + count)
-    else if (unit === 'month') date.setUTCMonth(date.getUTCMonth() + count)
-    else date.setUTCFullYear(date.getUTCFullYear() + count)
-  }
-  return { ticks, unit }
-}
-/** The short name of a time zone in a locale, such as UTC or GMT+9. */
-function zoneName(timeZone: string, locale: string | undefined, at: number) {
-  return (
-    dateFormat(locale, { timeZone, timeZoneName: 'short' })
-      .formatToParts(at)
-      .find((part) => part.type === 'timeZoneName')?.value ?? timeZone
-  )
-}
 /** Powers of ten that span low to high, with 2 and 5 between them across one decade. */
 function logTicks(low: number, high: number) {
   const bottom = Math.floor(Math.log10(low)),
@@ -458,32 +334,6 @@ function logTicks(low: number, high: number) {
       if (power < top || factor === 1)
         ticks.push(Number((factor * 10 ** power).toPrecision(12)))
   return ticks
-}
-let measureCanvas: HTMLCanvasElement | undefined
-/** How wide a tick label draws, in the font it draws in. */
-function textWidth(text: string, font: string) {
-  measureCanvas ??= document.createElement('canvas')
-  const context = measureCanvas.getContext('2d')
-  if (!context) return text.length * 7.5
-  context.font = font
-  return context.measureText(text).width
-}
-/** The gap Recharts keeps between tick labels. */
-const TICK_GAP = 24
-// Building an Intl.DateTimeFormat costs far more than using one, and a time axis
-// tries several units on every data change; each locale and shape is built once.
-const dateFormats = new Map<string, Intl.DateTimeFormat>()
-function dateFormat(
-  locale: string | undefined,
-  options: Intl.DateTimeFormatOptions,
-) {
-  const key = `${locale ?? ''}|${JSON.stringify(options)}`
-  let format = dateFormats.get(key)
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, options)
-    dateFormats.set(key, format)
-  }
-  return format
 }
 /** The value axis and the plot's right margin: what the plot gives up of the frame. */
 const PLOT_INSET = 56 + 20
@@ -1384,17 +1234,7 @@ function ChartCore({
     if (!timeScale || !rows.length) return undefined
     const first = rows[0].time!,
       last = rows[rows.length - 1].time!
-    const formatFor = (unit: TimeUnit) =>
-      dateFormat(locale, {
-        timeZone,
-        ...(unit === 'minute' || unit === 'hour'
-          ? { hour: 'numeric', minute: '2-digit' }
-          : unit === 'day'
-            ? { month: 'short', day: 'numeric' }
-            : unit === 'month'
-              ? { month: 'short', year: 'numeric' }
-              : { year: 'numeric' }),
-      })
+    const formatFor = (unit: TimeUnit) => timeFormatFor(unit, locale, timeZone)
     // Pick the step from the plot's width and the width its labels draw at, so a
     // narrow chart steps every 2 or 3 hours instead of dropping uneven ticks.
     const plotWidth = frameWidth - PLOT_INSET
@@ -1414,20 +1254,9 @@ function ChartCore({
     const { ticks: timeAxisTicks, unit: timeUnit } = timeZone
       ? zonedTimeTicks(first, last, timeZone, fits)
       : timeTicks(first, last, fits)
-    // The date and time a zone's calendar reads, as a Date whose UTC fields hold them.
-    const wall = (ms: number) =>
-      timeZone
-        ? new Date(wallTime(ms, timeZone))
-        : new Date(ms - new Date(ms).getTimezoneOffset() * MINUTE)
+    const wall = (ms: number) => wallDate(ms, timeZone)
     // Bars sit on their time, so half an interval on each side keeps the end ones whole.
     const pad = type === 'bar' ? (interval || DAY) / 2 : 0
-    const subDay = timeUnit === 'minute' || timeUnit === 'hour'
-    const tickFormat = formatFor(timeUnit)
-    const dayFormat = dateFormat(locale, {
-      timeZone,
-      month: 'short',
-      day: 'numeric',
-    })
     // A place on the axis, such as an x reference's, at the data's own precision
     // rather than the ticks': rows hours apart name the hour, and the day too when the
     // data spans more than one; rows days apart name the day; months apart, the month.
@@ -1462,15 +1291,7 @@ function ChartCore({
       domain: [first - pad, last + pad] as [number, number],
       ticks: timeAxisTicks,
       // Within a day the ticks name hours; one at midnight names the day instead.
-      tickFormat: (value: unknown) => {
-        const date = new Date(Number(value)),
-          clock = wall(date.getTime())
-        return subDay &&
-          clock.getUTCHours() === 0 &&
-          clock.getUTCMinutes() === 0
-          ? dayFormat.format(date)
-          : tickFormat.format(date)
-      },
+      tickFormat: timeTickLabel(timeUnit, locale, timeZone),
       place: (value: number) => placeFormat.format(new Date(value)),
       // The axis says which zone its times are in when the chart was given one.
       zone: timeZone ? zoneName(timeZone, locale, first) : undefined,
@@ -2165,11 +1986,6 @@ function ChartCore({
           </div>
         )}
       </div>
-      {hasValues && (
-        <p className='surf-chart-help' id={`${id}-keys`}>
-          {text.keyboardHelp}
-        </p>
-      )}
       <div
         className='surf-chart-inspector'
         ref={setHost}
@@ -2230,6 +2046,13 @@ function ChartCore({
           </Table.Container>
         )}
       </details>
+      {/* Last, so that showing it while focus is in the chart moves nothing a
+          pointer is about to press, such as the data table's summary. */}
+      {hasValues && (
+        <p className='surf-chart-help' id={`${id}-keys`}>
+          {text.keyboardHelp}
+        </p>
+      )}
     </figure>
   )
 }

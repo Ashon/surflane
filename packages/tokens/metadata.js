@@ -157,6 +157,10 @@ export const descriptions = {
     'Buttons, badges, chips, switches and segments: half the tallest control, so pills; scales with the radius',
   '--surf-selected-edge':
     'The edge of a selected row: the focus color, faint, over --surf-selected',
+  '--surf-chart-scale-low':
+    "A sequential scale's lowest value: the chart accent faint on the canvas",
+  '--surf-chart-scale-high':
+    "A sequential scale's highest value: the accent bright on a dark theme, deep on a light one",
   '--surf-brand-mark':
     'Brand as a mark on the sheet, such as a progress fill; darker in light themes for 3:1',
   '--surf-plane':
