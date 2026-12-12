@@ -49,6 +49,13 @@
       gap: var(--surf-space-1);
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-otp-field,
+    .surf-otp-group {
+      gap: var(--surf-space-1);
+    }
+  }
   @media (forced-colors: active) {
     .surf-otp-input {
       background: Field;

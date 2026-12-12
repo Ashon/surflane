@@ -40,19 +40,28 @@ const {
 const { componentDocs } = await vite.ssrLoadModule('/componentDocs.ts')
 // Each foundation page's English text, for its principles and rule tables.
 const foundationText = {}
+const contentSamples = {}
 for (const item of foundations) {
   if (item.id === 'tokens') continue
   const name =
     item.id === 'themes' ? 'Theme' : item.id[0].toUpperCase() + item.id.slice(1)
-  foundationText[item.id] = (
-    await vite.ssrLoadModule(`/i18n/pages/${name}Foundation.ts`)
-  ).text.en
+  const module = await vite.ssrLoadModule(`/i18n/pages/${name}Foundation.ts`)
+  foundationText[item.id] = module.text.en
+  if (item.id === 'content')
+    Object.assign(contentSamples, {
+      templates: module.templateSamples,
+      terms: module.glossaryTerms,
+    })
 }
 const layoutText = {
   grid: (await vite.ssrLoadModule('/i18n/pages/LayoutGridGuide.ts')).text.en,
   collections: (await vite.ssrLoadModule('/i18n/pages/CollectionGuide.ts')).text
     .en,
 }
+// Table's Guidelines section: each rule list the page shows beside a working design.
+const tableGuidelines = (
+  await vite.ssrLoadModule('/i18n/pages/TableGuidelines.ts')
+).text.en
 await vite.close()
 const tokens = JSON.parse(
   readFileSync(join(root, 'packages/tokens/catalog.json'), 'utf8'),
@@ -96,11 +105,11 @@ const tokenTable = (categories) => {
     token.variants.find((variant) => variant.context.includes('light'))
       ?.value ?? ''
   return [
-    '| Token | Default (dark) | Light | Description |',
-    '| --- | --- | --- | --- |',
+    '| Token | Tier | Default (dark) | Light | Description |',
+    '| --- | --- | --- | --- | --- |',
     ...rows.map(
       (token) =>
-        `| \`${token.name}\` | ${cell(token.variants[0].value)} | ${cell(light(token))} | ${cell(token.description)} |`,
+        `| \`${token.name}\` | ${token.tier} | ${cell(token.variants[0].value)} | ${cell(light(token))} | ${cell(token.description)} |`,
     ),
   ].join('\n')
 }
@@ -120,8 +129,122 @@ const ruleTable = (headers, rows) =>
     `| ${headers.map(() => '---').join(' | ')} |`,
     ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
   ].join('\n')
+const list = (items) => items.map((item) => `- ${item}`).join('\n')
 // The rules a foundation page states beyond its principles, as text an agent can read.
 const foundationRules = {
+  content: () => {
+    const t = foundationText.content
+    return [
+      `## ${t.sections.writing}`,
+      '',
+      ruleTable(
+        [t.writingColumns[0], t.writingColumns[3]],
+        t.copyExamples.map((row) => [row.context, row.review]),
+      ),
+      '',
+      `${t.writingErrorBefore}[${t.writingErrorLink}](${site}/foundations/accessibility.md)${t.writingErrorAfter}`,
+      '',
+      t.writingKorean,
+      '',
+      `## ${t.sections.templates}`,
+      '',
+      t.templatesIntro,
+      '',
+      ruleTable(
+        t.templateColumns,
+        t.templates.map((situation, index) => [
+          situation,
+          ...contentSamples.templates[index],
+        ]),
+      ),
+      '',
+      `## ${t.sections.glossary}`,
+      '',
+      t.glossaryIntro,
+      '',
+      ruleTable(
+        t.glossaryColumns,
+        t.glossary.map((concept, index) => [
+          concept,
+          ...contentSamples.terms[index],
+        ]),
+      ),
+      '',
+      `## ${t.sections.formatting}`,
+      '',
+      t.formattingRules,
+      '',
+      t.truncationNote,
+      '',
+      `## ${t.sections.direction}`,
+      '',
+      t.directionIntro.replace(/ The RTL preview checks layout only\.$/, ''),
+      '',
+      `## ${t.sections.labels}`,
+      '',
+      t.labelsIntro,
+      '',
+      t.labelsOrder,
+      '',
+      t.labelsServer,
+    ]
+  },
+  hierarchy: () => {
+    const t = foundationText.hierarchy
+    return [
+      `## ${t.sections.order}`,
+      '',
+      t.orderIntro,
+      '',
+      ruleTable(
+        ['Step', 'Tier', 'Role'],
+        t.tiers.map((tier) => [tier.step, tier.name, tier.role]),
+      ),
+      '',
+      `## ${t.sections.planes}`,
+      '',
+      list(t.planeRules),
+      '',
+      `## ${t.sections.elevation}`,
+      '',
+      list(t.elevationRules),
+      '',
+      `## ${t.sections.lines}`,
+      '',
+      list(t.lineRules),
+      '',
+      `## ${t.sections.points}`,
+      '',
+      list(t.pointRules),
+    ]
+  },
+  accessibility: () => {
+    const t = foundationText.accessibility
+    return [
+      `## ${t.sections.responsibilities}`,
+      '',
+      t.responsibilitiesIntro,
+      '',
+      ruleTable(
+        [t.areaHeader, t.buildHeader, t.checkHeader],
+        t.responsibilities,
+      ),
+      '',
+      `## ${t.sections.recovery}`,
+      '',
+      t.recoveryNotes,
+      '',
+      `## ${t.sections.announcements}`,
+      '',
+      list(t.announcements),
+      '',
+      `## ${t.sections.testing}`,
+      '',
+      list(t.testing),
+      '',
+      t.testingClosing,
+    ]
+  },
   layout: () => {
     const t = foundationText.layout
     const { grid, collections } = layoutText
@@ -200,6 +323,7 @@ function itemMarkdown(item) {
     ].join('\n')
   }
   if (!doc) return head.join('\n')
+  const guidelines = item.id === 'table' ? tableGuidelineMarkdown() : []
   return [
     ...head,
     '',
@@ -234,7 +358,31 @@ function itemMarkdown(item) {
     '```tsx',
     doc.code,
     '```',
+    ...guidelines,
   ].join('\n')
+}
+
+// Every titled rule list of Table's Guidelines, in the page's order.
+function tableGuidelineMarkdown() {
+  const t = tableGuidelines
+  const sections = Object.keys(t)
+    .filter(
+      (key) =>
+        key.endsWith('Title') && Array.isArray(t[`${key.slice(0, -5)}Rules`]),
+    )
+    .map((key) => [t[key], t[`${key.slice(0, -5)}Rules`]])
+  return [
+    '',
+    '## Guidelines',
+    '',
+    t.intro,
+    ...sections.flatMap(([title, rules]) => [
+      '',
+      `### ${title}`,
+      '',
+      list(rules),
+    ]),
+  ]
 }
 
 const intro = [
@@ -252,6 +400,17 @@ const intro = [
   '- Style with tokens through `var(--token-name)`, never raw values. With Tailwind CSS v4, import `@surflane/design-tokens/tailwind.css`.',
   '- To theme, import a preset with the stylesheets, such as `@surflane/design-tokens/themes/stone.css` or `themes/accent-violet.css`, or generate CSS with `createTheme` and `themeCss` from `@surflane/design-tokens/theme-builder`. For shadcn/ui, import `@surflane/design-tokens/shadcn.css`.',
   '- Give each control a name that describes its purpose, connect errors to their controls, and signal state with more than color.',
+  '',
+  '## Rules for screens',
+  '',
+  '- Build hierarchy in this order, heaviest first: planes (tone regions) >> elevation (what floats over the work) >> lines (control edges) >> points (type, icons, color on one word). Reach for the next tier only when the one before cannot do the job; never nest a card in a card.',
+  '- One primary action per area. Name actions by verb and object (Restart service), not OK or Submit.',
+  "- Consoles run at compact density: `SizeProvider density='compact'` on a whole region, never on single parts. Forms, documents and phone-first screens stay at the default density. Density moves space; on touch every target stays 44px.",
+  '- A component follows its region, the shell follows the window: AppShell.Page, Dialog, Sheet and Drawer bodies and Dashboard.Panel are regions, and parts in one narrower than 30rem reflow as on a phone.',
+  "- A missing value shows a dash (—, `missingValue`), never 0: zero is a value. Format numbers with `formatNumber`, `formatCurrency` and `formatPercent` from `@surflane/ui/format`, and pass the reader's locale (and, for dates, time zone) explicitly so the server and client agree.",
+  '- An error names the cause and the fix and keeps what the reader entered. Report success only when the work is done. Announce a change that does not move focus in a role=status region, once.',
+  '- For a Korean app, wrap it in `KoreanLabels` from `@surflane/ui/labels-ko`, so every built-in name and announcement is Korean. Korean copy describes with -합니다 and instructs with -하세요.',
+  '- Status always pairs color with an icon or a word. Charts take the categorical palette; a series is never told apart by color alone in forced colors or print.',
 ]
 
 const links = (items) =>
@@ -295,6 +454,8 @@ const tokensPage = [
   '# Design tokens',
   '',
   `> ${tokens.tokens.length} CSS custom properties. Reference them with \`var(--token-name)\`; never copy raw values into product code.`,
+  '',
+  'Each token has a tier. Reference tokens, the `--surf-gray-*` ramp, are for deriving your own semantics; components never read them. A base is a hue or scale step other tokens derive from, such as `--surf-danger` or `--surf-space-4`: override it, and everything derived from it follows. A role names what a value is for, and a component token tunes one component. Override the lowest tier that holds the change.',
   '',
   ...tokens.categories.flatMap((category) => [
     `## ${category}`,

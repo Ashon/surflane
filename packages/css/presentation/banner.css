@@ -82,6 +82,28 @@
       margin-inline-start: 0;
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-banner {
+      align-items: start;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'icon content dismiss'
+        '. actions .';
+    }
+    /* The icon sits on the title's line, and the dismiss button at the top. */
+    .surf-banner-icon {
+      align-items: center;
+      block-size: 1lh;
+    }
+    .surf-banner-description {
+      display: block;
+    }
+    .surf-banner-actions {
+      margin-block-start: var(--surf-space-2);
+      margin-inline-start: 0;
+    }
+  }
   /* Forced colors drop the tone's plane, so a line keeps the notice apart. */
   @media (forced-colors: active) {
     .surf-banner {

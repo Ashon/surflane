@@ -1,0 +1,43 @@
+{
+  "name": "@surflane/lint",
+  "version": "0.26.0",
+  "description": "Surflane's rules for application code: raw colors and lengths, styling a Surflane part from outside, and Tailwind classes off the token scale.",
+  "keywords": [
+    "design-system",
+    "lint",
+    "tailwindcss",
+    "surflane"
+  ],
+  "homepage": "https://surflane.page",
+  "bugs": {
+    "url": "https://github.com/Ashon/surflane/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ashon/surflane.git",
+    "directory": "packages/lint"
+  },
+  "license": "MIT OR Apache-2.0",
+  "author": "ashon",
+  "type": "module",
+  "files": [
+    "index.js",
+    "bin",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "surflane-lint": "./bin/surflane-lint.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "postcss": "^8.5.6"
+  }
+}

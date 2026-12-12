@@ -6,6 +6,8 @@ import postcss from 'postcss'
 import {
   category,
   type,
+  tier,
+  tiers,
   descriptions,
   categories,
 } from '../packages/tokens/metadata.js'
@@ -24,6 +26,7 @@ for (const file of files) {
       token = {
         name,
         category: category(name),
+        tier: tier(name),
         type: type(name),
         description: descriptions[name] ?? '',
         variants: [],
@@ -91,6 +94,7 @@ const catalog = {
   sourceHash: hash.digest('hex'),
   sources: files,
   categories,
+  tiers,
   tokens: [...tokens.values()].sort((a, b) => a.name.localeCompare(b.name)),
 }
 writeFileSync(
@@ -200,6 +204,61 @@ writeFileSync(
 ${bridge.join('\n')}
 }
 `,
+)
+// The strict bridge: Tailwind's own color, type, radius, shadow and easing scales are
+// cleared, so only Surflane's names make utilities, and spacing takes the token steps
+// by name (p-4 is var(--surf-space-4); p-1.5 and p-7 make nothing). Arbitrary values
+// still compile: @surflane/lint flags them.
+const spaceSteps = sorted
+  .filter((name) => /^--surf-space-\d+$/.test(name))
+  .map((name) => Number(name.slice('--surf-space-'.length)))
+  .sort((a, b) => a - b)
+const strictBridge = bridge.flatMap((line) =>
+  line.startsWith('  --spacing: ')
+    ? spaceSteps.map(
+        (step) => `  --spacing-${step}: var(--surf-space-${step});`,
+      )
+    : [line],
+)
+const lenient = readFileSync(
+  resolve(root, 'packages/tokens/tailwind.css'),
+  'utf8',
+)
+writeFileSync(
+  resolve(root, 'packages/tokens/tailwind-strict.css'),
+  lenient
+    .replace(
+      /\/\* Tailwind CSS v4 theme for the Surflane tokens\.[^]*?\*\/\n/,
+      `/* Strict Tailwind CSS v4 theme for the Surflane tokens: import it instead of
+ * tailwind.css, after 'tailwindcss' and the Surflane stylesheets. Tailwind's default
+ * colors, type sizes, weights, leading, tracking, radii, shadows and easings are
+ * cleared, so only Surflane's names make utilities, and spacing takes the token
+ * steps (${spaceSteps.join(', ')}) by name. See docs/frameworks.md. */
+`,
+    )
+    .replace(
+      /@theme inline reference \{[^]*\}\n$/,
+      `@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --ease-*: initial;
+  --spacing: initial;
+}
+
+@theme inline reference {
+${strictBridge.join('\n')}
+}
+`,
+    ),
 )
 // Theme presets: one file per neutral, accent and radius preset, each loaded after tokens.css.
 const { accentPresets, createTheme, neutralPresets, radiusPresets, themeCss } =

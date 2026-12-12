@@ -108,7 +108,13 @@ function Browser({ initialQuery }: { initialQuery: string }) {
   const tokens = catalog.tokens.filter(
     (token) =>
       (category === 'all' || token.category === category) &&
-      [token.name, token.description, ...token.aliases]
+      [
+        token.name,
+        token.description,
+        token.tier,
+        t.tiers[token.tier],
+        ...token.aliases,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(query.toLowerCase()),
@@ -176,7 +182,7 @@ function Browser({ initialQuery }: { initialQuery: string }) {
                   {token.name}
                 </Text>
                 <Text variant='caption' color='muted'>
-                  {token.category}
+                  {token.category} · {t.tiers[token.tier]}
                   {token.description ? ' / ' + token.description : ''}
                 </Text>
               </div>

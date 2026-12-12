@@ -36,7 +36,7 @@ const planRowKo: Record<Marks, string> = {
  * of its own; the keys match the English table's first column exactly. */
 export const chartPropsKo = (marks: Marks): Record<string, string> => ({
   'title / description / xLabel / yLabel / unit':
-    '필수 문자열 라벨, 사실 요약, 공유 단위',
+    '필수 문자열 레이블, 사실 요약, 공유 단위',
   data: '읽기 전용 {id, label, values: Record<seriesKey, number | null | undefined>}[]; 고유한 비어 있지 않은 id',
   series:
     '읽기 전용 {key, label, color?}[]; 고유한 비어 있지 않은 key. color는 시리즈 하나의 팔레트 색을 바꿉니다',
@@ -46,8 +46,8 @@ export const chartPropsKo = (marks: Marks): Record<string, string> => ({
     "유한 픽셀 높이, 최소 200(compact는 120). 'fill'은 늘어난 대시보드 패널처럼 컨테이너 높이를 채우고, 제목과 범례가 남긴 자리를 플롯에 줍니다. 기본 높이보다 작아지지는 않습니다",
   'xScale / data[].time':
     marks === 'bar'
-      ? 'category는 행을 라벨로 고르게 놓고, time은 시각(ms 또는 Date)으로 놓아 각 막대를 제 시각에 가운데 두며, 둥근 시각에 눈금을 둡니다'
-      : 'category는 행을 라벨로 고르게 놓고, time은 시각(ms 또는 Date)으로 놓아 둥근 시각에 눈금을 두고 평소 간격의 두 배 넘게 빈 곳에서 선을 끊습니다',
+      ? 'category는 행을 레이블로 고르게 놓고, time은 시각(ms 또는 Date)으로 놓아 각 막대를 제 시각에 가운데 두며, 둥근 시각에 눈금을 둡니다'
+      : 'category는 행을 레이블로 고르게 놓고, time은 시각(ms 또는 Date)으로 놓아 둥근 시각에 눈금을 두고 평소 간격의 두 배 넘게 빈 곳에서 선을 끊습니다',
   references:
     '읽기 전용 ({y, label, tone?} | {from, to, label, tone?} | {x, label, tone?} | {xFrom, xTo, label, tone?})[]: 값 축이 닿는 임계선과 띠, 데이터 id나 시각에 놓는 사건 선과 기간. neutral, caution, danger로 칠합니다. 범례가 값이나 자리와 함께 이름을 적고, 행을 살피면 그 행의 사건과 기간을 말합니다',
   density:

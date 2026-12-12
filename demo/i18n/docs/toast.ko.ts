@@ -36,7 +36,7 @@ export const doc: DocKo = {
     'Root.swipeDirection': '스와이프 방향(들); 빈 배열은 스와이프 비활성화',
     'Action / toast.actionProps':
       '네이티브 button props; 실행 후 닫으려면 핸들러에서 닫으세요',
-    Close: 'SVG 닫기 버튼; 현지화하려면 접근성 라벨을 재정의하세요',
+    Close: 'SVG 닫기 버튼; 현지화하려면 접근성 레이블을 재정의하세요',
     Viewport:
       'layout=stack: 컴팩트, 호버나 포커스 시 확장; layout=list: 항상 확장; layout=anchored: Positioner 캔버스',
     'Root[data-limited]':

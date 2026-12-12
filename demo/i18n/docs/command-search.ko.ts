@@ -3,7 +3,7 @@ export const doc: DocKo = {
   usage: [
     '명령 검색으로 빠르게 이동하세요. Dialog, 인라인 Combobox, ScrollArea로 구성합니다.',
     '검색은 이름, 설명, 카테고리의 공백으로 구분된 단어를 한글 또는 라틴 텍스트에서 매칭합니다.',
-    '계획된 항목은 Planned 라벨을 가지며 선택할 수 없습니다.',
+    '계획된 항목은 Planned 레이블을 가지며 선택할 수 없습니다.',
     '예시는 카탈로그 레지스트리에서 대상을 가져오고 로컬 테마 명령을 별도 액션으로 추가합니다.',
     '페이지 단축키는 예시가 마운트된 동안에만 동작합니다.',
   ],
@@ -24,7 +24,7 @@ export const doc: DocKo = {
     Source: '카탈로그 레지스트리 대상 + 로컬 테마 액션',
     Matching:
       'NFKC, 대소문자 구분 없이 이름/요약/카테고리의 공백 구분 용어 전체 매칭',
-    'Unavailable result': 'Planned 라벨, 비활성 옵션, 액션 없음',
+    'Unavailable result': 'Planned 레이블, 비활성 옵션, 액션 없음',
     Shortcut: 'Ctrl+K / Meta+K; 입력, IME, 반복, 다른 모달 무시',
     Selection: '열 때마다 한 번 실행; 라우팅 전에 닫기; 다시 열면 쿼리 초기화',
     Focus: '취소/액션 → 트리거; 내비게이션 → 대상 heading',

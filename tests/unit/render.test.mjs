@@ -102,6 +102,23 @@ test('Icon follows the component size scale', () => {
   assert.doesNotMatch(html(h(Icon, { name: 'check' })), /data-size/)
 })
 
+test("Icon draws a glyph of the app's own on its grid, stroke and semantics", () => {
+  const glyph = h('path', { d: 'M4 12h16' })
+  const decorative = html(h(Icon, { glyph }))
+  assert.match(decorative, /^<svg [^>]*class="surf-icon"/)
+  assert.match(decorative, /viewBox="0 0 24 24"/)
+  assert.match(decorative, /stroke="currentColor"/)
+  assert.match(decorative, /aria-hidden="true"/)
+  assert.match(decorative, /<path d="M4 12h16"><\/path><\/svg>$/)
+  assert.doesNotMatch(decorative, /data-directional/)
+  const named = html(
+    h(Icon, { glyph, directional: true, decorative: false, label: 'Next run' }),
+  )
+  assert.match(named, /role="img"/)
+  assert.match(named, /aria-label="Next run"/)
+  assert.match(named, /data-directional="true"/)
+})
+
 test('FileUpload names one file or several by its multiple prop', () => {
   const single = html(h(FileUpload, { label: 'Manifest' }))
   assert.match(single, />Choose file</)

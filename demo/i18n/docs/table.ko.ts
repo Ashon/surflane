@@ -1,7 +1,7 @@
 import type { DocKo } from './types'
 export const doc: DocKo = {
   usage:
-    '행과 열의 관계를 비교하세요. 네이티브 테이블을 렌더링합니다: Caption, scope=col 또는 scope=row의 HeaderCell, Cell. 라벨이 있는 스크롤 영역인 Container로 감쌉니다. 숫자 열에는 numeric을, 정렬할 수 있는 열에는 SortHeader를 쓰고, 포인터로 훑어보는 콘솔에는 density="compact"를 설정하세요. 정렬, 검색, 선택 상태는 호출하는 화면이 소유하며, useTableSelection이 행 ID로 선택을 기억합니다. 규칙마다 동작하는 시안은 아래 가이드라인에 있습니다. 행이 바뀌어도 열이 움직이지 않게 하려면 layout="fixed"와 Column 너비를, 콘솔처럼 한 줄짜리 행에는 nowrap과 긴 이름용 Truncate를, Container가 좁아질 때 비켜도 되는 열에는 hideBelow를 쓰세요.',
+    '행과 열의 관계를 비교하세요. 네이티브 테이블을 렌더링합니다: Caption, scope=col 또는 scope=row의 HeaderCell, Cell. 레이블이 있는 스크롤 영역인 Container로 감쌉니다. 숫자 열에는 numeric을, 정렬할 수 있는 열에는 SortHeader를 쓰고, 포인터로 훑어보는 콘솔에는 density="compact"를 설정하세요. 정렬, 검색, 선택 상태는 호출하는 화면이 소유하며, useTableSelection이 행 ID로 선택을 기억합니다. 규칙마다 동작하는 시안은 아래 가이드라인에 있습니다. 행이 바뀌어도 열이 움직이지 않게 하려면 layout="fixed"와 Column 너비를, 콘솔처럼 한 줄짜리 행에는 nowrap과 긴 이름용 Truncate를, Container가 좁아질 때 비켜도 되는 열에는 hideBelow를 쓰세요.',
   avoid: [
     '일반 테이블에 grid role이나 화살표 키 셀 내비게이션을 추가하지 마세요. 대신 네이티브 테이블 의미를 유지하세요.',
     '전체 행 클릭에 의존하지 마세요. 대신 셀 안에 링크, 버튼, checkbox를 두세요.',
@@ -9,7 +9,7 @@ export const doc: DocKo = {
     '모든 셀에 단위를 쓰지 마세요. 대신 헤더에 단위를 적고 numeric을 설정하세요.',
   ],
   keyboard:
-    'Tab은 정렬 버튼, 행 선택 checkbox, 액션을 순서대로 이동합니다. 행은 포커스 대상이 아닙니다. 작은 화면에서는 라벨이 있는 영역이 포커스를 받고 가로로 스크롤됩니다. SortHeader는 정렬 중인 열에만 aria-sort를 설정하고, 버튼은 열에 보이는 이름을 그대로 씁니다. 스크린 리더는 aria-sort 변경을 꼭 읽어 주지 않으므로, 데이터 표 패턴처럼 화면에 이미 있는 role=status 영역에 "이름 오름차순으로 정렬됨"처럼 새 순서를 알리세요.',
+    'Tab은 정렬 버튼, 행 선택 checkbox, 액션을 순서대로 이동합니다. 행은 포커스 대상이 아닙니다. 작은 화면에서는 레이블이 있는 영역이 포커스를 받고 가로로 스크롤됩니다. SortHeader는 정렬 중인 열에만 aria-sort를 설정하고, 버튼은 열에 보이는 이름을 그대로 씁니다. 스크린 리더는 aria-sort 변경을 꼭 읽어 주지 않으므로, 데이터 표 패턴처럼 화면에 이미 있는 role=status 영역에 "이름 오름차순으로 정렬됨"처럼 새 순서를 알리세요.',
   props: {
     'Container.label': '스크롤 영역의 접근 가능한 이름',
     'Root.density':

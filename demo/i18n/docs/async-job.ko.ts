@@ -16,7 +16,7 @@ export const doc: DocKo = {
   ],
   props: {
     'Next run result': '성공 / 부분 실패 / 차단 실패',
-    'Run identity': '시작/재시도마다 새 ID; 환경과 결과 스냅샷',
+    'Run identity': '시작/다시 시도마다 새 ID; 환경과 결과 스냅샷',
     'Update ownership':
       'AbortController + identity + version fence; 동기 중복 가드',
     Retry: '성공한 검사는 source ID와 함께 유지; 미완료 검사는 초기화',

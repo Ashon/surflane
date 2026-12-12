@@ -59,13 +59,13 @@ export const text: Record<Locale, typeof en> = {
     names: ['Resolve build', 'Check health', 'Collect logs'],
     nextRunEnvironment: '다음 실행 환경',
     fieldDescription:
-      '이 미리보기에서 재시도는 원래 환경을 유지하고 성공한 검사를 재사용합니다.',
+      '이 미리보기에서 다시 시도는 원래 환경을 유지하고 성공한 검사를 재사용합니다.',
     nextRunResult: '다음 실행 결과',
     scenarioSuccess: '성공',
     scenarioPartial: '부분 실패',
     scenarioFailure: '차단 실패',
     startPreviewRun: '미리보기 실행 시작',
-    retryUnfinishedSteps: '완료되지 않은 단계 재시도',
+    retryUnfinishedSteps: '완료되지 않은 단계 다시 시도',
     requestCancellation: '취소 요청',
     acknowledgeCancellation: '취소 확인',
     deliverNextPreviewUpdate: '다음 미리보기 업데이트 전달',
@@ -99,7 +99,7 @@ export const text: Record<Locale, typeof en> = {
     canceledDescription:
       '작업자가 취소를 확인했습니다. 완료된 검사는 유지되며 롤백되는 것은 없습니다.',
     partialDescription:
-      '실패한 검사 로그를 검토하세요. 재시도는 완료되지 않은 검사에 대해 새 실행을 만듭니다.',
+      '실패한 검사 로그를 검토하세요. 다시 시도는 완료되지 않은 검사에 대해 새 실행을 만듭니다.',
     runStepsLabel: '실행 단계',
     logsFrom: (source: string) => `로그 출처: ${source}`,
     inspectStep: (name: string) => `${name} 검사`,

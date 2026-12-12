@@ -87,6 +87,17 @@
   --color-control-hover-border: var(--surf-control-hover-border);
   --color-control-placeholder: var(--surf-control-placeholder);
   --color-danger: var(--surf-danger);
+  --color-gray-10: var(--surf-gray-10);
+  --color-gray-20: var(--surf-gray-20);
+  --color-gray-30: var(--surf-gray-30);
+  --color-gray-40: var(--surf-gray-40);
+  --color-gray-50: var(--surf-gray-50);
+  --color-gray-60: var(--surf-gray-60);
+  --color-gray-70: var(--surf-gray-70);
+  --color-gray-75: var(--surf-gray-75);
+  --color-gray-80: var(--surf-gray-80);
+  --color-gray-90: var(--surf-gray-90);
+  --color-gray-95: var(--surf-gray-95);
   --color-grid-major: var(--surf-grid-major);
   --color-grid-minor: var(--surf-grid-minor);
   --color-guide: var(--surf-guide);

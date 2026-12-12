@@ -21,7 +21,7 @@ export const doc: DocKo = {
     'Panel.description':
       '패널이 보여 주는 것과 재는 방법. 정보 버튼 뒤에 둡니다',
     'Panel.state':
-      'ready | loading | error | empty | stale. stale은 새로 고침에 실패했다는 주의와 다시 시도 아래에 마지막 내용을 둡니다',
+      'ready | loading | error | empty | stale. stale은 새로고침에 실패했다는 주의와 다시 시도 아래에 마지막 내용을 둡니다',
     'Panel.placeholderHeight':
       '로딩 자리표시자의 높이. 내용만큼 잡아 두면 아래 패널이 밀리지 않습니다',
     'Panel.refreshing':

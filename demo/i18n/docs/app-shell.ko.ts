@@ -4,7 +4,7 @@ export const doc: DocKo = {
     '워크스페이스 레이아웃을 사용해 메인 콘텐츠와 사이드바를 짝지으세요. 사이드바에는 브랜드, 접기 토글, 하단 계정이 들어갑니다. 전역 상단 레일이 필요한 문서 사이트에는 기본 header 레이아웃을 사용하세요.',
     'AppShell은 레이아웃과 네이티브 링크 스타일을 제공하고, 라우트와 계정은 호출하는 쪽이 소유합니다. 사이드바 안의 ThemeSwitch는 링크와 같은 줄이 되고 레일에서는 이름이 툴팁이 됩니다. 접힘 상태는 셸이 직접 관리합니다. SidebarToggle이나 텍스트 입력 밖에서 누른 ⌘B(다른 OS에서는 Ctrl+B)가 사이드바를 접고, persist는 상태를 localStorage에 기억하며, 레일에서는 각 Link가 이름을 툴팁으로 보여 줍니다. 상태를 직접 제어하려면 collapsed와 onCollapsedChange를 주고, 서버 렌더링에서 첫 화면을 맞추려면 쿠키를 읽어 defaultCollapsed로 넘기세요.',
     '워크스페이스 사이드바는 224px에서 72px 레일로 접히며 아이콘은 위치를 유지합니다. 레일에서 각 링크는 아이콘 열 크기의 정사각형이고, 양옆에 사이드바 여백이 있습니다. Brand는 사이드바의 맨 윗줄입니다. 24px 안팎의 제품 마크를 링크의 아이콘 열 가운데에 두고, SidebarToggle이 링크만 한 높이로 링크와 같은 거리만큼 가장자리에서 떨어져 그 줄 끝에 놓입니다. 레일에서는 Brand가 숨고 접기 단추가 그 자리를 차지합니다. 헤더 안에서는 한 줄로 놓입니다.',
-    'Brand는 제품 이름을 subsection 역할(Manrope 500, 16/24, --surf-ink, 기본 tracking)로 둡니다. 링크 라벨 줄에서 시작합니다. 사이드바에서 description이 없는 이름은 브랜드 줄 안에서 두 줄까지 쓰고, 그보다 길거나 헤더 안의 이름은 줄임표로 잘리며 전체 텍스트를 title에 유지합니다. description은 워크스페이스처럼 caption 역할(12/18, --surf-ink-muted)로 쓰는 선택적 두 번째 줄입니다.',
+    'Brand는 제품 이름을 subsection 역할(Manrope 500, 16/24, --surf-ink, 기본 tracking)로 둡니다. 링크 레이블 줄에서 시작합니다. 사이드바에서 description이 없는 이름은 브랜드 줄 안에서 두 줄까지 쓰고, 그보다 길거나 헤더 안의 이름은 줄임표로 잘리며 전체 텍스트를 title에 유지합니다. description은 워크스페이스처럼 caption 역할(12/18, --surf-ink-muted)로 쓰는 선택적 두 번째 줄입니다.',
     'Bar는 프로젝트의 페이지를 NavigationMenu 링크로 두는 것처럼 페이지 자신의 탭을 페이지 맨 위에 둡니다. Page의 첫 자식으로 두세요. 높이는 브랜드 줄에서 위아래 셸 간격을 뺀 값(B − 2I, 56px)이고, 안의 컨트롤은 small 크기(32px)를 씁니다. 링크의 패딩과 테두리만큼(X, 13px) 페이지 텍스트 밖으로 블리드합니다. 그래서 탭 글자는 본문과 같은 x에, 탭 가운데는 브랜드 줄의 선에 서고, 탭은 페이지가 셸에서 떨어진 만큼 페이지의 위와 시작에서 떨어집니다(G = P − X, 약 12px). 다른 컨트롤은 자기 패딩에 따라 몇 px 안에서 맞습니다. 페이지와는 선이 아니라 그 아래 여백으로 나뉘고, 현재 탭의 면이 지금 페이지를 표시합니다. compact 밀도와 폰에서는 페이지 패딩에 블리드할 자리가 없어 탭이 본문 텍스트에서 시작하고, 폰에서는 모바일 헤더 아래에 탭 높이만큼 놓입니다.',
     'compact 밀도(셸을 SizeProvider density="compact"로 감쌀 때)에서는 아이콘 열이 32px이라 사이드바의 줄, 접기 단추, 레일의 각 링크가 32px입니다. 사이드바는 줄 양옆에 페이지와 같은 12px 여백을 두므로 레일은 56px입니다. 브랜드 줄은 80px을 유지해, 그 선이 compact 페이지의 첫 줄과 같은 높이에 남습니다. 터치에서는 줄이 대상 크기만큼 커지되 자기 크기보다 작아지지 않고, 아이콘 열도 함께 커져 레일의 링크가 정사각형을 유지합니다.',
     'AppShellMenuSheet은 사이드바가 숨는 appShellNarrowWidth(760px) 이하의 내비게이션입니다. Header의 Brand 뒤에 사이드바의 Nav와 함께 두세요. MenuTrigger가 큰 패널만큼 넓고 한 높이(--surf-app-shell-menu-sheet-height, min(80dvh, 760px))를 지키는 flush 하단 시트를 엽니다. 링크는 사이드바의 터치 줄을 그대로 쓰고, 계정 같은 footer 줄은 Close 단추 위에 쌓입니다.',
@@ -44,7 +44,7 @@ export const doc: DocKo = {
     'Root.layout':
       'header(전역 레일) / workspace(사이드바 브랜드, 모바일 전용 header)',
     'Root.collapsed / defaultCollapsed / onCollapsedChange':
-      '제어형 또는 비제어형 접힘 상태; 라벨은 접근 가능하게 유지',
+      '제어형 또는 비제어형 접힘 상태; 레이블은 접근 가능하게 유지',
     'Root.persist':
       '상태를 기억하는 localStorage 키. 서버 렌더링 앱은 대신 쿠키를 읽어 defaultCollapsed로 넘깁니다',
     'Root.collapseBelow':

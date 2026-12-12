@@ -124,6 +124,63 @@ assert(
   'phone: should apply at 760px and narrower',
 )
 
+// 1b. The strict bridge: only Surflane's names make utilities, and spacing takes the
+// token steps by name.
+const kept = {
+  'p-4': 'padding: var(--surf-space-4)',
+  'gap-12': 'gap: var(--surf-space-12)',
+  'm-0': 'margin: var(--surf-space-0)',
+  'p-page': 'padding: var(--surf-layout-page-inset)',
+  'bg-surface': 'background-color: var(--surf-surface)',
+  'text-ink-muted': 'color: var(--surf-ink-muted)',
+  'text-caption': 'font-size: var(--surf-type-caption-size)',
+  'font-medium': 'font-weight: var(--surf-weight-medium)',
+  'rounded-sheet': 'border-radius: var(--surf-radius-sheet)',
+  'ease-out': 'transition-timing-function: var(--surf-ease-out)',
+}
+const cleared = [
+  'p-1.5',
+  'p-7',
+  'gap-9',
+  'text-xs',
+  'text-lg',
+  'font-semibold',
+  'font-sans',
+  'leading-tight',
+  'tracking-wide',
+  'bg-red-500',
+  'bg-white',
+  'text-black',
+  'rounded-xl',
+  'shadow-lg',
+  'ease-in-out',
+]
+const strict = (
+  await postcss([tailwind({ base: root, optimize: false })]).process(
+    `@import 'tailwindcss';\n@import '@surflane/design-tokens/tailwind-strict.css';\n@source inline("${[...Object.keys(kept), ...cleared].join(' ')}");\n`,
+    { from: resolve(root, 'check-tailwind.css') },
+  )
+).css
+for (const { name } of catalog.tokens)
+  assert(
+    !new RegExp(`(^|[\\s;{])${name}\\s*:`).test(strict),
+    `The strict bridge declares the Surflane token ${name}`,
+  )
+for (const [utility, declaration] of Object.entries(kept))
+  assert(
+    rule(strict, utility).includes(declaration),
+    `strict: ${utility} should contain "${declaration}"`,
+  )
+for (const utility of cleared)
+  assert.equal(
+    rule(strict, utility),
+    '',
+    `strict: ${utility} should make nothing`,
+  )
+console.log(
+  `tailwind-strict.css: ${Object.keys(kept).length} Surflane utilities kept, ${cleared.length} Tailwind defaults and off-step spacings cleared`,
+)
+
 // 2. The documented setup: every Surflane stylesheet, a theme preset and the shadcn
 // bridge in Tailwind's components layer, utilities last. The preset loads before the
 // tokens here on purpose: its layer, not its position, makes it win.

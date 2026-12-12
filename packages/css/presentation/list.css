@@ -77,6 +77,15 @@
       width: 100%;
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-list-item {
+      flex-wrap: wrap;
+    }
+    .surf-list-actions {
+      width: 100%;
+    }
+  }
   @media (forced-colors: active) {
     .surf-list-item:focus-within,
     .surf-list-item[data-selected] {

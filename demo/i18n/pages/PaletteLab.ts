@@ -208,7 +208,7 @@ export const text: Record<Locale, typeof en> = {
     guidelineSummary: (passed: number, total: number) =>
       `가이드라인 ${total}개 중 ${passed}개를 통과합니다.`,
     grayscaleNote:
-      '회색조에서는 한 밝기의 색들이 하나로 합쳐집니다. 그래서 모든 범주에 라벨을 두고, 전색맹은 보여 주되 점수에는 넣지 않습니다.',
+      '회색조에서는 한 밝기의 색들이 하나로 합쳐집니다. 그래서 모든 범주에 레이블을 두고, 전색맹은 보여 주되 점수에는 넣지 않습니다.',
     controlsLabel: '팔레트 입력',
     hue: '색상',
     chroma: '채도',

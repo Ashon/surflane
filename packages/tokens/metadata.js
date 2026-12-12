@@ -32,8 +32,26 @@ export function category(prefixed) {
     return 'Layout'
   return 'Color'
 }
+// Tiers, from the bottom: a reference ramp, which a product derives its own semantics
+// from and no component reads; a base, a scale step or a hue other tokens derive from,
+// so overriding a status hue moves its text, fills, borders and marks together; a
+// role, which names what a value is for; and a component token, which tunes one
+// component.
+export const tiers = ['reference', 'base', 'role', 'component']
+const componentToken =
+  /^--(badge|button|chart|control|dialog|menu|toast|tooltip|skeleton|slider|scrollbar|syntax|sheet|page-header|size|ui)-/
+const baseToken =
+  /^--((space|radius|weight|font|tracking|duration|ease|layer|shadow)(-|$)|(brand|success|caution|danger|info)$)/
+export function tier(prefixed) {
+  const name = bare(prefixed)
+  if (/^--gray-\d+$/.test(name)) return 'reference'
+  if (componentToken.test(name)) return 'component'
+  if (baseToken.test(name)) return 'base'
+  return 'role'
+}
 export function type(prefixed) {
   const name = bare(prefixed)
+  if (/^--gray-\d+$/.test(name)) return 'color'
   if (/^--(font|weight|tracking|type)/.test(name)) return 'typography'
   if (
     /^(--chrome|--canvas|--surface|--plane|--recessed|--code-bg|--hover|--selected|--selected-edge|--slider-track|--line|--ink.*|--syntax-.+|--brand.*|--on-brand|--success|--caution|--danger|--info|--trend-(up|down)|--grid-minor|--grid-major|--guide|--skeleton.*)$/.test(
@@ -54,6 +72,28 @@ export function type(prefixed) {
   return 'value'
 }
 export const descriptions = {
+  '--surf-gray-10':
+    'Reference gray step 10 (lightest): derive a product neutral from it; components read roles instead',
+  '--surf-gray-20':
+    'Reference gray step 20: derive a product neutral from it; components read roles instead',
+  '--surf-gray-30':
+    'Reference gray step 30: derive a product neutral from it; components read roles instead',
+  '--surf-gray-40':
+    'Reference gray step 40: derive a product neutral from it; components read roles instead',
+  '--surf-gray-50':
+    'Reference gray step 50: derive a product neutral from it; components read roles instead',
+  '--surf-gray-60':
+    'Reference gray step 60: derive a product neutral from it; components read roles instead',
+  '--surf-gray-70':
+    'Reference gray step 70: derive a product neutral from it; components read roles instead',
+  '--surf-gray-75':
+    'Reference gray step 75: derive a product neutral from it; components read roles instead',
+  '--surf-gray-80':
+    'Reference gray step 80: derive a product neutral from it; components read roles instead',
+  '--surf-gray-90':
+    'Reference gray step 90: derive a product neutral from it; components read roles instead',
+  '--surf-gray-95':
+    'Reference gray step 95 (darkest): derive a product neutral from it; components read roles instead',
   '--surf-info':
     'Base blue for information that asks for no action, apart from the green of success',
   '--surf-trend-up':

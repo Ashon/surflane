@@ -96,6 +96,18 @@
       flex-basis: auto;
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-description-list .surf-description-list-item {
+      min-block-size: 0;
+      padding-block: var(--surf-description-list-stack-padding);
+    }
+    /* A value is as wide as its content: one that fits beside its term stays there,
+       and a longer one moves under it whole rather than breaking beside it. */
+    .surf-description-list .surf-description-list-value {
+      flex-basis: auto;
+    }
+  }
   .surf-description-list-value[data-empty] {
     color: var(--surf-ink-muted);
   }

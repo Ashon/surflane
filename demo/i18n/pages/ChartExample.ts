@@ -135,7 +135,7 @@ export const text: Record<Locale, typeof en> = {
     chartData: '차트 데이터',
     trendOption: '누락 값이 있는 추세',
     mixedOption: '음수 및 0 값',
-    denseOption: '긴 리소스 라벨 120개',
+    denseOption: '긴 리소스 레이블 120개',
     missingOption: '모든 값 사용 불가',
     emptyOption: '행 없음',
     numberLocale: '숫자 로케일',
@@ -147,7 +147,7 @@ export const text: Record<Locale, typeof en> = {
       mixed:
         '샘플 변경값에는 음수, 0, 양수 리소스 개수가 포함되어, 0 선이 그 경계를 표시합니다. 누락 값은 계속 사용 불가로 유지됩니다.',
       dense:
-        '긴 한국어와 영어 라벨을 가진 샘플 리소스 120개입니다. 축 라벨만 축약됩니다. 데이터 테이블은 모든 라벨과 측정값을 유지합니다.',
+        '긴 한국어와 영어 레이블을 가진 샘플 리소스 120개입니다. 축 레이블만 축약됩니다. 데이터 테이블은 모든 레이블과 측정값을 유지합니다.',
       missing:
         '두 보고서 모두 유한한 숫자 측정값이 없습니다. 누락 및 잘못된 값은 0이 아니라 사용 불가로 처리됩니다.',
       empty:

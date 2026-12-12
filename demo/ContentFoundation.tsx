@@ -14,7 +14,11 @@ import { CatalogCodeBlock as CodeBlock } from './CatalogCodeBlock'
 import { FoundationPage, FoundationSection } from './FoundationPage'
 import { Link } from './router'
 import { useLocale } from './i18n'
-import { text } from './i18n/pages/ContentFoundation'
+import {
+  glossaryTerms,
+  templateSamples,
+  text,
+} from './i18n/pages/ContentFoundation'
 
 type Locale = 'ko-KR' | 'en-US'
 const messages = {
@@ -181,6 +185,63 @@ export function ContentFoundation() {
           {t.writingErrorAfter}
         </p>
         <p>{t.writingKorean}</p>
+      </FoundationSection>
+      <FoundationSection id='templates'>
+        <p>{t.templatesIntro}</p>
+        <Table.Container
+          bleed
+          label={t.templatesLabel}
+          orientation='horizontal'
+        >
+          <Table.Root>
+            <Table.Caption>{t.templatesCaption}</Table.Caption>
+            <Table.Head>
+              <Table.Row>
+                {t.templateColumns.map((label) => (
+                  <Table.HeaderCell key={label} scope='col'>
+                    {label}
+                  </Table.HeaderCell>
+                ))}
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              {t.templates.map((situation, index) => (
+                <Table.Row key={situation}>
+                  <Table.HeaderCell scope='row'>{situation}</Table.HeaderCell>
+                  <Table.Cell lang='en'>{templateSamples[index][0]}</Table.Cell>
+                  <Table.Cell lang='ko'>{templateSamples[index][1]}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Root>
+        </Table.Container>
+      </FoundationSection>
+      <FoundationSection id='glossary'>
+        <p>{t.glossaryIntro}</p>
+        <Table.Container bleed label={t.glossaryLabel}>
+          <Table.Root>
+            <Table.Caption>{t.glossaryCaption}</Table.Caption>
+            <Table.Head>
+              <Table.Row>
+                {t.glossaryColumns.map((label) => (
+                  <Table.HeaderCell key={label} scope='col'>
+                    {label}
+                  </Table.HeaderCell>
+                ))}
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              {t.glossary.map((concept, index) => (
+                <Table.Row key={concept}>
+                  <Table.HeaderCell scope='row'>{concept}</Table.HeaderCell>
+                  <Table.Cell lang='en'>{glossaryTerms[index][0]}</Table.Cell>
+                  <Table.Cell lang='ko'>{glossaryTerms[index][1]}</Table.Cell>
+                  <Table.Cell lang='ko'>{glossaryTerms[index][2]}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Root>
+        </Table.Container>
       </FoundationSection>
       <FoundationSection id='formatting'>
         <p>{t.formattingIntro}</p>

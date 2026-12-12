@@ -185,6 +185,9 @@
     letter-spacing: var(--surf-type-body-tracking);
   }
   .surf-panel-body {
+    /* A region components measure: a 440px sheet on a wide screen reflows what
+       it holds as a phone does. */
+    container: surf-region / inline-size;
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;

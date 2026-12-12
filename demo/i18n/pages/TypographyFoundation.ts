@@ -145,7 +145,7 @@ export const text: Record<Locale, typeof en> = {
     roleSubsection: '하위 섹션',
     roleReading: '읽기',
     roleBody: '본문',
-    roleLabel: '라벨',
+    roleLabel: '레이블',
     roleCompact: '작은 본문',
     roleCaption: '캡션',
     roleCode: '코드',

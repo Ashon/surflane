@@ -212,7 +212,7 @@ export const text: Record<Locale, typeof en> = {
     baseUiButton: 'Base UI — Button',
     ariaButtonPattern: 'WAI-ARIA — 버튼 패턴',
     pendingIntro:
-      '대기 중에는 실행 버튼이 포커스를 유지하고 두 번째 시작을 막습니다. 취소하면 포커스가 실행 버튼으로 돌아오고, 완료되어도 포커스는 그대로입니다. 900ms 로컬 작업으로 실패, 취소, 재시도를 시험해 보세요.',
+      '대기 중에는 실행 버튼이 포커스를 유지하고 두 번째 시작을 막습니다. 취소하면 포커스가 실행 버튼으로 돌아오고, 완료되어도 포커스는 그대로입니다. 900ms 로컬 작업으로 실패, 취소, 다시 시도를 시험해 보세요.',
     failPreview: '로컬 미리보기 실패시키기',
     runPreview: '로컬 미리보기 실행',
     cancelPreview: '로컬 미리보기 취소',

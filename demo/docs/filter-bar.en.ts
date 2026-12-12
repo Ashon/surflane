@@ -69,7 +69,7 @@ export const doc: ComponentDoc = {
     ],
     [
       'Field.width',
-      "search takes the room left in the row | filter keeps 12rem and doesn't grow. On a phone every field fills its row.",
+      "search takes the room left in the row | filter keeps 12rem and doesn't grow. On a phone, or in a region narrower than 30rem such as a side sheet, every field fills its row.",
       'filter',
     ],
     ['Field.htmlFor', 'optional explicit label association', 'implicit label'],

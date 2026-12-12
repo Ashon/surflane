@@ -103,7 +103,7 @@ Korean copy follows the principles above. These rules cover what the English rul
 - **Names stay as the API spells them.** Write component, prop, part and token names in code: `Button`, `--surf-brand`. Write the general idea in Korean: 버튼.
 - **Familiar Korean words.** Add the English term in parentheses only at its first mention, and only when readers know it better: 대비(contrast). Follow 외래어 표기법: 마케팅, not 마켓팅.
 - **Spacing.** A unit may attach to a numeral: 3단계, 10개. Write CSS values exactly as in code: `16px`. Space dependent nouns: 지원 시, 기재 여부.
-- **One term per concept.** Reuse the term the catalog already uses.
+- **One term per concept.** Reuse the term the catalog already uses. The Terms table on the [Content foundation](https://surflane.page/foundations/content#glossary) is the list for interface words: 다시 시도, 불러오기, 새로고침, 레이블, 업로드, 제거, 복사됨, and the words not to use for each. Interface copy for states, errors and confirmations starts from its Copy templates.
 - **Pair every "don't" with its alternative:** "누락 값을 0으로 대체하지 마세요. 대신 null을 전달하세요."
 
 ## What to keep

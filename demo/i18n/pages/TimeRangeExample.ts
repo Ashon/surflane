@@ -35,7 +35,7 @@ export const text: Record<Locale, typeof en> = {
     ],
     intervals: ['끔', '10초마다', '30초마다', '1분마다', '5분마다'],
     status: (range: string, interval: string, count: number) =>
-      `${range}을 보여 줍니다. 새로 고침: ${interval}. ${count}번 새로 고쳤습니다.`,
+      `${range}을 보여 줍니다. 새로고침: ${interval}. ${count}번 새로 고쳤습니다.`,
     statusLabel: '시간 범위 결과',
   },
 }

@@ -421,7 +421,7 @@ export const text: Record<Locale, typeof en> = {
       categories: '범주',
     },
     chartNote:
-      '계열은 잉크 색에 점선과 마커를 쓰고, 범주는 색상으로 나누되 모두 라벨을 둡니다.',
+      '계열은 잉크 색에 점선과 마커를 쓰고, 범주는 색상으로 나누되 모두 레이블을 둡니다.',
     codeIntro: 'CSS에서는 var()로 역할을 읽으세요.',
     codeExampleLabel: '시맨틱 색 예시',
     contrastThresholds:
@@ -451,7 +451,7 @@ export const text: Record<Locale, typeof en> = {
     wcagTextContrast: 'WCAG 1.4.3 — 텍스트 대비',
     wcagNonTextContrast: 'WCAG 1.4.11 — 비텍스트 대비',
     statusIntro:
-      '상태는 라벨과 아이콘으로 나타내고, 둥근 면의 한쪽만이 아니라 면 전체나 테두리 전체를 칠하세요. 성공은 브랜드와 다른 초록이고, 그래도 라벨로 이름을 밝힙니다.',
+      '상태는 레이블과 아이콘으로 나타내고, 둥근 면의 한쪽만이 아니라 면 전체나 테두리 전체를 칠하세요. 성공은 브랜드와 다른 초록이고, 그래도 레이블로 이름을 밝힙니다.',
     statusExamplesLabel: '시맨틱 상태 예시',
     passed: '통과',
     failed: '실패',
@@ -486,7 +486,11 @@ export const text: Record<Locale, typeof en> = {
         '보조 색상을 각도로 선택',
         '유사 ±30°, 보색 180°, 분할 보색 180° ± 30°, 삼각 120°, 사각 90°',
       ],
-      ['상태', '관례를 따르는 색상, 언제나 라벨과 함께', '위험 27°, 주의 94°'],
+      [
+        '상태',
+        '관례를 따르는 색상, 언제나 레이블과 함께',
+        '위험 27°, 주의 94°',
+      ],
       [
         '범주',
         '한 밝기 대역에 6색, 다른 대역에 그 사이 6색, 색각 이상 검사',

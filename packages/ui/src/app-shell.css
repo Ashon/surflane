@@ -479,6 +479,8 @@
    * sidebar's. Stretch or size it from its container: a percentage height here
    * would resolve against a scroll content that sizes from the page itself. */
   .surf-app-shell-page {
+    /* A region components measure: they reflow by its width, not the window's. */
+    container: surf-region / inline-size;
     box-sizing: border-box;
     min-inline-size: 0;
     margin: var(--surf-app-shell-inset);

@@ -70,7 +70,7 @@ export const text: Record<Locale, typeof en> = {
     clearFilters: '테이블 필터 초기화',
     summary: (filtered, total, selected, hidden) =>
       `${filtered} / ${total} 리소스 중 ${selected}개 선택, ${hidden}개는 이 페이지 밖`,
-    loadingPreview: '테이블 미리보기 로드 중',
+    loadingPreview: '테이블 미리보기 불러오는 중',
     requestFailed: '테이블 요청 실패',
     accessRequired: '리소스 액세스 필요',
     noRegistered: '등록된 리소스 없음',

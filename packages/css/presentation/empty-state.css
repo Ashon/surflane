@@ -50,4 +50,10 @@
       padding: var(--surf-ui-density-padding, var(--surf-space-4));
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-empty {
+      padding: var(--surf-ui-density-padding, var(--surf-space-4));
+    }
+  }
 }

@@ -112,4 +112,19 @@
       display: none;
     }
   }
+  /* The same in a narrow region, such as a side sheet on a wide screen. */
+  @container surf-region (width < 30rem) {
+    .surf-pagination-list {
+      display: none;
+    }
+    /* "Page 1 of 3" stays on one line; the controls wrap around it instead. */
+    .surf-pagination-summary {
+      display: block;
+      flex: none;
+      white-space: nowrap;
+    }
+    .surf-pagination > .surf-pagination-control > span {
+      display: none;
+    }
+  }
 }

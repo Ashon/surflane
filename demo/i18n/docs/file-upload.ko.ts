@@ -17,7 +17,7 @@ export const doc: DocKo = {
   keyboard:
     '네이티브 파일 입력으로 Tab 하면 choose 버튼에 포커스 링이 표시됩니다. Enter 나 Space 는 파일 선택기를 엽니다. 파일 목록에서 Tab 은 Upload, Cancel, Retry, Remove 버튼에 도달합니다. Enter 나 Space 로 활성화하세요. 모든 파일 선택은 끌기 없이 동작합니다. disabled 는 선택과 제출을 막고 진행 중인 전송을 취소합니다.',
   props: {
-    'label / description': '보이는 접근 가능한 라벨과 안내',
+    'label / description': '보이는 접근 가능한 레이블과 안내',
     'files / defaultFiles / onFilesChange':
       'controlled / uncontrolled File[]; cancel() 은 변경을 거부할 수 있음',
     'accept / capture / multiple / maxFiles / maxFileSize':

@@ -141,7 +141,7 @@ export const text: Record<Locale, typeof en> = {
     region: '리전',
     toolbarSelects: '툴바에 놓은 내용 폭 Select',
     timeRange: '시간 범위',
-    refresh: '새로 고침',
+    refresh: '새로고침',
     lastHour: '최근 1시간',
     last24Hours: '최근 24시간',
     last7Days: '최근 7일',

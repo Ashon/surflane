@@ -54,12 +54,12 @@ export const catalogKo: {
     '/foundations/content': '인터페이스 문구, 숫자와 날짜 형식을 정합니다.',
     '/foundations/layers':
       '앱 크롬, 대화상자, 팝업, 툴팁의 쌓임 순서를 정합니다.',
-    '/components/button': '명확한 라벨로 작업을 실행합니다.',
+    '/components/button': '명확한 레이블로 작업을 실행합니다.',
     '/components/input': '짧은 텍스트와 식별자를 입력받습니다.',
     '/components/select': '고정 목록에서 옵션 하나를 선택합니다.',
     '/components/native-select':
       '기존 HTML option 마크업을 공유 Select에 연결합니다.',
-    '/components/field': '라벨, 도움말 텍스트, 오류, 값을 연결합니다.',
+    '/components/field': '레이블, 도움말 텍스트, 오류, 값을 연결합니다.',
     '/components/fieldset': '관련 입력을 범례 아래에 그룹화합니다.',
     '/components/form': '검증과 제출 결과를 알려 줍니다.',
     '/components/textarea': '여러 줄 설명을 입력받습니다.',
@@ -78,7 +78,7 @@ export const catalogKo: {
     '/components/date-picker':
       '로케일별 형식으로 날짜, 시간, 범위를 입력받습니다.',
     '/components/time-range-picker':
-      '모니터링 화면이 보여 줄 지금부터의 기간과 새로 고침 간격을 고릅니다.',
+      '모니터링 화면이 보여 줄 지금부터의 기간과 새로고침 간격을 고릅니다.',
     '/components/file-upload': '파일 제한과 업로드 상태를 설명합니다.',
     '/components/popover': '트리거 옆에서 보조 작업을 제공합니다.',
     '/components/menu': '현재 컨텍스트의 작업을 모아 둡니다.',
@@ -149,7 +149,7 @@ export const catalogKo: {
     '/components/inline-message':
       '현재 컨텍스트에서 정보, 경고, 오류를 설명합니다.',
     '/components/spinner': '짧은 작업의 진행을 나타냅니다.',
-    '/components/skeleton': '로드 중 콘텐츠 구조를 보여 줍니다.',
+    '/components/skeleton': '불러오는 동안 콘텐츠의 구조를 보여 줍니다.',
     '/components/empty-state': '결과가 없는 이유와 다음 단계를 설명합니다.',
     '/patterns/app-shell':
       '접을 수 있는 내비게이션, 위쪽 브랜드와 테마, 아래쪽 계정으로 콘텐츠를 구성합니다.',
@@ -157,7 +157,7 @@ export const catalogKo: {
       '브레드크럼, 제목, 설명, 작업을 정렬하고 간격을 둡니다.',
     '/patterns/filter-bar': '검색, 필터, 적용 상태, 초기화를 연결합니다.',
     '/patterns/dashboard':
-      '데이터 패널을 제목, 상태, 새로 고침과 함께 반응형 격자에 놓습니다.',
+      '데이터 패널을 제목, 상태, 새로고침과 함께 반응형 격자에 놓습니다.',
     '/patterns/data-table':
       '선택, 정렬, 필터, 열 설정, 페이지네이션을 연결합니다.',
     '/patterns/resource-list':

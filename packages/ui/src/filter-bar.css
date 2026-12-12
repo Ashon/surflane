@@ -45,6 +45,18 @@
       flex-basis: 100%;
     }
   }
+  /* The same in a narrow region, such as a dashboard panel or a side sheet. */
+  @container surf-region (width < 30rem) {
+    .surf-filter-bar-field {
+      flex-grow: 1;
+    }
+    .surf-filter-bar-field:not([data-width='search']) {
+      flex-basis: var(--surf-filter-bar-phone-basis, 12rem);
+    }
+    .surf-filter-bar-field[data-width='search'] {
+      flex-basis: 100%;
+    }
+  }
   /* Select renders its trigger inside a .surf-select wrapper. */
   .surf-filter-bar-field > :is(.surf-control, .surf-select) {
     inline-size: 100%;

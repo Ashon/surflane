@@ -23,6 +23,10 @@ const en = {
       'Reflow without reordering.',
       'On narrow screens, regions stack in DOM order, so focus order matches the screen.',
     ],
+    [
+      'A component follows its region; the shell follows the window.',
+      "AppShell.Page, a Dialog, Sheet or Drawer body and a Dashboard.Panel are regions. A List, DescriptionList, FilterBar, Banner, Tabs, OtpField, FileUpload, EmptyState, Pagination or Grid in a region narrower than 30rem (480px) reflows as it does on a phone, so a side sheet on a wide screen reads like one; a Grid in a region under 48rem (768px) keeps at most two columns. The shell's rail, mobile header and page inset, and every touch target, still follow the window and the pointer.",
+    ],
   ],
   sections: {
     containers: 'Containers',
@@ -257,6 +261,10 @@ export const text: Record<Locale, typeof en> = {
       [
         '순서는 두고 배치만 바꾸세요.',
         '좁은 화면에서 영역은 DOM 순서대로 쌓여 포커스 순서가 화면과 같습니다.',
+      ],
+      [
+        '컴포넌트는 영역을, 셸은 창을 따릅니다.',
+        'AppShell.Page, Dialog·Sheet·Drawer의 본문, Dashboard.Panel은 영역입니다. 30rem(480px)보다 좁은 영역에 놓인 List, DescriptionList, FilterBar, Banner, Tabs, OtpField, FileUpload, EmptyState, Pagination, Grid는 휴대폰에서처럼 배치를 바꿉니다. 그래서 넓은 화면의 사이드 시트도 휴대폰처럼 읽힙니다. 48rem(768px)보다 좁은 영역의 Grid는 최대 두 열입니다. 셸의 레일, 모바일 헤더, 페이지 여백과 모든 터치 대상은 여전히 창과 포인터를 따릅니다.',
       ],
     ],
     sections: {

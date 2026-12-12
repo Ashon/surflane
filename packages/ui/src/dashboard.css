@@ -49,6 +49,9 @@
   }
   /* The header keeps its height; the content takes the rest of a stretched row. */
   .surf-dashboard-panel {
+    /* A region components measure. The panel's own span still reads the
+       dashboard's width. */
+    container: surf-region / inline-size;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     align-content: start;

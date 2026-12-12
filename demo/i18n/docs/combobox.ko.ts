@@ -1,7 +1,7 @@
 import type { DocKo } from './types'
 export const doc: DocKo = {
   usage:
-    '검색이 필요할 만큼 긴 목록에서 고르세요. Combobox는 단일 선택과 여러 값용 Chips 레이아웃을 지원합니다(예: 역할). Input에 Field.Label이나 네이티브 label로 이름을 지으세요. Clear, Trigger, ChipRemove 액션 이름도 주세요. 명령과 그 설명처럼 라벨보다 많은 것을 보여 주는 옵션은 ItemContent 안에 ItemTitle과 ItemDescription을 두세요.',
+    '검색이 필요할 만큼 긴 목록에서 고르세요. Combobox는 단일 선택과 여러 값용 Chips 레이아웃을 지원합니다(예: 역할). Input에 Field.Label이나 네이티브 label로 이름을 지으세요. Clear, Trigger, ChipRemove 액션 이름도 주세요. 명령과 그 설명처럼 레이블보다 많은 것을 보여 주는 옵션은 ItemContent 안에 ItemTitle과 ItemDescription을 두세요.',
   avoid:
     '임의의 검색 텍스트를 유효한 선택으로 제출하지 마세요. 자유 텍스트가 유효하면 Autocomplete를 쓰세요. Autocomplete는 자유 텍스트를 저장합니다.',
   keyboard: [

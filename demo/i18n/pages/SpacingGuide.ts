@@ -67,7 +67,7 @@ export const text: Record<Locale, typeof en> = {
         '한 항목의 부분',
         '4–8px',
         '--surf-space-1, --surf-space-2',
-        '아이콘과 라벨, 라벨과 입력',
+        '아이콘과 레이블, 레이블과 입력',
       ],
       ['한 줄의 컨트롤', '8px', '--surf-space-2', '액션 행의 버튼'],
       ['필드와 그 액션', '16px', '--surf-space-4', '입력과 그 아래 버튼'],

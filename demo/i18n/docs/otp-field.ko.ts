@@ -24,7 +24,7 @@ export const doc: DocKo = {
       '단일 제출 값; 외부 폼 소유권; 네이티브 검증',
     'Root.disabled / readOnly / mask':
       '비활성 / 편집 불가 / 시각적 문자 마스킹',
-    'Input.aria-label': '첫 슬롯 이후 슬롯의 위치별 라벨',
+    'Input.aria-label': '첫 슬롯 이후 슬롯의 위치별 레이블',
     'Group / Separator':
       '선택적 flex 그룹화; 장식 Separator는 aria-hidden=true',
     'render / ref / className': '실제 DOM ref와 Base UI 상태 콜백',

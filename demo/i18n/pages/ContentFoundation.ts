@@ -1,5 +1,73 @@
 import type { Locale } from '../../i18n'
 
+// Bilingual samples, the same on both pages, so a reader compares the two languages
+// line by line. Each template row is [English, Korean]; each term is [English,
+// Korean, the Korean word it replaces].
+export const templateSamples = [
+  ['Restart service', '서비스 다시 시작'],
+  ['Deploying checkout-api…', 'checkout-api 배포 중…'],
+  [
+    'Deployed checkout-api to production.',
+    'checkout-api를 프로덕션에 배포했습니다.',
+  ],
+  [
+    "Couldn't deploy checkout-api. The image tag v2.4.1 doesn't exist. Check the tag and deploy again.",
+    'checkout-api를 배포하지 못했습니다. 이미지 태그 v2.4.1이 없습니다. 태그를 확인하고 다시 배포하세요.',
+  ],
+  [
+    'Restarted 9 of 12 services. 3 failed; retry them from the list.',
+    '서비스 12개 중 9개를 다시 시작했습니다. 실패한 3개는 목록에서 다시 시도하세요.',
+  ],
+  [
+    "You can't change billing. Ask a workspace owner for access.",
+    '결제 설정을 바꿀 권한이 없습니다. 워크스페이스 소유자에게 권한을 요청하세요.',
+  ],
+  [
+    'Showing values from 10:42. Reconnecting…',
+    '10:42 기준 값입니다. 다시 연결하는 중…',
+  ],
+  [
+    "Delete checkout-api? Its 4 deployments and their logs are deleted too, and this can't be undone. [Delete service]",
+    'checkout-api를 삭제할까요? 배포 4개와 로그도 함께 삭제되며 되돌릴 수 없습니다. [서비스 삭제]',
+  ],
+  [
+    'Type checkout-api to delete it for all 6 members of Payments.',
+    'Payments 팀원 6명 모두에게서 삭제하려면 checkout-api를 입력하세요.',
+  ],
+  ['Archived 3 runs. [Undo]', '실행 3개를 보관했습니다. [실행 취소]'],
+  [
+    'No services yet. Create one to deploy it.',
+    '아직 서비스가 없습니다. 서비스를 만들어 배포하세요.',
+  ],
+  [
+    'No services match "billing". Clear the filter to see all services.',
+    '"billing"과 일치하는 서비스가 없습니다. 필터를 지워 전체 서비스를 확인하세요.',
+  ],
+  [
+    "— in a dense cell; Not set for a setting no one chose; Not available when the source can't report it",
+    '밀집된 칸에는 —, 아무도 정하지 않은 설정에는 설정 안 됨, 출처가 알려 주지 못하는 값에는 없음',
+  ],
+  ['Notify owners when a run fails', '실행이 실패하면 담당자에게 알림'],
+  ['e.g. checkout-api', '예: checkout-api'],
+] as const
+export const glossaryTerms = [
+  ['Retry', '다시 시도', '재시도'],
+  ['Load, Loading', '불러오기, 불러오는 중', '로드'],
+  ['Refresh', '새로고침', '새로 고침'],
+  ['Label', '레이블', '라벨'],
+  ['Upload', '업로드', '올리기'],
+  ['Remove', '제거', '빼기'],
+  ['Delete', '삭제', '제거'],
+  ['Archive', '보관', '삭제'],
+  ['Deploy', '배포', '릴리스'],
+  ['Release', '릴리스', '배포'],
+  ['Run', '실행', '작업'],
+  ['Job', '작업', '실행'],
+  ['Cancel', '취소', '중지'],
+  ['Stop', '중지', '취소'],
+  ['Copied', '복사됨', '복사함'],
+] as const
+
 const en = {
   principles: [
     [
@@ -21,6 +89,8 @@ const en = {
   ],
   sections: {
     writing: 'Interface text',
+    templates: 'Copy templates',
+    glossary: 'Terms',
     formatting: 'Numbers, dates, and time zones',
     direction: 'Language and direction',
     labels: 'Component labels',
@@ -47,6 +117,51 @@ const en = {
   writingErrorAfter: ' covers where results stay and how they are announced.',
   writingKorean:
     'Korean copy describes with -합니다 and instructs with -하세요, attaches a counter to its numeral (검사 2개), and avoids translationese such as -에 대한 and -을 통해.',
+  templatesIntro:
+    "Most of a console's text is states, errors and confirmations, written by whoever builds the screen. Start from these. Brackets mark a button.",
+  templatesLabel: 'Copy templates',
+  templatesCaption: 'A template for each situation, in English and Korean',
+  templateColumns: ['Situation', 'English', 'Korean'],
+  templates: [
+    'Action: a verb and its object',
+    'In progress: an ellipsis, never past tense',
+    'Done: past tense, once the work is done',
+    'Failure: what failed, why, and the next step',
+    'Partial: the count, the failures, the way on',
+    'Permission: who can grant it',
+    'Stale: the time of the values shown',
+    'Destructive: the object, what goes with it, whether it can be undone, and a button that names the action',
+    'Affects others: type the name, and say who',
+    'Reversible: act, then offer undo, instead of a confirmation',
+    'Empty on first use: what to create',
+    'Empty after a filter: the filter, and how to clear it',
+    'Missing value: zero is a value; missing is not',
+    'Setting: name the on state',
+    'Placeholder: an example, never the label',
+  ],
+  glossaryIntro:
+    "One word for each concept, in both languages. The last column is the word that drifts in, or that means something else: don't use it for this concept.",
+  glossaryLabel: 'Interface terms',
+  glossaryCaption:
+    'The English and Korean word for each concept, and the word not to use',
+  glossaryColumns: ['Concept', 'English', 'Korean', 'Not'],
+  glossary: [
+    'Try a failed action again',
+    'Fetch data to show',
+    'Fetch the latest values again',
+    'The name a control shows',
+    'Send a file',
+    'Take out of a list, keeping the data',
+    'Destroy data for good',
+    'Put out of sight, restorable',
+    'Put a build into an environment',
+    'Publish a version',
+    'One execution of a job',
+    'What runs, defined once',
+    "Stop what hasn't started, or close a dialog",
+    'Halt what is running',
+    'Put on the clipboard',
+  ],
   formattingIntro:
     "The locale sets number and date formats, and the time zone sets an instant's local time. Change both below, and compare the times around a DST change with the UTC source. Currency stays USD.",
   formattingLocaleLabel: 'Formatting locale',
@@ -112,6 +227,8 @@ export const text: Record<Locale, typeof en> = {
     ],
     sections: {
       writing: '인터페이스 문구',
+      templates: '문구 템플릿',
+      glossary: '용어',
       formatting: '숫자, 날짜, 시간대',
       direction: '언어와 방향',
       labels: '컴포넌트 레이블',
@@ -132,6 +249,50 @@ export const text: Record<Locale, typeof en> = {
     writingErrorAfter: '에서 다룹니다.',
     writingKorean:
       '한국어 문구는 설명에 -합니다, 안내에 -하세요를 쓰고, 단위는 숫자에 붙이며(검사 2개), -에 대한이나 -을 통해 같은 번역투를 피합니다.',
+    templatesIntro:
+      '콘솔 문구는 대부분 상태, 오류, 확인이고, 화면을 만드는 사람이 씁니다. 이 틀에서 시작하세요. 대괄호는 버튼입니다.',
+    templatesLabel: '문구 템플릿',
+    templatesCaption: '상황마다 영어와 한국어로 쓴 템플릿',
+    templateColumns: ['상황', '영어', '한국어'],
+    templates: [
+      '동작: 동사와 대상',
+      '진행 중: 말줄임표, 과거형은 쓰지 않음',
+      '완료: 작업이 끝난 뒤 과거형',
+      '실패: 무엇이, 왜 실패했고 다음에 할 일',
+      '일부 실패: 개수, 실패한 것, 이어 갈 방법',
+      '권한: 누가 권한을 줄 수 있는지',
+      '오래된 값: 보이는 값의 시각',
+      '삭제: 대상, 함께 사라지는 것, 되돌릴 수 있는지, 동작을 말하는 버튼',
+      '다른 사람에게 영향: 이름 입력과 영향받는 사람',
+      '되돌릴 수 있음: 확인 대신 실행하고 실행 취소 제공',
+      '처음 빈 상태: 무엇을 만들지',
+      '필터 후 빈 상태: 필터와 지우는 방법',
+      '빈 값: 0은 값이고 빈 값은 값이 아님',
+      '설정: 켜진 상태를 말함',
+      '플레이스홀더: 레이블이 아닌 예시',
+    ],
+    glossaryIntro:
+      '개념마다 두 언어에서 한 단어만 씁니다. 마지막 열은 섞여 들어오거나 뜻이 다른 단어이니 이 개념에는 쓰지 마세요.',
+    glossaryLabel: '인터페이스 용어',
+    glossaryCaption: '개념마다 쓰는 영어와 한국어 단어, 쓰지 않는 단어',
+    glossaryColumns: ['개념', '영어', '한국어', '쓰지 않음'],
+    glossary: [
+      '실패한 동작을 다시 함',
+      '보여 줄 데이터를 가져옴',
+      '최신 값을 다시 가져옴',
+      '컨트롤에 보이는 이름',
+      '파일을 보냄',
+      '목록에서 빼되 데이터는 남김',
+      '데이터를 완전히 없앰',
+      '안 보이게 두되 되살릴 수 있음',
+      '빌드를 환경에 올림',
+      '버전을 공개함',
+      '작업을 한 번 실행한 것',
+      '실행되는 것, 한 번 정의함',
+      '시작 전인 것을 멈추거나 대화상자를 닫음',
+      '실행 중인 것을 멈춤',
+      '클립보드에 넣음',
+    ],
     formattingIntro:
       '로케일은 숫자와 날짜 형식을, 시간대는 순간의 현지 시각을 정합니다. 아래에서 둘을 바꾸고 DST 변경 전후 시각을 UTC 원본과 비교해 보세요. 통화는 USD로 고정입니다.',
     formattingLocaleLabel: '표기 로케일',

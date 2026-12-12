@@ -52,7 +52,7 @@ export const text: Record<Locale, typeof en> = {
   ko: {
     resultState: '결과 상태',
     ready: '준비됨',
-    loading: '로드 중',
+    loading: '불러오는 중',
     error: '오류',
     permissionRestricted: '권한 제한됨',
     initiallyEmpty: '처음부터 비어 있음',
@@ -63,7 +63,7 @@ export const text: Record<Locale, typeof en> = {
     summary: (resources, selected, visibleSelections) =>
       `${resources}개 리소스 / ${selected}개 선택 / ${visibleSelections}개 표시 선택`,
     previewState: (mode: string) => `미리보기 상태: ${mode}`,
-    loadingPreview: '리소스 미리보기 로드 중',
+    loadingPreview: '리소스 미리보기 불러오는 중',
     waitingDescription:
       '미리보기 리소스를 기다리는 중입니다. 결과 상태를 변경하여 계속하세요.',
     loadFailedTitle: '리소스를 불러올 수 없습니다',

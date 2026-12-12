@@ -55,7 +55,7 @@ test('the time range picker reads in Korean', async ({ page }) => {
     { useInnerText: true },
   )
   await expect(
-    group.getByRole('button', { name: '지금 새로 고침' }),
+    group.getByRole('button', { name: '지금 새로고침' }),
   ).toBeVisible()
 })
 test('refreshes pause while the page is hidden and one runs when it shows again', async ({

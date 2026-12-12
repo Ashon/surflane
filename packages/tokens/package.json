@@ -41,6 +41,7 @@
     },
     "./catalog.json": "./catalog.json",
     "./tailwind.css": "./tailwind.css",
+    "./tailwind-strict.css": "./tailwind-strict.css",
     "./theme-builder": {
       "types": "./theme-builder.d.ts",
       "import": "./theme-builder.js"

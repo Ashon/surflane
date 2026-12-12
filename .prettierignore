@@ -2,4 +2,5 @@
 packages/tokens/catalog.json
 packages/tokens/theme.json
 packages/tokens/tailwind.css
+packages/tokens/tailwind-strict.css
 packages/tokens/themes/

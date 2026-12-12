@@ -62,7 +62,7 @@ export const text: Record<Locale, typeof en> = {
       ready: '준비됨',
       loading: '불러오는 중',
       refreshing: '새로 고치는 중',
-      stale: '새로 고침 실패',
+      stale: '새로고침 실패',
       error: '오류',
     },
   },

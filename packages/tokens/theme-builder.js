@@ -150,6 +150,10 @@ export function createTheme({ neutral, accent, radius } = {}) {
     for (const mode of ['dark', 'light'])
       for (const [token, name] of Object.entries(neutralRoles[mode]))
         theme[mode][token] = name === 'white' ? 'oklch(1 0 0)' : step(name)
+    // The reference ramp follows the roles, so neutrals a product derives from it
+    // keep the theme's tint.
+    for (const name of Object.keys(grays))
+      theme.shared[`--surf-gray-${name}`] = step(name)
   }
   if (accent) {
     const hue = ((accent.hue % 360) + 360) % 360

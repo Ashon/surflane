@@ -27,7 +27,7 @@ export const doc: DocKo = {
     'Group.size':
       'small | default | large: small은 Root.size처럼 묶음 안의 모든 값을 작은 수치로 둡니다',
     'Group.labelHidden':
-      '위의 패널 제목이 이미 말해 줄 때 라벨을 보이지 않고 묶음 이름으로만 씁니다. "노드별 남은 디스크"처럼 따로 이름을 주세요',
+      '위의 패널 제목이 이미 말해 줄 때 레이블을 보이지 않고 묶음 이름으로만 씁니다. "노드별 남은 디스크"처럼 따로 이름을 주세요',
     'Root / Label / Value / Caption': '네이티브 dl, dt, dd 속성',
   },
 }

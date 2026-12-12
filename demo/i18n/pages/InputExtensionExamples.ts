@@ -60,7 +60,7 @@ export const text: Record<Locale, typeof en> = {
     resetSearch: '검색 초기화',
     controlledSearchTag: '제어 검색 태그',
     tagDescription:
-      '객체 제안은 라벨을 제공합니다. 입력은 자유 텍스트로 유지됩니다. 이 필드는 위 폼에 속합니다.',
+      '객체 제안은 레이블을 제공합니다. 입력은 자유 텍스트로 유지됩니다. 이 필드는 위 폼에 속합니다.',
     searchOrEnterTag: '태그를 검색하거나 입력하세요…',
     showTags: '태그 표시',
     noSuggestedTags: '제안된 태그가 없습니다.',

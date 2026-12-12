@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "f3f35a10122a290131ff71a19b38e81acb91b0bce3534bb05d19e0f6b4eddb9c",
+  "sourceHash": "eb7d6372462fbd8d5b3f8d526ed505c88a5f4937f6886bdcfd48d883b7a4588e",
   "sources": [
     "tokens.css",
     "foundation-tokens.css",
@@ -17,10 +17,17 @@
     "Motion",
     "Layers"
   ],
+  "tiers": [
+    "reference",
+    "base",
+    "role",
+    "component"
+  ],
   "tokens": [
     {
       "name": "--surf-badge-caution-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -28,7 +35,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-status-caution-fg) 3%, var(--surf-status-caution-bg))",
           "file": "tokens.css",
-          "line": 869
+          "line": 888
         }
       ],
       "aliases": [
@@ -39,6 +46,7 @@
     {
       "name": "--surf-badge-danger-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -46,7 +54,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-status-danger-fg) 3%, var(--surf-status-danger-bg))",
           "file": "tokens.css",
-          "line": 864
+          "line": 883
         }
       ],
       "aliases": [
@@ -57,6 +65,7 @@
     {
       "name": "--surf-badge-info-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -64,7 +73,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-status-info-fg) 3%, var(--surf-status-info-bg))",
           "file": "tokens.css",
-          "line": 875
+          "line": 894
         }
       ],
       "aliases": [
@@ -75,6 +84,7 @@
     {
       "name": "--surf-badge-neutral-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -82,7 +92,7 @@
           "context": ":root",
           "value": "var(--surf-status-neutral-bg)",
           "file": "tokens.css",
-          "line": 858
+          "line": 877
         }
       ],
       "aliases": [
@@ -92,6 +102,7 @@
     {
       "name": "--surf-badge-progress-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -99,7 +110,7 @@
           "context": ":root",
           "value": "var(--surf-status-progress-bg)",
           "file": "tokens.css",
-          "line": 874
+          "line": 893
         }
       ],
       "aliases": [
@@ -109,6 +120,7 @@
     {
       "name": "--surf-badge-success-bg",
       "category": "Status",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -116,7 +128,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-status-success-fg) 3%, var(--surf-status-success-bg))",
           "file": "tokens.css",
-          "line": 859
+          "line": 878
         }
       ],
       "aliases": [
@@ -127,6 +139,7 @@
     {
       "name": "--surf-brand",
       "category": "Color",
+      "tier": "base",
       "type": "color",
       "description": "Surface for primary actions and limited emphasis",
       "variants": [
@@ -146,7 +159,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.82 0.12 210)",
           "file": "tokens.css",
-          "line": 611
+          "line": 630
         }
       ],
       "aliases": []
@@ -154,6 +167,7 @@
     {
       "name": "--surf-brand-ink",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Link and brand text color with contrast against the background",
       "variants": [
@@ -173,7 +187,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.2368845 0.00973297 248.23792711)",
           "file": "tokens.css",
-          "line": 612
+          "line": 631
         }
       ],
       "aliases": []
@@ -181,6 +195,7 @@
     {
       "name": "--surf-brand-mark",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Brand as a mark on the sheet, such as a progress fill; darker in light themes for 3:1",
       "variants": [
@@ -200,7 +215,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-brand) min(l, 0.6) min(c, 0.12) h)",
           "file": "tokens.css",
-          "line": 593
+          "line": 612
         }
       ],
       "aliases": [
@@ -210,6 +225,7 @@
     {
       "name": "--surf-brand-tint",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -229,7 +245,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.82 0.12 210 / 0.30196078)",
           "file": "tokens.css",
-          "line": 616
+          "line": 635
         }
       ],
       "aliases": []
@@ -237,6 +253,7 @@
     {
       "name": "--surf-canvas",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Main content surface that holds work or documents",
       "variants": [
@@ -256,7 +273,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(1 0 0)",
           "file": "tokens.css",
-          "line": 599
+          "line": 618
         }
       ],
       "aliases": []
@@ -264,6 +281,7 @@
     {
       "name": "--surf-caution",
       "category": "Color",
+      "tier": "base",
       "type": "color",
       "description": "",
       "variants": [
@@ -283,7 +301,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.88362398 0.17366333 93.66977695)",
           "file": "tokens.css",
-          "line": 624
+          "line": 643
         }
       ],
       "aliases": []
@@ -291,6 +309,7 @@
     {
       "name": "--surf-chart-accent",
       "category": "Color",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -298,7 +317,7 @@
           "context": ":root",
           "value": "var(--surf-brand-mark)",
           "file": "tokens.css",
-          "line": 888
+          "line": 907
         }
       ],
       "aliases": [
@@ -308,6 +327,7 @@
     {
       "name": "--surf-chart-category-1",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -315,341 +335,17 @@
           "context": ":root",
           "value": "oklch(0.76 0.12 250)",
           "file": "tokens.css",
-          "line": 917
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.5 0.14 255)",
-          "file": "tokens.css",
-          "line": 944
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.5 0.14 255)",
-          "file": "tokens.css",
-          "line": 971
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-10",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.92 0.1 160)",
-          "file": "tokens.css",
-          "line": 926
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.4 0.09 160)",
-          "file": "tokens.css",
-          "line": 953
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.4 0.09 160)",
-          "file": "tokens.css",
-          "line": 980
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-11",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.88 0.085 215)",
-          "file": "tokens.css",
-          "line": 927
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.44 0.075 215)",
-          "file": "tokens.css",
-          "line": 954
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.44 0.075 215)",
-          "file": "tokens.css",
-          "line": 981
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-12",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.87 0.065 52)",
-          "file": "tokens.css",
-          "line": 928
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.42 0.105 52)",
-          "file": "tokens.css",
-          "line": 955
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.42 0.105 52)",
-          "file": "tokens.css",
-          "line": 982
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-13",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.56 0.12 250)",
-          "file": "tokens.css",
-          "line": 929
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.64 0.14 255)",
-          "file": "tokens.css",
-          "line": 956
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.64 0.14 255)",
-          "file": "tokens.css",
-          "line": 983
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-14",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.55 0.14 135)",
-          "file": "tokens.css",
-          "line": 930
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.62 0.13 140)",
-          "file": "tokens.css",
-          "line": 957
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.62 0.13 140)",
-          "file": "tokens.css",
-          "line": 984
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-15",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.61 0.12 310)",
-          "file": "tokens.css",
-          "line": 931
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.64 0.15 310)",
-          "file": "tokens.css",
-          "line": 958
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.64 0.15 310)",
-          "file": "tokens.css",
-          "line": 985
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-16",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.64 0.13 80)",
-          "file": "tokens.css",
-          "line": 932
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.64 0.12 70)",
-          "file": "tokens.css",
-          "line": 959
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.64 0.12 70)",
-          "file": "tokens.css",
-          "line": 986
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-17",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.68 0.095 345)",
-          "file": "tokens.css",
-          "line": 933
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.58 0.12 345)",
-          "file": "tokens.css",
-          "line": 960
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.58 0.12 345)",
-          "file": "tokens.css",
-          "line": 987
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-18",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.58 0.14 25)",
-          "file": "tokens.css",
-          "line": 934
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.64 0.17 25)",
-          "file": "tokens.css",
-          "line": 961
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.64 0.17 25)",
-          "file": "tokens.css",
-          "line": 988
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-19",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.67 0.065 280)",
-          "file": "tokens.css",
-          "line": 935
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.58 0.12 280)",
-          "file": "tokens.css",
-          "line": 962
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.58 0.12 280)",
-          "file": "tokens.css",
-          "line": 989
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-2",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.8 0.14 135)",
-          "file": "tokens.css",
-          "line": 918
-        },
-        {
-          "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.52 0.12 140)",
-          "file": "tokens.css",
-          "line": 945
-        },
-        {
-          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.52 0.12 140)",
-          "file": "tokens.css",
-          "line": 972
-        }
-      ],
-      "aliases": []
-    },
-    {
-      "name": "--surf-chart-category-20",
-      "category": "Color",
-      "type": "color",
-      "description": "",
-      "variants": [
-        {
-          "context": ":root",
-          "value": "oklch(0.73 0.105 108)",
-          "file": "tokens.css",
           "line": 936
         },
         {
           "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.59 0.09 108)",
+          "value": "oklch(0.5 0.14 255)",
           "file": "tokens.css",
           "line": 963
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.59 0.09 108)",
+          "value": "oklch(0.5 0.14 255)",
           "file": "tokens.css",
           "line": 990
         }
@@ -657,26 +353,307 @@
       "aliases": []
     },
     {
-      "name": "--surf-chart-category-21",
+      "name": "--surf-chart-category-10",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
         {
           "context": ":root",
-          "value": "oklch(0.63 0.11 185)",
+          "value": "oklch(0.92 0.1 160)",
+          "file": "tokens.css",
+          "line": 945
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.4 0.09 160)",
+          "file": "tokens.css",
+          "line": 972
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.4 0.09 160)",
+          "file": "tokens.css",
+          "line": 999
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-11",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.88 0.085 215)",
+          "file": "tokens.css",
+          "line": 946
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.44 0.075 215)",
+          "file": "tokens.css",
+          "line": 973
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.44 0.075 215)",
+          "file": "tokens.css",
+          "line": 1000
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-12",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.87 0.065 52)",
+          "file": "tokens.css",
+          "line": 947
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.42 0.105 52)",
+          "file": "tokens.css",
+          "line": 974
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.42 0.105 52)",
+          "file": "tokens.css",
+          "line": 1001
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-13",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.56 0.12 250)",
+          "file": "tokens.css",
+          "line": 948
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.64 0.14 255)",
+          "file": "tokens.css",
+          "line": 975
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.64 0.14 255)",
+          "file": "tokens.css",
+          "line": 1002
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-14",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.55 0.14 135)",
+          "file": "tokens.css",
+          "line": 949
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.62 0.13 140)",
+          "file": "tokens.css",
+          "line": 976
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.62 0.13 140)",
+          "file": "tokens.css",
+          "line": 1003
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-15",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.61 0.12 310)",
+          "file": "tokens.css",
+          "line": 950
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.64 0.15 310)",
+          "file": "tokens.css",
+          "line": 977
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.64 0.15 310)",
+          "file": "tokens.css",
+          "line": 1004
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-16",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.64 0.13 80)",
+          "file": "tokens.css",
+          "line": 951
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.64 0.12 70)",
+          "file": "tokens.css",
+          "line": 978
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.64 0.12 70)",
+          "file": "tokens.css",
+          "line": 1005
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-17",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.68 0.095 345)",
+          "file": "tokens.css",
+          "line": 952
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.58 0.12 345)",
+          "file": "tokens.css",
+          "line": 979
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.58 0.12 345)",
+          "file": "tokens.css",
+          "line": 1006
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-18",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.58 0.14 25)",
+          "file": "tokens.css",
+          "line": 953
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.64 0.17 25)",
+          "file": "tokens.css",
+          "line": 980
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.64 0.17 25)",
+          "file": "tokens.css",
+          "line": 1007
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-19",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.67 0.065 280)",
+          "file": "tokens.css",
+          "line": 954
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.58 0.12 280)",
+          "file": "tokens.css",
+          "line": 981
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.58 0.12 280)",
+          "file": "tokens.css",
+          "line": 1008
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-2",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.8 0.14 135)",
           "file": "tokens.css",
           "line": 937
         },
         {
           "context": ":root[data-theme=\"light\"]",
-          "value": "oklch(0.63 0.085 190)",
+          "value": "oklch(0.52 0.12 140)",
           "file": "tokens.css",
           "line": 964
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
-          "value": "oklch(0.63 0.085 190)",
+          "value": "oklch(0.52 0.12 140)",
           "file": "tokens.css",
           "line": 991
         }
@@ -684,8 +661,65 @@
       "aliases": []
     },
     {
+      "name": "--surf-chart-category-20",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.73 0.105 108)",
+          "file": "tokens.css",
+          "line": 955
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.59 0.09 108)",
+          "file": "tokens.css",
+          "line": 982
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.59 0.09 108)",
+          "file": "tokens.css",
+          "line": 1009
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-chart-category-21",
+      "category": "Color",
+      "tier": "component",
+      "type": "color",
+      "description": "",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.63 0.11 185)",
+          "file": "tokens.css",
+          "line": 956
+        },
+        {
+          "context": ":root[data-theme=\"light\"]",
+          "value": "oklch(0.63 0.085 190)",
+          "file": "tokens.css",
+          "line": 983
+        },
+        {
+          "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
+          "value": "oklch(0.63 0.085 190)",
+          "file": "tokens.css",
+          "line": 1010
+        }
+      ],
+      "aliases": []
+    },
+    {
       "name": "--surf-chart-category-22",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -693,19 +727,19 @@
           "context": ":root",
           "value": "oklch(0.71 0.1 160)",
           "file": "tokens.css",
-          "line": 938
+          "line": 957
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.58 0.09 160)",
           "file": "tokens.css",
-          "line": 965
+          "line": 984
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.58 0.09 160)",
           "file": "tokens.css",
-          "line": 992
+          "line": 1011
         }
       ],
       "aliases": []
@@ -713,6 +747,7 @@
     {
       "name": "--surf-chart-category-23",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -720,19 +755,19 @@
           "context": ":root",
           "value": "oklch(0.7 0.085 215)",
           "file": "tokens.css",
-          "line": 939
+          "line": 958
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.58 0.075 215)",
           "file": "tokens.css",
-          "line": 966
+          "line": 985
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.58 0.075 215)",
           "file": "tokens.css",
-          "line": 993
+          "line": 1012
         }
       ],
       "aliases": []
@@ -740,6 +775,7 @@
     {
       "name": "--surf-chart-category-24",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -747,19 +783,19 @@
           "context": ":root",
           "value": "oklch(0.69 0.065 52)",
           "file": "tokens.css",
-          "line": 940
+          "line": 959
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.6 0.105 52)",
           "file": "tokens.css",
-          "line": 967
+          "line": 986
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.6 0.105 52)",
           "file": "tokens.css",
-          "line": 994
+          "line": 1013
         }
       ],
       "aliases": []
@@ -767,6 +803,7 @@
     {
       "name": "--surf-chart-category-3",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -774,19 +811,19 @@
           "context": ":root",
           "value": "oklch(0.74 0.12 310)",
           "file": "tokens.css",
-          "line": 919
+          "line": 938
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.5 0.15 310)",
           "file": "tokens.css",
-          "line": 946
+          "line": 965
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.5 0.15 310)",
           "file": "tokens.css",
-          "line": 973
+          "line": 992
         }
       ],
       "aliases": []
@@ -794,6 +831,7 @@
     {
       "name": "--surf-chart-category-4",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -801,19 +839,19 @@
           "context": ":root",
           "value": "oklch(0.82 0.13 80)",
           "file": "tokens.css",
-          "line": 920
+          "line": 939
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.56 0.12 70)",
           "file": "tokens.css",
-          "line": 947
+          "line": 966
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.56 0.12 70)",
           "file": "tokens.css",
-          "line": 974
+          "line": 993
         }
       ],
       "aliases": []
@@ -821,6 +859,7 @@
     {
       "name": "--surf-chart-category-5",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -828,19 +867,19 @@
           "context": ":root",
           "value": "oklch(0.86 0.095 345)",
           "file": "tokens.css",
-          "line": 921
+          "line": 940
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.4 0.12 345)",
           "file": "tokens.css",
-          "line": 948
+          "line": 967
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.4 0.12 345)",
           "file": "tokens.css",
-          "line": 975
+          "line": 994
         }
       ],
       "aliases": []
@@ -848,6 +887,7 @@
     {
       "name": "--surf-chart-category-6",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -855,19 +895,19 @@
           "context": ":root",
           "value": "oklch(0.74 0.14 25)",
           "file": "tokens.css",
-          "line": 922
+          "line": 941
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.54 0.17 25)",
           "file": "tokens.css",
-          "line": 949
+          "line": 968
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.54 0.17 25)",
           "file": "tokens.css",
-          "line": 976
+          "line": 995
         }
       ],
       "aliases": []
@@ -875,6 +915,7 @@
     {
       "name": "--surf-chart-category-7",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -882,19 +923,19 @@
           "context": ":root",
           "value": "oklch(0.84 0.065 280)",
           "file": "tokens.css",
-          "line": 923
+          "line": 942
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.38 0.12 280)",
           "file": "tokens.css",
-          "line": 950
+          "line": 969
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.38 0.12 280)",
           "file": "tokens.css",
-          "line": 977
+          "line": 996
         }
       ],
       "aliases": []
@@ -902,6 +943,7 @@
     {
       "name": "--surf-chart-category-8",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -909,19 +951,19 @@
           "context": ":root",
           "value": "oklch(0.9 0.105 108)",
           "file": "tokens.css",
-          "line": 924
+          "line": 943
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.45 0.09 108)",
           "file": "tokens.css",
-          "line": 951
+          "line": 970
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.45 0.09 108)",
           "file": "tokens.css",
-          "line": 978
+          "line": 997
         }
       ],
       "aliases": []
@@ -929,6 +971,7 @@
     {
       "name": "--surf-chart-category-9",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -936,19 +979,19 @@
           "context": ":root",
           "value": "oklch(0.78 0.11 185)",
           "file": "tokens.css",
-          "line": 925
+          "line": 944
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.52 0.09 190)",
           "file": "tokens.css",
-          "line": 952
+          "line": 971
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.52 0.09 190)",
           "file": "tokens.css",
-          "line": 979
+          "line": 998
         }
       ],
       "aliases": []
@@ -956,6 +999,7 @@
     {
       "name": "--surf-chart-context",
       "category": "Color",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -963,7 +1007,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 45%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 891
+          "line": 910
         }
       ],
       "aliases": [
@@ -974,6 +1018,7 @@
     {
       "name": "--surf-chart-line-quiet-ratio",
       "category": "Shape",
+      "tier": "component",
       "type": "value",
       "description": "The share of the line weight a comparison or a plan draws at; 1 gives every line the same weight",
       "variants": [
@@ -989,6 +1034,7 @@
     {
       "name": "--surf-chart-line-width",
       "category": "Shape",
+      "tier": "component",
       "type": "value",
       "description": "A chart series line's weight, which the legend's swatches follow",
       "variants": [
@@ -1004,6 +1050,7 @@
     {
       "name": "--surf-chart-series-1",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1011,7 +1058,7 @@
           "context": ":root",
           "value": "var(--surf-brand-ink)",
           "file": "tokens.css",
-          "line": 902
+          "line": 921
         }
       ],
       "aliases": [
@@ -1021,6 +1068,7 @@
     {
       "name": "--surf-chart-series-2",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1028,7 +1076,7 @@
           "context": ":root",
           "value": "var(--surf-ink-body)",
           "file": "tokens.css",
-          "line": 903
+          "line": 922
         }
       ],
       "aliases": [
@@ -1038,6 +1086,7 @@
     {
       "name": "--surf-chart-series-3",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1045,7 +1094,7 @@
           "context": ":root",
           "value": "var(--surf-ink-muted)",
           "file": "tokens.css",
-          "line": 904
+          "line": 923
         }
       ],
       "aliases": [
@@ -1055,6 +1104,7 @@
     {
       "name": "--surf-chrome",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Background for the header, sidebar and area outside the sheet",
       "variants": [
@@ -1074,7 +1124,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.9781762 0.0034179 247.8580546)",
           "file": "tokens.css",
-          "line": 598
+          "line": 617
         }
       ],
       "aliases": []
@@ -1082,6 +1132,7 @@
     {
       "name": "--surf-code-bg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -1101,7 +1152,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.95972296 0.00515149 247.87778139)",
           "file": "tokens.css",
-          "line": 601
+          "line": 620
         }
       ],
       "aliases": []
@@ -1109,6 +1160,7 @@
     {
       "name": "--surf-collection-inset",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -1122,7 +1174,7 @@
           "context": "@media (max-width: 760px) / :root",
           "value": "var(--surf-space-3)",
           "file": "tokens.css",
-          "line": 587
+          "line": 606
         }
       ],
       "aliases": [
@@ -1133,6 +1185,7 @@
     {
       "name": "--surf-control-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1152,7 +1205,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "var(--surf-canvas)",
           "file": "tokens.css",
-          "line": 722
+          "line": 741
         }
       ],
       "aliases": [
@@ -1163,6 +1216,7 @@
     {
       "name": "--surf-control-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1180,6 +1234,7 @@
     {
       "name": "--surf-control-choice-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "Soft default border for checkboxes, radios and switches",
       "variants": [
@@ -1187,19 +1242,19 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 60%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 761
+          "line": 780
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 75%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 791
+          "line": 810
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 75%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 804
+          "line": 823
         }
       ],
       "aliases": [
@@ -1210,6 +1265,7 @@
     {
       "name": "--surf-control-choice-hover-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "Stronger border for choice controls on hover",
       "variants": [
@@ -1217,19 +1273,19 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 75%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 766
+          "line": 785
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 90%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 796
+          "line": 815
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 90%, var(--surf-line))",
           "file": "tokens.css",
-          "line": 809
+          "line": 828
         }
       ],
       "aliases": [
@@ -1240,6 +1296,7 @@
     {
       "name": "--surf-control-choice-radius",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1247,7 +1304,7 @@
           "context": ":root",
           "value": "var(--surf-radius-sm)",
           "file": "tokens.css",
-          "line": 760
+          "line": 779
         }
       ],
       "aliases": [
@@ -1257,6 +1314,7 @@
     {
       "name": "--surf-control-choice-selected-bg",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1264,7 +1322,7 @@
           "context": ":root",
           "value": "var(--surf-brand)",
           "file": "tokens.css",
-          "line": 771
+          "line": 790
         }
       ],
       "aliases": [
@@ -1274,6 +1332,7 @@
     {
       "name": "--surf-control-choice-selected-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "State border that matches the selected surface",
       "variants": [
@@ -1281,7 +1340,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-control-choice-selected-bg) 54%, var(--surf-control-choice-selected-fg))",
           "file": "tokens.css",
-          "line": 777
+          "line": 796
         }
       ],
       "aliases": [
@@ -1292,6 +1351,7 @@
     {
       "name": "--surf-control-choice-selected-fg",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1299,7 +1359,7 @@
           "context": ":root",
           "value": "var(--surf-on-brand)",
           "file": "tokens.css",
-          "line": 782
+          "line": 801
         }
       ],
       "aliases": [
@@ -1309,6 +1369,7 @@
     {
       "name": "--surf-control-choice-selected-hover-bg",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "Hover surface that keeps the selected color",
       "variants": [
@@ -1316,7 +1377,7 @@
           "context": ":root",
           "value": "color-mix(in oklch, var(--surf-brand) 90%, var(--surf-on-brand))",
           "file": "tokens.css",
-          "line": 772
+          "line": 791
         }
       ],
       "aliases": [
@@ -1327,6 +1388,7 @@
     {
       "name": "--surf-control-choice-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1334,7 +1396,7 @@
           "context": ":root",
           "value": "20px",
           "file": "tokens.css",
-          "line": 758
+          "line": 777
         }
       ],
       "aliases": []
@@ -1342,6 +1404,7 @@
     {
       "name": "--surf-control-disabled-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1359,6 +1422,7 @@
     {
       "name": "--surf-control-disabled-opacity",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1374,6 +1438,7 @@
     {
       "name": "--surf-control-focus",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1391,6 +1456,7 @@
     {
       "name": "--surf-control-focus-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "Input surface that stays steady on hover while focused",
       "variants": [
@@ -1408,6 +1474,7 @@
     {
       "name": "--surf-control-focus-ring",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1426,6 +1493,7 @@
     {
       "name": "--surf-control-focus-ring-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1441,6 +1509,7 @@
     {
       "name": "--surf-control-height",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "36px on desktop, 44px on narrow screens and touch",
       "variants": [
@@ -1454,7 +1523,7 @@
           "context": "@media (max-width: 760px), (pointer: coarse) / :root",
           "value": "max(var(--surf-control-target-size), var(--surf-size-control-height-default))",
           "file": "tokens.css",
-          "line": 523
+          "line": 542
         },
         {
           "context": "@media (max-width: 760px), (pointer: coarse) / [data-ui-density]",
@@ -1471,6 +1540,7 @@
     {
       "name": "--surf-control-hover-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1488,6 +1558,7 @@
     {
       "name": "--surf-control-hover-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1505,6 +1576,7 @@
     {
       "name": "--surf-control-icon-gap",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1522,6 +1594,7 @@
     {
       "name": "--surf-control-icon-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1537,6 +1610,7 @@
     {
       "name": "--surf-control-padding-x",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1552,6 +1626,7 @@
     {
       "name": "--surf-control-placeholder",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -1571,7 +1646,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.5 0.0179 250.8)",
           "file": "tokens.css",
-          "line": 607
+          "line": 626
         }
       ],
       "aliases": []
@@ -1579,6 +1654,7 @@
     {
       "name": "--surf-control-radius",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1594,6 +1670,7 @@
     {
       "name": "--surf-control-switch-height",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1601,7 +1678,7 @@
           "context": ":root",
           "value": "22px",
           "file": "tokens.css",
-          "line": 784
+          "line": 803
         }
       ],
       "aliases": []
@@ -1609,6 +1686,7 @@
     {
       "name": "--surf-control-switch-thumb",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1616,7 +1694,7 @@
           "context": ":root",
           "value": "14px",
           "file": "tokens.css",
-          "line": 785
+          "line": 804
         }
       ],
       "aliases": []
@@ -1624,6 +1702,7 @@
     {
       "name": "--surf-control-switch-width",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1631,7 +1710,7 @@
           "context": ":root",
           "value": "36px",
           "file": "tokens.css",
-          "line": 783
+          "line": 802
         }
       ],
       "aliases": []
@@ -1639,6 +1718,7 @@
     {
       "name": "--surf-control-target-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "The target a control keeps on touch: 44px, or 24px in compact density",
       "variants": [
@@ -1669,6 +1749,7 @@
     {
       "name": "--surf-control-target-size-enhanced",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "The 44px target of WCAG 2.5.5, which a default control grows to on touch",
       "variants": [
@@ -1684,6 +1765,7 @@
     {
       "name": "--surf-control-target-size-min",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "The 24px target of WCAG 2.2 AA (2.5.8), the least a compact control keeps",
       "variants": [
@@ -1699,6 +1781,7 @@
     {
       "name": "--surf-control-text-min-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "Smallest text in a text field: none on desktop, 16px on narrow screens and touch so iOS does not zoom",
       "variants": [
@@ -1712,7 +1795,7 @@
           "context": "@media (max-width: 760px), (pointer: coarse) / :root",
           "value": "16px",
           "file": "tokens.css",
-          "line": 527
+          "line": 546
         }
       ],
       "aliases": []
@@ -1720,6 +1803,7 @@
     {
       "name": "--surf-danger",
       "category": "Color",
+      "tier": "base",
       "type": "color",
       "description": "",
       "variants": [
@@ -1739,7 +1823,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.64886666 0.23697091 26.97276512)",
           "file": "tokens.css",
-          "line": 625
+          "line": 644
         }
       ],
       "aliases": []
@@ -1747,6 +1831,7 @@
     {
       "name": "--surf-density-gap-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space between blocks: cards in a grid, Dashboard panels",
       "variants": [
@@ -1764,6 +1849,7 @@
     {
       "name": "--surf-density-inset-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space between a block's parts, such as a card's header and body",
       "variants": [
@@ -1781,6 +1867,7 @@
     {
       "name": "--surf-density-item-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space between the items of a run, such as actions or chips",
       "variants": [
@@ -1798,6 +1885,7 @@
     {
       "name": "--surf-density-padding-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space inside a surface's edge: a card, a panel, a dialog",
       "variants": [
@@ -1815,6 +1903,7 @@
     {
       "name": "--surf-density-row-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact height of a row that holds a control: menu items, sidebar links",
       "variants": [
@@ -1832,6 +1921,7 @@
     {
       "name": "--surf-density-row-padding-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space above and below a row's content: table cells, list items",
       "variants": [
@@ -1849,6 +1939,7 @@
     {
       "name": "--surf-density-section-compact",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Compact space between sections",
       "variants": [
@@ -1866,6 +1957,7 @@
     {
       "name": "--surf-dialog-enter-duration",
       "category": "Motion",
+      "tier": "component",
       "type": "duration",
       "description": "Fade-and-rise duration for dialog entry",
       "variants": [
@@ -1873,7 +1965,7 @@
           "context": ":root",
           "value": "var(--surf-motion-enter)",
           "file": "tokens.css",
-          "line": 747
+          "line": 766
         }
       ],
       "aliases": [
@@ -1883,6 +1975,7 @@
     {
       "name": "--surf-dialog-enter-offset",
       "category": "Motion",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -1890,7 +1983,7 @@
           "context": ":root",
           "value": "8px",
           "file": "tokens.css",
-          "line": 748
+          "line": 767
         }
       ],
       "aliases": []
@@ -1898,6 +1991,7 @@
     {
       "name": "--surf-dialog-exit-duration",
       "category": "Motion",
+      "tier": "component",
       "type": "duration",
       "description": "Closing completes immediately without waiting",
       "variants": [
@@ -1905,7 +1999,7 @@
           "context": ":root",
           "value": "0ms",
           "file": "tokens.css",
-          "line": 749
+          "line": 768
         }
       ],
       "aliases": []
@@ -1913,6 +2007,7 @@
     {
       "name": "--surf-duration-base",
       "category": "Motion",
+      "tier": "base",
       "type": "duration",
       "description": "",
       "variants": [
@@ -1928,6 +2023,7 @@
     {
       "name": "--surf-duration-fast",
       "category": "Motion",
+      "tier": "base",
       "type": "duration",
       "description": "",
       "variants": [
@@ -1943,6 +2039,7 @@
     {
       "name": "--surf-duration-slow",
       "category": "Motion",
+      "tier": "base",
       "type": "duration",
       "description": "",
       "variants": [
@@ -1958,6 +2055,7 @@
     {
       "name": "--surf-ease-in",
       "category": "Motion",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -1973,6 +2071,7 @@
     {
       "name": "--surf-ease-out",
       "category": "Motion",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -1988,6 +2087,7 @@
     {
       "name": "--surf-focus-ring-inset",
       "category": "Controls",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2005,6 +2105,7 @@
     {
       "name": "--surf-focus-ring-offset",
       "category": "Controls",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2020,6 +2121,7 @@
     {
       "name": "--surf-focus-ring-width",
       "category": "Controls",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2035,6 +2137,7 @@
     {
       "name": "--surf-font-body",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "Manrope for Latin body text → Pretendard fallback for Korean",
       "variants": [
@@ -2052,6 +2155,7 @@
     {
       "name": "--surf-font-code",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "JetBrains Mono for identifiers and code → Korean fallback",
       "variants": [
@@ -2069,6 +2173,7 @@
     {
       "name": "--surf-font-display",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "Manrope for Latin headings → Pretendard fallback for Korean",
       "variants": [
@@ -2086,6 +2191,7 @@
     {
       "name": "--surf-font-hangul",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [
@@ -2101,6 +2207,7 @@
     {
       "name": "--surf-font-japanese",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "Noto Sans JP fallback for Japanese glyphs",
       "variants": [
@@ -2116,6 +2223,7 @@
     {
       "name": "--surf-font-mono",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [
@@ -2123,7 +2231,7 @@
           "context": ":root",
           "value": "var(--surf-font-code)",
           "file": "tokens.css",
-          "line": 729
+          "line": 748
         }
       ],
       "aliases": [
@@ -2131,8 +2239,185 @@
       ]
     },
     {
+      "name": "--surf-gray-10",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 10 (lightest): derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.9781762 0.0034179 247.8580546)",
+          "file": "tokens.css",
+          "line": 526
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-20",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 20: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.95972296 0.00515149 247.87778139)",
+          "file": "tokens.css",
+          "line": 527
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-30",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 30: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.93531009 0.01353396 240.96010253)",
+          "file": "tokens.css",
+          "line": 528
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-40",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 40: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.91321146 0.017061 242.44074644)",
+          "file": "tokens.css",
+          "line": 529
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-50",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 50: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.81668066 0.0183769 253.3626611)",
+          "file": "tokens.css",
+          "line": 530
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-60",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 60: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.5 0.0179 250.8)",
+          "file": "tokens.css",
+          "line": 531
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-70",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 70: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.37866351 0.01730498 248.2836448)",
+          "file": "tokens.css",
+          "line": 532
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-75",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 75: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.31355761 0.01463569 251.36854651)",
+          "file": "tokens.css",
+          "line": 533
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-80",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 80: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.27850211 0.01320057 253.03643104)",
+          "file": "tokens.css",
+          "line": 534
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-90",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 90: derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.2368845 0.00973297 248.23792711)",
+          "file": "tokens.css",
+          "line": 535
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "--surf-gray-95",
+      "category": "Color",
+      "tier": "reference",
+      "type": "color",
+      "description": "Reference gray step 95 (darkest): derive a product neutral from it; components read roles instead",
+      "variants": [
+        {
+          "context": ":root",
+          "value": "oklch(0.2050126 0.00860311 247.9381172)",
+          "file": "tokens.css",
+          "line": 536
+        }
+      ],
+      "aliases": []
+    },
+    {
       "name": "--surf-grid-base-opacity",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2148,6 +2433,7 @@
     {
       "name": "--surf-grid-cell",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2163,6 +2449,7 @@
     {
       "name": "--surf-grid-halo",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2178,6 +2465,7 @@
     {
       "name": "--surf-grid-major",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2197,7 +2485,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.93531009 0.01353396 240.96010253)",
           "file": "tokens.css",
-          "line": 633
+          "line": 652
         }
       ],
       "aliases": []
@@ -2205,6 +2493,7 @@
     {
       "name": "--surf-grid-major-cell",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2220,6 +2509,7 @@
     {
       "name": "--surf-grid-minor",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2239,7 +2529,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.95972296 0.00515149 247.87778139)",
           "file": "tokens.css",
-          "line": 630
+          "line": 649
         }
       ],
       "aliases": []
@@ -2247,6 +2537,7 @@
     {
       "name": "--surf-guide",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -2266,7 +2557,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.91321146 0.017061 242.44074644)",
           "file": "tokens.css",
-          "line": 636
+          "line": 655
         }
       ],
       "aliases": []
@@ -2274,6 +2565,7 @@
     {
       "name": "--surf-hover",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -2293,7 +2585,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.95972296 0.00515149 247.87778139)",
           "file": "tokens.css",
-          "line": 602
+          "line": 621
         }
       ],
       "aliases": []
@@ -2301,6 +2593,7 @@
     {
       "name": "--surf-icon-stroke-width",
       "category": "Shape",
+      "tier": "role",
       "type": "value",
       "description": "Shared stroke width within a 24×24 viewBox",
       "variants": [
@@ -2316,6 +2609,7 @@
     {
       "name": "--surf-info",
       "category": "Color",
+      "tier": "base",
       "type": "color",
       "description": "Base blue for information that asks for no action, apart from the green of success",
       "variants": [
@@ -2335,7 +2629,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.72 0.13 255)",
           "file": "tokens.css",
-          "line": 626
+          "line": 645
         }
       ],
       "aliases": []
@@ -2343,6 +2637,7 @@
     {
       "name": "--surf-ink",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Headings and key information",
       "variants": [
@@ -2362,7 +2657,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.2368845 0.00973297 248.23792711)",
           "file": "tokens.css",
-          "line": 609
+          "line": 628
         }
       ],
       "aliases": []
@@ -2370,6 +2665,7 @@
     {
       "name": "--surf-ink-body",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Body text and descriptions",
       "variants": [
@@ -2389,7 +2685,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.27850211 0.01320057 253.03643104)",
           "file": "tokens.css",
-          "line": 608
+          "line": 627
         }
       ],
       "aliases": []
@@ -2397,6 +2693,7 @@
     {
       "name": "--surf-ink-muted",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Captions and secondary information",
       "variants": [
@@ -2416,7 +2713,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.5 0.0179 250.8)",
           "file": "tokens.css",
-          "line": 606
+          "line": 625
         }
       ],
       "aliases": []
@@ -2424,6 +2721,7 @@
     {
       "name": "--surf-interaction-active-bg",
       "category": "Controls",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -2441,6 +2739,7 @@
     {
       "name": "--surf-interaction-focus",
       "category": "Controls",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -2458,6 +2757,7 @@
     {
       "name": "--surf-interaction-hover-bg",
       "category": "Controls",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -2475,6 +2775,7 @@
     {
       "name": "--surf-layer-backdrop",
       "category": "Layers",
+      "tier": "base",
       "type": "value",
       "description": "Global layer for the Dialog backdrop",
       "variants": [
@@ -2482,7 +2783,7 @@
           "context": ":root",
           "value": "1090",
           "file": "tokens.css",
-          "line": 736
+          "line": 755
         }
       ],
       "aliases": []
@@ -2490,6 +2791,7 @@
     {
       "name": "--surf-layer-chrome",
       "category": "Layers",
+      "tier": "base",
       "type": "value",
       "description": "Global layer for fixed app chrome, such as BottomNavigation, below every overlay",
       "variants": [
@@ -2497,7 +2799,7 @@
           "context": ":root",
           "value": "1000",
           "file": "tokens.css",
-          "line": 735
+          "line": 754
         }
       ],
       "aliases": []
@@ -2505,6 +2807,7 @@
     {
       "name": "--surf-layer-dialog",
       "category": "Layers",
+      "tier": "base",
       "type": "value",
       "description": "Global layer for Dialog and Sheet/Drawer positioners",
       "variants": [
@@ -2512,7 +2815,7 @@
           "context": ":root",
           "value": "1100",
           "file": "tokens.css",
-          "line": 737
+          "line": 756
         }
       ],
       "aliases": []
@@ -2520,6 +2823,7 @@
     {
       "name": "--surf-layer-popup",
       "category": "Layers",
+      "tier": "base",
       "type": "value",
       "description": "Global layer for select lists, menus, popovers and toasts",
       "variants": [
@@ -2527,7 +2831,7 @@
           "context": ":root",
           "value": "1200",
           "file": "tokens.css",
-          "line": 738
+          "line": 757
         }
       ],
       "aliases": []
@@ -2535,6 +2839,7 @@
     {
       "name": "--surf-layer-tooltip",
       "category": "Layers",
+      "tier": "base",
       "type": "value",
       "description": "Global layer for non-interactive, descriptive tooltip positioners",
       "variants": [
@@ -2542,7 +2847,7 @@
           "context": ":root",
           "value": "1300",
           "file": "tokens.css",
-          "line": 739
+          "line": 758
         }
       ],
       "aliases": []
@@ -2550,6 +2855,7 @@
     {
       "name": "--surf-layout-column-brief",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Narrowest auto Grid column for a brief card: a name and a line or two",
       "variants": [
@@ -2565,6 +2871,7 @@
     {
       "name": "--surf-layout-column-card",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Narrowest auto Grid column for a card, and a Dashboard panel",
       "variants": [
@@ -2580,6 +2887,7 @@
     {
       "name": "--surf-layout-column-tile",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Narrowest auto Grid column for a figure and its label",
       "variants": [
@@ -2595,6 +2903,7 @@
     {
       "name": "--surf-layout-column-wide",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Narrowest auto Grid column for a chart or a table of a few columns",
       "variants": [
@@ -2610,6 +2919,7 @@
     {
       "name": "--surf-layout-columns",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Base grid: 12 → 6 → 4 columns",
       "variants": [
@@ -2637,6 +2947,7 @@
     {
       "name": "--surf-layout-content",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2652,6 +2963,7 @@
     {
       "name": "--surf-layout-description-measure",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2667,6 +2979,7 @@
     {
       "name": "--surf-layout-gutter",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Gutter between blocks: 24px, 16px on a phone, 12px in compact density",
       "variants": [
@@ -2698,6 +3011,7 @@
     {
       "name": "--surf-layout-page-inset",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "A page's inset: 24px, 16px on a phone, 12px in compact density",
       "variants": [
@@ -2729,6 +3043,7 @@
     {
       "name": "--surf-layout-reading",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Maximum width for documentation body text",
       "variants": [
@@ -2746,6 +3061,7 @@
     {
       "name": "--surf-layout-reading-measure",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Line length for reading text: about 70 Latin or 50 Hangul characters",
       "variants": [
@@ -2761,6 +3077,7 @@
     {
       "name": "--surf-layout-section-gap",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Gap between sections: 40px, 32px on a phone, 24px in compact density",
       "variants": [
@@ -2792,6 +3109,7 @@
     {
       "name": "--surf-layout-sidebar",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2807,6 +3125,7 @@
     {
       "name": "--surf-layout-splash",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2822,6 +3141,7 @@
     {
       "name": "--surf-layout-wide",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Maximum width for dense tables and comparison screens",
       "variants": [
@@ -2837,6 +3157,7 @@
     {
       "name": "--surf-layout-workspace",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Default maximum content width for operational tools",
       "variants": [
@@ -2852,6 +3173,7 @@
     {
       "name": "--surf-line",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -2871,7 +3193,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.93531009 0.01353396 240.96010253)",
           "file": "tokens.css",
-          "line": 604
+          "line": 623
         }
       ],
       "aliases": []
@@ -2879,6 +3201,7 @@
     {
       "name": "--surf-logo-size",
       "category": "Shape",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2894,6 +3217,7 @@
     {
       "name": "--surf-menu-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -2911,6 +3235,7 @@
     {
       "name": "--surf-menu-border",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -2928,6 +3253,7 @@
     {
       "name": "--surf-menu-hover-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -2945,6 +3271,7 @@
     {
       "name": "--surf-menu-selected-background",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "Deprecated: a selected item takes --surf-selected",
       "variants": [
@@ -2962,6 +3289,7 @@
     {
       "name": "--surf-motion-ease",
       "category": "Motion",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -2969,7 +3297,7 @@
           "context": ":root",
           "value": "var(--surf-ease-out)",
           "file": "tokens.css",
-          "line": 540
+          "line": 559
         }
       ],
       "aliases": [
@@ -2979,6 +3307,7 @@
     {
       "name": "--surf-motion-enter",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -2986,7 +3315,7 @@
           "context": ":root",
           "value": "var(--surf-duration-base)",
           "file": "tokens.css",
-          "line": 537
+          "line": 556
         }
       ],
       "aliases": [
@@ -2996,6 +3325,7 @@
     {
       "name": "--surf-motion-exit",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -3003,7 +3333,7 @@
           "context": ":root",
           "value": "100ms",
           "file": "tokens.css",
-          "line": 539
+          "line": 558
         }
       ],
       "aliases": []
@@ -3011,6 +3341,7 @@
     {
       "name": "--surf-motion-feedback",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -3018,7 +3349,7 @@
           "context": ":root",
           "value": "var(--surf-duration-fast)",
           "file": "tokens.css",
-          "line": 535
+          "line": 554
         }
       ],
       "aliases": [
@@ -3028,6 +3359,7 @@
     {
       "name": "--surf-motion-lift",
       "category": "Motion",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -3035,7 +3367,7 @@
           "context": ":root",
           "value": "4px",
           "file": "tokens.css",
-          "line": 543
+          "line": 562
         }
       ],
       "aliases": []
@@ -3043,6 +3375,7 @@
     {
       "name": "--surf-motion-pulse",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -3050,7 +3383,7 @@
           "context": ":root",
           "value": "1.4s",
           "file": "tokens.css",
-          "line": 546
+          "line": 565
         }
       ],
       "aliases": []
@@ -3058,6 +3391,7 @@
     {
       "name": "--surf-motion-reveal",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -3065,7 +3399,7 @@
           "context": ":root",
           "value": "160ms",
           "file": "tokens.css",
-          "line": 536
+          "line": 555
         }
       ],
       "aliases": []
@@ -3073,6 +3407,7 @@
     {
       "name": "--surf-motion-spatial-ease",
       "category": "Motion",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -3080,7 +3415,7 @@
           "context": ":root",
           "value": "cubic-bezier(0.16, 1, 0.3, 1)",
           "file": "tokens.css",
-          "line": 541
+          "line": 560
         }
       ],
       "aliases": []
@@ -3088,6 +3423,7 @@
     {
       "name": "--surf-motion-spin",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -3095,7 +3431,7 @@
           "context": ":root",
           "value": "1s",
           "file": "tokens.css",
-          "line": 545
+          "line": 564
         }
       ],
       "aliases": []
@@ -3103,6 +3439,7 @@
     {
       "name": "--surf-on-brand",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -3122,7 +3459,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.2368845 0.00973297 248.23792711)",
           "file": "tokens.css",
-          "line": 615
+          "line": 634
         }
       ],
       "aliases": []
@@ -3130,6 +3467,7 @@
     {
       "name": "--surf-page-header-breadcrumb-gap",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Spacing between the breadcrumb and the heading group",
       "variants": [
@@ -3147,6 +3485,7 @@
     {
       "name": "--surf-page-header-gap",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Spacing between the heading and description",
       "variants": [
@@ -3164,6 +3503,7 @@
     {
       "name": "--surf-plane",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "The plane a component sits on: the canvas on the sheet, the surface inside a Card or Surface",
       "variants": [
@@ -3181,6 +3521,7 @@
     {
       "name": "--surf-plane-edge",
       "category": "Color",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -3210,6 +3551,7 @@
     {
       "name": "--surf-radius-full",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -3225,6 +3567,7 @@
     {
       "name": "--surf-radius-lg",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -3240,6 +3583,7 @@
     {
       "name": "--surf-radius-md",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -3255,6 +3599,7 @@
     {
       "name": "--surf-radius-pill",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "Buttons, badges, chips, switches and segments: half the tallest control, so pills; scales with the radius",
       "variants": [
@@ -3270,6 +3615,7 @@
     {
       "name": "--surf-radius-sheet",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -3285,6 +3631,7 @@
     {
       "name": "--surf-radius-sm",
       "category": "Shape",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -3300,6 +3647,7 @@
     {
       "name": "--surf-recessed",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "One step recessed from --surf-plane: tracks, read-only values, tab lists and toolbars",
       "variants": [
@@ -3317,6 +3665,7 @@
     {
       "name": "--surf-scrollbar-indicator-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "ScrollArea's overlay thumb: 6px with a pointer, 3px on touch where it only shows the position",
       "variants": [
@@ -3324,13 +3673,13 @@
           "context": ":root",
           "value": "6px",
           "file": "tokens.css",
-          "line": 565
+          "line": 584
         },
         {
           "context": "@media (hover: none) and (pointer: coarse) / :root",
           "value": "3px",
           "file": "tokens.css",
-          "line": 579
+          "line": 598
         }
       ],
       "aliases": []
@@ -3338,6 +3687,7 @@
     {
       "name": "--surf-scrollbar-radius",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3345,7 +3695,7 @@
           "context": ":root",
           "value": "var(--surf-radius-full)",
           "file": "tokens.css",
-          "line": 566
+          "line": 585
         }
       ],
       "aliases": [
@@ -3355,6 +3705,7 @@
     {
       "name": "--surf-scrollbar-size",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "Thickness of native scrollbars in scrolling panels",
       "variants": [
@@ -3362,7 +3713,7 @@
           "context": ":root",
           "value": "8px",
           "file": "tokens.css",
-          "line": 562
+          "line": 581
         }
       ],
       "aliases": []
@@ -3370,6 +3721,7 @@
     {
       "name": "--surf-scrollbar-thumb",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -3377,7 +3729,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 60%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 568
+          "line": 587
         }
       ],
       "aliases": [
@@ -3388,6 +3740,7 @@
     {
       "name": "--surf-scrollbar-thumb-hover",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -3395,7 +3748,7 @@
           "context": ":root",
           "value": "var(--surf-ink-muted)",
           "file": "tokens.css",
-          "line": 573
+          "line": 592
         }
       ],
       "aliases": [
@@ -3405,6 +3758,7 @@
     {
       "name": "--surf-scrollbar-track",
       "category": "Controls",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -3412,7 +3766,7 @@
           "context": ":root",
           "value": "oklch(0 0 0 / 0)",
           "file": "tokens.css",
-          "line": 567
+          "line": 586
         }
       ],
       "aliases": []
@@ -3420,6 +3774,7 @@
     {
       "name": "--surf-selected",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -3439,7 +3794,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.93531009 0.01353396 240.96010253)",
           "file": "tokens.css",
-          "line": 603
+          "line": 622
         }
       ],
       "aliases": []
@@ -3447,6 +3802,7 @@
     {
       "name": "--surf-selected-edge",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "The edge of a selected row: the focus color, faint, over --surf-selected",
       "variants": [
@@ -3465,6 +3821,7 @@
     {
       "name": "--surf-selection-background",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Opaque text selection surface in each theme's neutral gray",
       "variants": [
@@ -3472,19 +3829,19 @@
           "context": ":root",
           "value": "oklch(from var(--surf-selected) 0.48 c h)",
           "file": "tokens.css",
-          "line": 830
+          "line": 849
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(from var(--surf-selected) 0.8 c h)",
           "file": "tokens.css",
-          "line": 835
+          "line": 854
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-selected) 0.8 c h)",
           "file": "tokens.css",
-          "line": 839
+          "line": 858
         }
       ],
       "aliases": [
@@ -3494,6 +3851,7 @@
     {
       "name": "--surf-selection-foreground",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Text color that keeps contrast on the text selection surface",
       "variants": [
@@ -3501,7 +3859,7 @@
           "context": ":root",
           "value": "var(--surf-ink)",
           "file": "tokens.css",
-          "line": 831
+          "line": 850
         }
       ],
       "aliases": [
@@ -3511,6 +3869,7 @@
     {
       "name": "--surf-shadow-float",
       "category": "Color",
+      "tier": "base",
       "type": "shadow",
       "description": "",
       "variants": [
@@ -3530,7 +3889,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "0 12px 32px -8px oklch(0.2368845 0.00973297 248.23792711 / 0.18)",
           "file": "tokens.css",
-          "line": 641
+          "line": 660
         }
       ],
       "aliases": []
@@ -3538,6 +3897,7 @@
     {
       "name": "--surf-shadow-sheet",
       "category": "Color",
+      "tier": "base",
       "type": "shadow",
       "description": "",
       "variants": [
@@ -3557,7 +3917,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "0 1px 2px oklch(0.2368845 0.00973297 248.23792711 / 0.05), 0 10px 28px -14px oklch(0.2368845 0.00973297 248.23792711 / 0.14)",
           "file": "tokens.css",
-          "line": 638
+          "line": 657
         }
       ],
       "aliases": []
@@ -3565,6 +3925,7 @@
     {
       "name": "--surf-sheet-inset",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3580,6 +3941,7 @@
     {
       "name": "--surf-size-avatar-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3595,6 +3957,7 @@
     {
       "name": "--surf-size-avatar-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3610,6 +3973,7 @@
     {
       "name": "--surf-size-avatar-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3625,6 +3989,7 @@
     {
       "name": "--surf-size-badge-font-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3640,6 +4005,7 @@
     {
       "name": "--surf-size-badge-font-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3655,6 +4021,7 @@
     {
       "name": "--surf-size-badge-font-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3670,6 +4037,7 @@
     {
       "name": "--surf-size-badge-padding-x-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3685,6 +4053,7 @@
     {
       "name": "--surf-size-badge-padding-x-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3700,6 +4069,7 @@
     {
       "name": "--surf-size-badge-padding-x-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3715,6 +4085,7 @@
     {
       "name": "--surf-size-badge-padding-y-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3730,6 +4101,7 @@
     {
       "name": "--surf-size-badge-padding-y-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3745,6 +4117,7 @@
     {
       "name": "--surf-size-badge-padding-y-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3760,6 +4133,7 @@
     {
       "name": "--surf-size-bottom-navigation",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "Height of BottomNavigation above the safe area; pad scrolling content by it",
       "variants": [
@@ -3775,6 +4149,7 @@
     {
       "name": "--surf-size-button-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3790,6 +4165,7 @@
     {
       "name": "--surf-size-button-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3805,6 +4181,7 @@
     {
       "name": "--surf-size-button-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3820,6 +4197,7 @@
     {
       "name": "--surf-size-card-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3835,6 +4213,7 @@
     {
       "name": "--surf-size-card-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3850,6 +4229,7 @@
     {
       "name": "--surf-size-card-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3865,6 +4245,7 @@
     {
       "name": "--surf-size-choice-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3880,6 +4261,7 @@
     {
       "name": "--surf-size-choice-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3895,6 +4277,7 @@
     {
       "name": "--surf-size-choice-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3910,6 +4293,7 @@
     {
       "name": "--surf-size-content-gap-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3925,6 +4309,7 @@
     {
       "name": "--surf-size-content-gap-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3940,6 +4325,7 @@
     {
       "name": "--surf-size-content-gap-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3955,6 +4341,7 @@
     {
       "name": "--surf-size-control-height-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3970,6 +4357,7 @@
     {
       "name": "--surf-size-control-height-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -3985,6 +4373,7 @@
     {
       "name": "--surf-size-control-height-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4000,6 +4389,7 @@
     {
       "name": "--surf-size-control-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4015,6 +4405,7 @@
     {
       "name": "--surf-size-control-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4030,6 +4421,7 @@
     {
       "name": "--surf-size-control-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4045,6 +4437,7 @@
     {
       "name": "--surf-size-dialog-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4060,6 +4453,7 @@
     {
       "name": "--surf-size-dialog-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4075,6 +4469,7 @@
     {
       "name": "--surf-size-dialog-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4090,6 +4485,7 @@
     {
       "name": "--surf-size-file-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4105,6 +4501,7 @@
     {
       "name": "--surf-size-file-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4120,6 +4517,7 @@
     {
       "name": "--surf-size-file-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4135,6 +4533,7 @@
     {
       "name": "--surf-size-font-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4150,6 +4549,7 @@
     {
       "name": "--surf-size-font-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4165,6 +4565,7 @@
     {
       "name": "--surf-size-font-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4180,6 +4581,7 @@
     {
       "name": "--surf-size-gap-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4195,6 +4597,7 @@
     {
       "name": "--surf-size-gap-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4210,6 +4613,7 @@
     {
       "name": "--surf-size-gap-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4225,6 +4629,7 @@
     {
       "name": "--surf-size-gauge-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4240,6 +4645,7 @@
     {
       "name": "--surf-size-gauge-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4255,6 +4661,7 @@
     {
       "name": "--surf-size-gauge-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4270,6 +4677,7 @@
     {
       "name": "--surf-size-icon-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4285,6 +4693,7 @@
     {
       "name": "--surf-size-icon-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4300,6 +4709,7 @@
     {
       "name": "--surf-size-icon-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4315,6 +4725,7 @@
     {
       "name": "--surf-size-label-leading-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4330,6 +4741,7 @@
     {
       "name": "--surf-size-label-leading-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4345,6 +4757,7 @@
     {
       "name": "--surf-size-label-leading-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4360,6 +4773,7 @@
     {
       "name": "--surf-size-leading-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4375,6 +4789,7 @@
     {
       "name": "--surf-size-leading-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4390,6 +4805,7 @@
     {
       "name": "--surf-size-leading-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4405,6 +4821,7 @@
     {
       "name": "--surf-size-otp-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4420,6 +4837,7 @@
     {
       "name": "--surf-size-otp-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4435,6 +4853,7 @@
     {
       "name": "--surf-size-otp-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4450,6 +4869,7 @@
     {
       "name": "--surf-size-panel-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4465,6 +4885,7 @@
     {
       "name": "--surf-size-panel-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4480,6 +4901,7 @@
     {
       "name": "--surf-size-panel-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4495,6 +4917,7 @@
     {
       "name": "--surf-size-popover-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4510,6 +4933,7 @@
     {
       "name": "--surf-size-popover-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4525,6 +4949,7 @@
     {
       "name": "--surf-size-popover-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4540,6 +4965,7 @@
     {
       "name": "--surf-size-row-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4555,6 +4981,7 @@
     {
       "name": "--surf-size-row-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4570,6 +4997,7 @@
     {
       "name": "--surf-size-row-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4585,6 +5013,7 @@
     {
       "name": "--surf-size-slider-thumb-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4600,6 +5029,7 @@
     {
       "name": "--surf-size-slider-thumb-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4615,6 +5045,7 @@
     {
       "name": "--surf-size-slider-thumb-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4630,6 +5061,7 @@
     {
       "name": "--surf-size-slider-track-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4645,6 +5077,7 @@
     {
       "name": "--surf-size-slider-track-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4660,6 +5093,7 @@
     {
       "name": "--surf-size-slider-track-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4675,6 +5109,7 @@
     {
       "name": "--surf-size-spinner-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4690,6 +5125,7 @@
     {
       "name": "--surf-size-spinner-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4705,6 +5141,7 @@
     {
       "name": "--surf-size-spinner-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4720,6 +5157,7 @@
     {
       "name": "--surf-size-surface-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4735,6 +5173,7 @@
     {
       "name": "--surf-size-surface-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4750,6 +5189,7 @@
     {
       "name": "--surf-size-surface-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4765,6 +5205,7 @@
     {
       "name": "--surf-size-switch-height-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4780,6 +5221,7 @@
     {
       "name": "--surf-size-switch-height-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4795,6 +5237,7 @@
     {
       "name": "--surf-size-switch-height-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4810,6 +5253,7 @@
     {
       "name": "--surf-size-switch-thumb-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4825,6 +5269,7 @@
     {
       "name": "--surf-size-switch-thumb-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4840,6 +5285,7 @@
     {
       "name": "--surf-size-switch-thumb-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4855,6 +5301,7 @@
     {
       "name": "--surf-size-switch-width-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4870,6 +5317,7 @@
     {
       "name": "--surf-size-switch-width-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4885,6 +5333,7 @@
     {
       "name": "--surf-size-switch-width-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4900,6 +5349,7 @@
     {
       "name": "--surf-size-table-padding-x-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4915,6 +5365,7 @@
     {
       "name": "--surf-size-table-padding-x-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4930,6 +5381,7 @@
     {
       "name": "--surf-size-table-padding-x-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4945,6 +5397,7 @@
     {
       "name": "--surf-size-table-padding-y-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4960,6 +5413,7 @@
     {
       "name": "--surf-size-table-padding-y-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4975,6 +5429,7 @@
     {
       "name": "--surf-size-table-padding-y-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -4990,6 +5445,7 @@
     {
       "name": "--surf-size-textarea-padding-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5005,6 +5461,7 @@
     {
       "name": "--surf-size-textarea-padding-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5020,6 +5477,7 @@
     {
       "name": "--surf-size-textarea-padding-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5035,6 +5493,7 @@
     {
       "name": "--surf-size-tooltip-padding-x-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5050,6 +5509,7 @@
     {
       "name": "--surf-size-tooltip-padding-x-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5065,6 +5525,7 @@
     {
       "name": "--surf-size-tooltip-padding-x-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5080,6 +5541,7 @@
     {
       "name": "--surf-size-tooltip-padding-y-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5095,6 +5557,7 @@
     {
       "name": "--surf-size-tooltip-padding-y-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5110,6 +5573,7 @@
     {
       "name": "--surf-size-tooltip-padding-y-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5125,6 +5589,7 @@
     {
       "name": "--surf-size-tree-row-default",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5140,6 +5605,7 @@
     {
       "name": "--surf-size-tree-row-large",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5155,6 +5621,7 @@
     {
       "name": "--surf-size-tree-row-small",
       "category": "Controls",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -5170,6 +5637,7 @@
     {
       "name": "--surf-skeleton-base",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -5177,7 +5645,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 14%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 547
+          "line": 566
         }
       ],
       "aliases": [
@@ -5188,6 +5656,7 @@
     {
       "name": "--surf-skeleton-highlight",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -5195,7 +5664,7 @@
           "context": ":root",
           "value": "color-mix(in srgb, var(--surf-ink-muted) 24%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 552
+          "line": 571
         }
       ],
       "aliases": [
@@ -5206,6 +5675,7 @@
     {
       "name": "--surf-slider-track",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "Deprecated: a slider track is --surf-recessed, which follows its plane",
       "variants": [
@@ -5225,7 +5695,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "var(--surf-surface)",
           "file": "tokens.css",
-          "line": 596
+          "line": 615
         }
       ],
       "aliases": [
@@ -5235,6 +5705,7 @@
     {
       "name": "--surf-space-0",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5250,6 +5721,7 @@
     {
       "name": "--surf-space-1",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5265,6 +5737,7 @@
     {
       "name": "--surf-space-10",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5280,6 +5753,7 @@
     {
       "name": "--surf-space-12",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5295,6 +5769,7 @@
     {
       "name": "--surf-space-16",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5310,6 +5785,7 @@
     {
       "name": "--surf-space-2",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5325,6 +5801,7 @@
     {
       "name": "--surf-space-20",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5340,6 +5817,7 @@
     {
       "name": "--surf-space-3",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5355,6 +5833,7 @@
     {
       "name": "--surf-space-4",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5370,6 +5849,7 @@
     {
       "name": "--surf-space-5",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5385,6 +5865,7 @@
     {
       "name": "--surf-space-6",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5400,6 +5881,7 @@
     {
       "name": "--surf-space-8",
       "category": "Spacing",
+      "tier": "base",
       "type": "value",
       "description": "",
       "variants": [
@@ -5415,6 +5897,7 @@
     {
       "name": "--surf-status-badge-gap",
       "category": "Status",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -5422,7 +5905,7 @@
           "context": ":root",
           "value": "var(--surf-space-1)",
           "file": "tokens.css",
-          "line": 820
+          "line": 839
         }
       ],
       "aliases": [
@@ -5432,6 +5915,7 @@
     {
       "name": "--surf-status-caution-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5451,7 +5935,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-caution) 12%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 672
+          "line": 691
         }
       ],
       "aliases": [
@@ -5462,6 +5946,7 @@
     {
       "name": "--surf-status-caution-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5481,7 +5966,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from color-mix(in srgb, var(--surf-caution) 45%, var(--surf-line)) 0.64 c h / alpha)",
           "file": "tokens.css",
-          "line": 677
+          "line": 696
         }
       ],
       "aliases": [
@@ -5493,6 +5978,7 @@
     {
       "name": "--surf-status-caution-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5512,7 +5998,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.48 0.11 70)",
           "file": "tokens.css",
-          "line": 671
+          "line": 690
         }
       ],
       "aliases": [
@@ -5522,6 +6008,7 @@
     {
       "name": "--surf-status-caution-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "A caution mark without words, such as a dot: 3:1 on every plane",
       "variants": [
@@ -5541,7 +6028,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-caution) min(l, 0.6) c h)",
           "file": "tokens.css",
-          "line": 696
+          "line": 715
         }
       ],
       "aliases": [
@@ -5551,6 +6038,7 @@
     {
       "name": "--surf-status-danger-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5570,7 +6058,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-danger) 5%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 661
+          "line": 680
         }
       ],
       "aliases": [
@@ -5581,6 +6069,7 @@
     {
       "name": "--surf-status-danger-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5600,7 +6089,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from color-mix(in srgb, var(--surf-danger) 30%, var(--surf-line)) 0.64 c h / alpha)",
           "file": "tokens.css",
-          "line": 666
+          "line": 685
         }
       ],
       "aliases": [
@@ -5612,6 +6101,7 @@
     {
       "name": "--surf-status-danger-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5631,7 +6121,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-danger) 65%, var(--surf-ink))",
           "file": "tokens.css",
-          "line": 656
+          "line": 675
         }
       ],
       "aliases": [
@@ -5642,6 +6132,7 @@
     {
       "name": "--surf-status-danger-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "A danger mark without words, such as a dot: 3:1 on every plane",
       "variants": [
@@ -5661,7 +6152,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-danger) min(l, 0.6) c h)",
           "file": "tokens.css",
-          "line": 695
+          "line": 714
         }
       ],
       "aliases": [
@@ -5671,6 +6162,7 @@
     {
       "name": "--surf-status-dot-size",
       "category": "Status",
+      "tier": "role",
       "type": "value",
       "description": "A status dot's diameter, and the smallest an avatar's status marker gets",
       "variants": [
@@ -5678,7 +6170,7 @@
           "context": ":root",
           "value": "8px",
           "file": "tokens.css",
-          "line": 821
+          "line": 840
         }
       ],
       "aliases": []
@@ -5686,6 +6178,7 @@
     {
       "name": "--surf-status-info-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5705,7 +6198,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-info) 8%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 683
+          "line": 702
         }
       ],
       "aliases": [
@@ -5716,6 +6209,7 @@
     {
       "name": "--surf-status-info-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5735,7 +6229,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from color-mix(in srgb, var(--surf-info) 30%, var(--surf-line)) 0.64 c h / alpha)",
           "file": "tokens.css",
-          "line": 688
+          "line": 707
         }
       ],
       "aliases": [
@@ -5747,6 +6241,7 @@
     {
       "name": "--surf-status-info-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5766,7 +6261,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.48 0.13 255)",
           "file": "tokens.css",
-          "line": 682
+          "line": 701
         }
       ],
       "aliases": [
@@ -5777,6 +6272,7 @@
     {
       "name": "--surf-status-info-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "An info mark without words, such as a dot: 3:1 on every plane",
       "variants": [
@@ -5796,7 +6292,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-info) min(l, 0.6) c h)",
           "file": "tokens.css",
-          "line": 699
+          "line": 718
         }
       ],
       "aliases": [
@@ -5806,6 +6302,7 @@
     {
       "name": "--surf-status-neutral-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5823,6 +6320,7 @@
     {
       "name": "--surf-status-neutral-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5840,6 +6338,7 @@
     {
       "name": "--surf-status-neutral-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5857,6 +6356,7 @@
     {
       "name": "--surf-status-neutral-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "A mark for a resting state, such as an idle dot: muted ink",
       "variants": [
@@ -5876,7 +6376,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-ink-muted) 0.6 c h)",
           "file": "tokens.css",
-          "line": 700
+          "line": 719
         }
       ],
       "aliases": [
@@ -5886,6 +6386,7 @@
     {
       "name": "--surf-status-progress-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5903,6 +6404,7 @@
     {
       "name": "--surf-status-progress-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5920,6 +6422,7 @@
     {
       "name": "--surf-status-progress-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5937,6 +6440,7 @@
     {
       "name": "--surf-status-progress-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "A mark for what is under way, such as a working dot: the brand mark",
       "variants": [
@@ -5954,6 +6458,7 @@
     {
       "name": "--surf-status-success-bg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -5973,7 +6478,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-success) 9%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 647
+          "line": 666
         }
       ],
       "aliases": [
@@ -5984,6 +6489,7 @@
     {
       "name": "--surf-status-success-border",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6003,7 +6509,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from color-mix(in srgb, var(--surf-success) 25%, var(--surf-line)) 0.64 c h / alpha)",
           "file": "tokens.css",
-          "line": 652
+          "line": 671
         }
       ],
       "aliases": [
@@ -6015,6 +6521,7 @@
     {
       "name": "--surf-status-success-fg",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6034,7 +6541,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.45 0.11 155)",
           "file": "tokens.css",
-          "line": 646
+          "line": 665
         }
       ],
       "aliases": [
@@ -6044,6 +6551,7 @@
     {
       "name": "--surf-status-success-mark",
       "category": "Status",
+      "tier": "role",
       "type": "color",
       "description": "A success mark without words, such as a dot: 3:1 on every plane",
       "variants": [
@@ -6063,7 +6571,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(from var(--surf-success) min(l, 0.6) c h)",
           "file": "tokens.css",
-          "line": 692
+          "line": 711
         }
       ],
       "aliases": [
@@ -6073,6 +6581,7 @@
     {
       "name": "--surf-success",
       "category": "Color",
+      "tier": "base",
       "type": "color",
       "description": "Base green for success status, apart from the brand so a success never reads as the main action. Accent themes leave it unchanged",
       "variants": [
@@ -6092,7 +6601,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.74 0.15 155)",
           "file": "tokens.css",
-          "line": 620
+          "line": 639
         }
       ],
       "aliases": []
@@ -6100,6 +6609,7 @@
     {
       "name": "--surf-surface",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Secondary surface inside the sheet for code and highlighted areas",
       "variants": [
@@ -6119,7 +6629,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.9781762 0.0034179 247.8580546)",
           "file": "tokens.css",
-          "line": 600
+          "line": 619
         }
       ],
       "aliases": []
@@ -6127,6 +6637,7 @@
     {
       "name": "--surf-syntax-attribute",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6134,7 +6645,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-plain)",
           "file": "tokens.css",
-          "line": 1010
+          "line": 1029
         }
       ],
       "aliases": [
@@ -6144,6 +6655,7 @@
     {
       "name": "--surf-syntax-comment",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6151,19 +6663,19 @@
           "context": ":root",
           "value": "oklch(0.7 0.012 250)",
           "file": "tokens.css",
-          "line": 1004
+          "line": 1023
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.47 0.012 250)",
           "file": "tokens.css",
-          "line": 1015
+          "line": 1034
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.47 0.012 250)",
           "file": "tokens.css",
-          "line": 1023
+          "line": 1042
         }
       ],
       "aliases": []
@@ -6171,6 +6683,7 @@
     {
       "name": "--surf-syntax-function",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6178,19 +6691,19 @@
           "context": ":root",
           "value": "oklch(0.81 0.075 245)",
           "file": "tokens.css",
-          "line": 1008
+          "line": 1027
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.44 0.075 245)",
           "file": "tokens.css",
-          "line": 1019
+          "line": 1038
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.44 0.075 245)",
           "file": "tokens.css",
-          "line": 1027
+          "line": 1046
         }
       ],
       "aliases": []
@@ -6198,6 +6711,7 @@
     {
       "name": "--surf-syntax-keyword",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6205,19 +6719,19 @@
           "context": ":root",
           "value": "oklch(0.78 0.08 295)",
           "file": "tokens.css",
-          "line": 1005
+          "line": 1024
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.08 295)",
           "file": "tokens.css",
-          "line": 1016
+          "line": 1035
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.08 295)",
           "file": "tokens.css",
-          "line": 1024
+          "line": 1043
         }
       ],
       "aliases": []
@@ -6225,6 +6739,7 @@
     {
       "name": "--surf-syntax-number",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6232,19 +6747,19 @@
           "context": ":root",
           "value": "oklch(0.82 0.075 80)",
           "file": "tokens.css",
-          "line": 1007
+          "line": 1026
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.075 80)",
           "file": "tokens.css",
-          "line": 1018
+          "line": 1037
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.075 80)",
           "file": "tokens.css",
-          "line": 1026
+          "line": 1045
         }
       ],
       "aliases": []
@@ -6252,6 +6767,7 @@
     {
       "name": "--surf-syntax-plain",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6259,7 +6775,7 @@
           "context": ":root",
           "value": "var(--surf-ink-body)",
           "file": "tokens.css",
-          "line": 1003
+          "line": 1022
         }
       ],
       "aliases": [
@@ -6269,6 +6785,7 @@
     {
       "name": "--surf-syntax-punctuation",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6276,7 +6793,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-comment)",
           "file": "tokens.css",
-          "line": 1011
+          "line": 1030
         }
       ],
       "aliases": [
@@ -6286,6 +6803,7 @@
     {
       "name": "--surf-syntax-string",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6293,19 +6811,19 @@
           "context": ":root",
           "value": "oklch(0.8 0.065 150)",
           "file": "tokens.css",
-          "line": 1006
+          "line": 1025
         },
         {
           "context": ":root[data-theme=\"light\"]",
           "value": "oklch(0.43 0.065 150)",
           "file": "tokens.css",
-          "line": 1017
+          "line": 1036
         },
         {
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.43 0.065 150)",
           "file": "tokens.css",
-          "line": 1025
+          "line": 1044
         }
       ],
       "aliases": []
@@ -6313,6 +6831,7 @@
     {
       "name": "--surf-syntax-tag",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "",
       "variants": [
@@ -6320,7 +6839,7 @@
           "context": ":root",
           "value": "var(--surf-syntax-function)",
           "file": "tokens.css",
-          "line": 1009
+          "line": 1028
         }
       ],
       "aliases": [
@@ -6330,6 +6849,7 @@
     {
       "name": "--surf-theme-transition-duration",
       "category": "Motion",
+      "tier": "role",
       "type": "duration",
       "description": "",
       "variants": [
@@ -6347,6 +6867,7 @@
     {
       "name": "--surf-theme-transition-ease",
       "category": "Motion",
+      "tier": "role",
       "type": "value",
       "description": "",
       "variants": [
@@ -6364,6 +6885,7 @@
     {
       "name": "--surf-toast-enter-duration",
       "category": "Motion",
+      "tier": "component",
       "type": "duration",
       "description": "Unhurried fade-and-rise duration for toast entry",
       "variants": [
@@ -6371,7 +6893,7 @@
           "context": ":root",
           "value": "320ms",
           "file": "tokens.css",
-          "line": 750
+          "line": 769
         }
       ],
       "aliases": []
@@ -6379,6 +6901,7 @@
     {
       "name": "--surf-toast-stack-duration",
       "category": "Motion",
+      "tier": "component",
       "type": "duration",
       "description": "Duration for repositioning toasts in the stack",
       "variants": [
@@ -6386,7 +6909,7 @@
           "context": ":root",
           "value": "var(--surf-duration-slow)",
           "file": "tokens.css",
-          "line": 751
+          "line": 770
         }
       ],
       "aliases": [
@@ -6396,6 +6919,7 @@
     {
       "name": "--surf-toast-stack-ease",
       "category": "Motion",
+      "tier": "component",
       "type": "value",
       "description": "Gentle deceleration curve for adding, expanding and collapsing the toast stack",
       "variants": [
@@ -6403,7 +6927,7 @@
           "context": ":root",
           "value": "cubic-bezier(0.22, 0.61, 0.36, 1)",
           "file": "tokens.css",
-          "line": 752
+          "line": 771
         }
       ],
       "aliases": []
@@ -6411,6 +6935,7 @@
     {
       "name": "--surf-tooltip-background",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "Tooltip surface with contrast inverted from the surrounding theme",
       "variants": [
@@ -6418,7 +6943,7 @@
           "context": ":root",
           "value": "var(--surf-ink)",
           "file": "tokens.css",
-          "line": 740
+          "line": 759
         }
       ],
       "aliases": [
@@ -6428,6 +6953,7 @@
     {
       "name": "--surf-tooltip-foreground",
       "category": "Color",
+      "tier": "component",
       "type": "color",
       "description": "Text color on the inverted tooltip surface",
       "variants": [
@@ -6435,7 +6961,7 @@
           "context": ":root",
           "value": "var(--surf-canvas)",
           "file": "tokens.css",
-          "line": 741
+          "line": 760
         }
       ],
       "aliases": [
@@ -6445,6 +6971,7 @@
     {
       "name": "--surf-tracking",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6460,6 +6987,7 @@
     {
       "name": "--surf-tracking-mono",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6475,6 +7003,7 @@
     {
       "name": "--surf-trend-down",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Base color of a fall; the danger red by default",
       "variants": [
@@ -6494,7 +7023,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "var(--surf-danger)",
           "file": "tokens.css",
-          "line": 628
+          "line": 647
         }
       ],
       "aliases": [
@@ -6504,6 +7033,7 @@
     {
       "name": "--surf-trend-down-bg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6523,7 +7053,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-trend-down) 5%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 716
+          "line": 735
         }
       ],
       "aliases": [
@@ -6534,6 +7064,7 @@
     {
       "name": "--surf-trend-down-fg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6553,7 +7084,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-trend-down) 65%, var(--surf-ink))",
           "file": "tokens.css",
-          "line": 711
+          "line": 730
         }
       ],
       "aliases": [
@@ -6564,6 +7095,7 @@
     {
       "name": "--surf-trend-flat-fg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Text and marks for a change of zero",
       "variants": [
@@ -6581,6 +7113,7 @@
     {
       "name": "--surf-trend-up",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "Base color of a rise. Markets that read red as a rise swap it with --surf-trend-down",
       "variants": [
@@ -6600,7 +7133,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "oklch(0.74 0.15 155)",
           "file": "tokens.css",
-          "line": 627
+          "line": 646
         }
       ],
       "aliases": []
@@ -6608,6 +7141,7 @@
     {
       "name": "--surf-trend-up-bg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6627,7 +7161,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-trend-up) 8%, var(--surf-canvas))",
           "file": "tokens.css",
-          "line": 706
+          "line": 725
         }
       ],
       "aliases": [
@@ -6638,6 +7172,7 @@
     {
       "name": "--surf-trend-up-fg",
       "category": "Color",
+      "tier": "role",
       "type": "color",
       "description": "",
       "variants": [
@@ -6657,7 +7192,7 @@
           "context": "@media (prefers-color-scheme: light) / :root:not([data-theme=\"dark\"]):not([data-theme=\"light\"])",
           "value": "color-mix(in srgb, var(--surf-trend-up) 55%, var(--surf-ink))",
           "file": "tokens.css",
-          "line": 701
+          "line": 720
         }
       ],
       "aliases": [
@@ -6668,6 +7203,7 @@
     {
       "name": "--surf-type-body-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6683,6 +7219,7 @@
     {
       "name": "--surf-type-body-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6698,6 +7235,7 @@
     {
       "name": "--surf-type-body-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6713,6 +7251,7 @@
     {
       "name": "--surf-type-caption-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6728,6 +7267,7 @@
     {
       "name": "--surf-type-caption-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6743,6 +7283,7 @@
     {
       "name": "--surf-type-caption-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Opens 12px text slightly",
       "variants": [
@@ -6758,6 +7299,7 @@
     {
       "name": "--surf-type-code-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6775,6 +7317,7 @@
     {
       "name": "--surf-type-code-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6792,6 +7335,7 @@
     {
       "name": "--surf-type-compact-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6807,6 +7351,7 @@
     {
       "name": "--surf-type-compact-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "13px dense secondary text: details beside data, notifications",
       "variants": [
@@ -6822,6 +7367,7 @@
     {
       "name": "--surf-type-compact-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6837,6 +7383,7 @@
     {
       "name": "--surf-type-display-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6852,6 +7399,7 @@
     {
       "name": "--surf-type-display-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Fluid 32–40px page title",
       "variants": [
@@ -6873,6 +7421,7 @@
     {
       "name": "--surf-type-display-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Tightens large titles; Manrope has no optical size axis",
       "variants": [
@@ -6888,6 +7437,7 @@
     {
       "name": "--surf-type-document-section-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Earlier name for the title size",
       "variants": [
@@ -6905,6 +7455,7 @@
     {
       "name": "--surf-type-document-title-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6922,6 +7473,7 @@
     {
       "name": "--surf-type-document-title-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Earlier name for the display size",
       "variants": [
@@ -6939,6 +7491,7 @@
     {
       "name": "--surf-type-hangul-word-spacing",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Widens Korean word spaces to Pretendard's width while Manrope leads the stack",
       "variants": [
@@ -6954,6 +7507,7 @@
     {
       "name": "--surf-type-label-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "20px at 14px: single-line controls",
       "variants": [
@@ -6969,6 +7523,7 @@
     {
       "name": "--surf-type-label-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -6986,6 +7541,7 @@
     {
       "name": "--surf-type-label-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7001,6 +7557,7 @@
     {
       "name": "--surf-type-metric-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7016,6 +7573,7 @@
     {
       "name": "--surf-type-metric-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7031,6 +7589,7 @@
     {
       "name": "--surf-type-metric-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7046,6 +7605,7 @@
     {
       "name": "--surf-type-page-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7061,6 +7621,7 @@
     {
       "name": "--surf-type-page-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "24px heading for standard pages",
       "variants": [
@@ -7076,6 +7637,7 @@
     {
       "name": "--surf-type-page-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7091,6 +7653,7 @@
     {
       "name": "--surf-type-reading-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7106,6 +7669,7 @@
     {
       "name": "--surf-type-reading-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7121,6 +7685,7 @@
     {
       "name": "--surf-type-reading-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7136,6 +7701,7 @@
     {
       "name": "--surf-type-section-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7151,6 +7717,7 @@
     {
       "name": "--surf-type-section-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7166,6 +7733,7 @@
     {
       "name": "--surf-type-section-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7181,6 +7749,7 @@
     {
       "name": "--surf-type-subsection-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7196,6 +7765,7 @@
     {
       "name": "--surf-type-subsection-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7211,6 +7781,7 @@
     {
       "name": "--surf-type-subsection-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7226,6 +7797,7 @@
     {
       "name": "--surf-type-table-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Deprecated: the compact role under its earlier name; write --surf-type-compact-leading",
       "variants": [
@@ -7243,6 +7815,7 @@
     {
       "name": "--surf-type-table-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Deprecated: the compact role under its earlier name; write --surf-type-compact-size",
       "variants": [
@@ -7260,6 +7833,7 @@
     {
       "name": "--surf-type-title-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7275,6 +7849,7 @@
     {
       "name": "--surf-type-title-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Fluid 28–32px heading",
       "variants": [
@@ -7296,6 +7871,7 @@
     {
       "name": "--surf-type-title-tracking",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7311,6 +7887,7 @@
     {
       "name": "--surf-type-workspace-title-leading",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7328,6 +7905,7 @@
     {
       "name": "--surf-type-workspace-title-size",
       "category": "Typography",
+      "tier": "role",
       "type": "typography",
       "description": "Earlier name for the display size",
       "variants": [
@@ -7345,6 +7923,7 @@
     {
       "name": "--surf-ui-density-gap",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a layout reads it before its own gap between blocks",
       "variants": [
@@ -7368,6 +7947,7 @@
     {
       "name": "--surf-ui-density-heading-leading",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7391,6 +7971,7 @@
     {
       "name": "--surf-ui-density-heading-size",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7414,6 +7995,7 @@
     {
       "name": "--surf-ui-density-heading-tracking",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7437,6 +8019,7 @@
     {
       "name": "--surf-ui-density-inset",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a part reads it before its own gap between parts",
       "variants": [
@@ -7460,6 +8043,7 @@
     {
       "name": "--surf-ui-density-item",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a part reads it before its own item gap",
       "variants": [
@@ -7483,6 +8067,7 @@
     {
       "name": "--surf-ui-density-metric-leading",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7506,6 +8091,7 @@
     {
       "name": "--surf-ui-density-metric-size",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7529,6 +8115,7 @@
     {
       "name": "--surf-ui-density-metric-tracking",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "",
       "variants": [
@@ -7552,6 +8139,7 @@
     {
       "name": "--surf-ui-density-padding",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a surface reads it before its own padding",
       "variants": [
@@ -7575,6 +8163,7 @@
     {
       "name": "--surf-ui-density-row",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a row that holds a control reads it before its height",
       "variants": [
@@ -7599,6 +8188,7 @@
     {
       "name": "--surf-ui-density-row-padding",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; a row reads it before its own block padding",
       "variants": [
@@ -7622,6 +8212,7 @@
     {
       "name": "--surf-ui-density-section",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope; the gap between sections",
       "variants": [
@@ -7645,6 +8236,7 @@
     {
       "name": "--surf-ui-density-title-leading",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope: a card's or a panel's title takes the label role",
       "variants": [
@@ -7668,6 +8260,7 @@
     {
       "name": "--surf-ui-density-title-size",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope: a card's or a panel's title takes the label role",
       "variants": [
@@ -7691,6 +8284,7 @@
     {
       "name": "--surf-ui-density-title-tracking",
       "category": "Layout",
+      "tier": "component",
       "type": "value",
       "description": "Set by a compact scope: a card's or a panel's title takes the label role",
       "variants": [
@@ -7714,6 +8308,7 @@
     {
       "name": "--surf-veil-blur",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -7731,6 +8326,7 @@
     {
       "name": "--surf-veil-spread",
       "category": "Layout",
+      "tier": "role",
       "type": "value",
       "description": "Deprecated: the blueprint grid is no longer drawn",
       "variants": [
@@ -7748,6 +8344,7 @@
     {
       "name": "--surf-weight-medium",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [
@@ -7763,6 +8360,7 @@
     {
       "name": "--surf-weight-regular",
       "category": "Typography",
+      "tier": "base",
       "type": "typography",
       "description": "",
       "variants": [

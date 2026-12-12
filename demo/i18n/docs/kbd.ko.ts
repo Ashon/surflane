@@ -20,6 +20,6 @@ export const doc: DocKo = {
       '{ command, control, option, shift, up, down, left, right }: 스크린 리더가 기호 대신 읽는 이름',
     platform:
       "서버가 독자의 플랫폼을 알 때 'apple' 또는 'other'. 없으면 브라우저에서 찾습니다",
-    'Tooltip.shortcut': 'Kbd가 받는 형태의 키. 라벨 뒤에 보입니다',
+    'Tooltip.shortcut': 'Kbd가 받는 형태의 키. 레이블 뒤에 보입니다',
   },
 }

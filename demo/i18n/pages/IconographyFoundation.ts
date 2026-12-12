@@ -4,7 +4,7 @@ const en = {
   principles: [
     [
       'Draw every interface symbol with Icon.',
-      "Its SVGs share one grid, stroke, and color, which emoji, icon fonts, and special characters can't match.",
+      "Its SVGs share one grid, stroke, and color, which emoji, icon fonts, and special characters can't match. A symbol Surflane doesn't have goes through Icon's glyph, so it matches too.",
     ],
     [
       'Let the parent control own the action.',
@@ -42,7 +42,7 @@ const en = {
   strokeWidthUsage: '1.7 viewBox units, scaled with the icon',
   strokeCaps: 'Round caps and joins',
   libraryIntro: (n: number) =>
-    `Icon has ${n} shapes: interface actions and states, and an infrastructure set for products that run machines (server, database, disk, chip, memory, network, bolt, token, thermometer), and view controls (pin, list, grid). To add one, put it in the shared source with a name and a use, and test it.`,
+    `Icon has ${n} shapes: interface actions and states; actions on a resource (edit, trash, filter, download, eye); access and notice (lock, key, bell); resources (file, folder, terminal, git-branch, cloud, globe); an infrastructure set for products that run machines (server, database, disk, chip, memory, network, bolt, token, thermometer); and view controls (pin, list, grid). For a symbol that isn't here, pass its 24px outline paths as glyph, such as <Icon glyph={<path d='…' />} />: it takes Icon's size, stroke width, color and accessible name, and directional mirrors it in right-to-left text. To add one to the shared set, put it in the source with a name and a use, and test it.`,
   galleryLabel: 'Shared icon vocabulary',
   namesIntro:
     "An icon beside text is decorative, so Icon hides it by default. Give an icon-only button an aria-label. A Tooltip doesn't replace it. A meaningful standalone icon sets decorative={false} and a label.",
@@ -72,7 +72,7 @@ export const text: Record<Locale, typeof en> = {
     principles: [
       [
         '인터페이스 기호는 모두 Icon으로 그리세요.',
-        'Icon의 SVG는 격자, 획, 색을 공유하지만 이모지, 아이콘 폰트, 특수 문자는 그러지 못합니다.',
+        'Icon의 SVG는 격자, 획, 색을 공유하지만 이모지, 아이콘 폰트, 특수 문자는 그러지 못합니다. Surflane에 없는 기호도 Icon의 glyph로 그리면 나머지와 맞습니다.',
       ],
       [
         '동작은 부모 컨트롤이 맡게 하세요.',
@@ -110,7 +110,7 @@ export const text: Record<Locale, typeof en> = {
     strokeWidthUsage: '1.7 viewBox 단위, 아이콘 크기에 비례',
     strokeCaps: '둥근 끝과 이음',
     libraryIntro: (n: number) =>
-      `Icon에는 모양이 ${n}개 있습니다. 인터페이스 동작과 상태, 그리고 장비를 운영하는 제품을 위한 인프라 묶음(server, database, disk, chip, memory, network, bolt, token, thermometer), 보기 컨트롤(pin, list, grid)입니다. 추가하려면 이름과 용도를 붙여 공유 소스에 넣고 테스트하세요.`,
+      `Icon에는 모양이 ${n}개 있습니다. 인터페이스 동작과 상태, 리소스에 대한 동작(edit, trash, filter, download, eye), 접근과 알림(lock, key, bell), 리소스(file, folder, terminal, git-branch, cloud, globe), 장비를 운영하는 제품을 위한 인프라 묶음(server, database, disk, chip, memory, network, bolt, token, thermometer), 보기 컨트롤(pin, list, grid)입니다. 여기에 없는 기호는 24px 윤곽선 경로를 glyph로 넘기세요. 예: <Icon glyph={<path d='…' />} />. Icon의 크기, 획 두께, 색, 접근 가능한 이름을 그대로 받고, directional을 주면 오른쪽에서 왼쪽으로 쓰는 글에서 뒤집힙니다. 공유 묶음에 추가하려면 이름과 용도를 붙여 소스에 넣고 테스트하세요.`,
     galleryLabel: '공유 아이콘 어휘',
     namesIntro:
       '텍스트 옆 아이콘은 장식이므로 Icon이 기본으로 숨깁니다. 아이콘만 있는 버튼에는 aria-label을 주세요. Tooltip은 이를 대신하지 않습니다. 의미 있는 단독 아이콘에는 decorative={false}와 label을 설정하세요.',

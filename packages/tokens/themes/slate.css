@@ -2,6 +2,21 @@
 @layer surflane.tokens, surflane.themes, surflane.base, surflane.components, surflane.sizes;
 @layer surflane.themes {
   :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --surf-gray-10: oklch(0.9781762 0.0034179 247.8580546);
+    --surf-gray-20: oklch(0.95972296 0.00515149 247.87778139);
+    --surf-gray-30: oklch(0.93531009 0.01353396 240.96010253);
+    --surf-gray-40: oklch(0.91321146 0.017061 242.44074644);
+    --surf-gray-50: oklch(0.81668066 0.0183769 253.3626611);
+    --surf-gray-60: oklch(0.5 0.0179 250.8);
+    --surf-gray-70: oklch(0.37866351 0.01730498 248.2836448);
+    --surf-gray-75: oklch(0.31355761 0.01463569 251.36854651);
+    --surf-gray-80: oklch(0.27850211 0.01320057 253.03643104);
+    --surf-gray-90: oklch(0.2368845 0.00973297 248.23792711);
+    --surf-gray-95: oklch(0.2050126 0.00860311 247.9381172);
+  }
+  :root,
   [data-theme='dark'] {
     --surf-chrome: oklch(0.2368845 0.00973297 248.23792711);
     --surf-canvas: oklch(0.27850211 0.01320057 253.03643104);

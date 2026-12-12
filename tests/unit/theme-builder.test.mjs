@@ -76,3 +76,59 @@ test('a token a theme sets only for dark reverts in light', () => {
   const light = css.slice(css.indexOf("[data-theme='light'] {"))
   assert.match(light, /--surf-brand: revert-layer;/)
 })
+
+// The reference tier: the gray ramp the neutral roles take their steps from. A product
+// derives its own neutrals from it; no Surflane component reads it.
+test('the reference ramp is the default neutral steps, and a neutral preset retunes it', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs')
+  const tokens = readFileSync('packages/tokens/tokens.css', 'utf8')
+  const ramp = Object.fromEntries(
+    [...tokens.matchAll(/(--surf-gray-\d+): (oklch\([^)]+\));/g)].map(
+      ([, name, value]) => [name, value],
+    ),
+  )
+  assert.equal(Object.keys(ramp).length, 11)
+  // The default steps: a neutral input of chroma 1 keeps every step as it is.
+  assert.deepEqual(createTheme({ neutral: { chroma: 1 } }).shared, ramp)
+  // The default roles are steps of the ramp.
+  assert.match(tokens, /--surf-ink-muted: oklch\(0\.5 0\.0179 250\.8\)/)
+  const stone = createTheme({ neutral: { hue: 70, chroma: 0.6 } })
+  assert.equal(
+    stone.shared['--surf-gray-60'],
+    stone.light['--surf-ink-muted'],
+    'a preset moves the ramp and the roles together',
+  )
+  const sheets = [
+    ...readdirSync('packages/ui/src')
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => `packages/ui/src/${f}`),
+    ...readdirSync('packages/css', { recursive: true })
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => `packages/css/${f}`),
+  ]
+  const readers = sheets.filter((file) =>
+    readFileSync(file, 'utf8').includes('var(--surf-gray-'),
+  )
+  assert.deepEqual(
+    readers,
+    [],
+    'components read roles, never the reference ramp',
+  )
+})
+
+test('every catalog token has a tier, and the tiers mean what the catalog says', async () => {
+  const { readFileSync } = await import('node:fs')
+  const catalog = JSON.parse(
+    readFileSync('packages/tokens/catalog.json', 'utf8'),
+  )
+  assert.deepEqual(catalog.tiers, ['reference', 'base', 'role', 'component'])
+  const tierOf = Object.fromEntries(catalog.tokens.map((t) => [t.name, t.tier]))
+  for (const token of catalog.tokens)
+    assert.ok(catalog.tiers.includes(token.tier), token.name)
+  assert.equal(tierOf['--surf-gray-60'], 'reference')
+  assert.equal(tierOf['--surf-danger'], 'base')
+  assert.equal(tierOf['--surf-space-4'], 'base')
+  assert.equal(tierOf['--surf-status-danger-fg'], 'role')
+  assert.equal(tierOf['--surf-ink-muted'], 'role')
+  assert.equal(tierOf['--surf-control-height'], 'component')
+})

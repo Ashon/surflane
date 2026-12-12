@@ -504,7 +504,7 @@ const packageSheets = [
     'packages/css/foundations',
     'packages/tokens/themes',
   ].flatMap(cssIn),
-].filter((file) => !/(tailwind)\.css$/.test(file))
+].filter((file) => !/tailwind(-strict)?\.css$/.test(file))
 const unordered = packageSheets.filter(
   (file) =>
     readFileSync(file, 'utf8')

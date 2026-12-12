@@ -166,7 +166,7 @@ export const text: Record<Locale, typeof en> = {
         '네이티브 버튼, 링크, 폼 컨트롤',
         'Tab, 화살표, Enter, Space, Escape로 끝내는 작업',
       ],
-      ['폼', '라벨, 설명, 오류, 필수 상태', '유지된 값, 원인과 해결 방법'],
+      ['폼', '레이블, 설명, 오류, 필수 상태', '유지된 값, 원인과 해결 방법'],
       [
         '피드백',
         '심각도에 맞는 status나 alert',
@@ -209,7 +209,7 @@ export const text: Record<Locale, typeof en> = {
     simulateNameConflict: '이름 충돌 시뮬레이션',
     nameConflictError: '이 이름은 이미 사용 중입니다. 다른 이름을 입력하세요.',
     recoveryNotes:
-      '필수 필드는 라벨과 required로 표시하세요. 원인과 해결 방법은 색만이 아니라 글로 알리세요. 포커스는 충돌 예시처럼 사용자가 동작한 뒤에만 필드로 옮기세요.',
+      '필수 필드는 레이블과 required로 표시하세요. 원인과 해결 방법은 색만이 아니라 글로 알리세요. 포커스는 충돌 예시처럼 사용자가 동작한 뒤에만 필드로 옮기세요.',
     codeLabel: '접근 가능한 필드 구성',
     announcements: [
       '설정 저장이나 새 결과처럼 포커스가 움직이지 않는 변경은 role=status 영역에서 알리세요. 영역은 내용이 바뀌기 전에 마운트하세요.',
