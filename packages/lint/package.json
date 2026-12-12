@@ -1,6 +1,6 @@
 {
   "name": "@surflane/lint",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Surflane's rules for application code: raw colors and lengths, styling a Surflane part from outside, and Tailwind classes off the token scale.",
   "keywords": [
     "design-system",

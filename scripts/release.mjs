@@ -1,12 +1,13 @@
-// Lockstep release helper: @surflane/design-tokens, @surflane/css and @surflane/ui ship
-// together with one version.
+// Lockstep release helper: @surflane/design-tokens, @surflane/css, @surflane/ui and
+// @surflane/lint ship together with one version.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-// Publish order follows the peer dependencies: tokens, then css, then ui.
-const names = ['tokens', 'css', 'ui']
+// Publish order follows the peer dependencies: tokens, then css, then ui. lint
+// depends on none of them.
+const names = ['tokens', 'css', 'ui', 'lint']
 const peerNames = ['@surflane/design-tokens', '@surflane/css']
 const manifestPath = (name) => resolve(root, 'packages', name, 'package.json')
 const read = (name) => JSON.parse(readFileSync(manifestPath(name), 'utf8'))
