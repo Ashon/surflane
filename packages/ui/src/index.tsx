@@ -662,8 +662,22 @@ export {
   formatNumber,
   formatCurrency,
   formatPercent,
+  formatBytes,
+  formatBitRate,
+  formatDuration,
+  formatRelativeTime,
+  formatDateTime,
+  byteScale,
+  bitRateScale,
+  withUnit,
   missingValue,
   type NumberFormatOptions,
+  type UnitFormatOptions,
+  type UnitBase,
+  type UnitScale,
+  type DurationFormatOptions,
+  type RelativeTimeFormatOptions,
+  type DateTimeFormatOptions,
 } from './format.js'
 export { Icon, iconNames, type IconName, type IconProps } from './icon.js'
 export {

@@ -6,7 +6,17 @@ import {
   type SurflaneLabels,
 } from './labels.js'
 
-const kilo = 1024
+// A file's size as formatBytes writes it in Korean, 1.5MiB, written here so the
+// Korean labels load on their own, without the formatters' chunk.
+const fileSize = (bytes: number) => {
+  let value = bytes,
+    step = 0
+  while (step < 4 && Math.round(Math.abs(value) * 10) / 10 >= 1024) {
+    value /= 1024
+    step++
+  }
+  return `${new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(value)}${['B', 'KiB', 'MiB', 'GiB', 'TiB'][step]}`
+}
 // A span in its largest whole unit: 15분, 1시간, 7일.
 const span = (ms: number) =>
   ms % 86_400_000 === 0
@@ -78,17 +88,21 @@ export const koLabels: SurflaneLabels = {
   dashboardPanel: {
     about: (title) => `${title} 설명`,
     loading: '불러오는 중',
-    refreshing: '새로 고치는 중',
+    refreshing: '새로고침 중',
     error: '이 패널을 불러오지 못했습니다.',
-    stale: '마지막으로 받은 값입니다. 패널을 새로 고치지 못했습니다.',
+    stale: '마지막으로 받은 값입니다. 패널을 새로고침하지 못했습니다.',
+    staleSince: (time) => (
+      <>{time} 기준 값입니다. 패널을 새로고침하지 못했습니다.</>
+    ),
     retry: '다시 시도',
     empty: '이 기간에 데이터가 없습니다.',
   },
   dataState: {
     loading: '불러오는 중',
-    refreshing: '새로 고치는 중',
+    refreshing: '새로고침 중',
     error: '불러오지 못했습니다.',
-    stale: '마지막으로 받은 값입니다. 새로 고치지 못했습니다.',
+    stale: '마지막으로 받은 값입니다. 새로고침하지 못했습니다.',
+    staleSince: (time) => <>{time} 기준 값입니다. 새로고침하지 못했습니다.</>,
     retry: '다시 시도',
     empty: '아직 보여 줄 것이 없습니다.',
   },
@@ -122,11 +136,7 @@ export const koLabels: SurflaneLabels = {
     reset: '파일을 비웠습니다.',
     progress: (file) => `${file.name} 업로드 진행`,
     uploadError: '업로드하지 못했습니다. 다시 시도하세요.',
-    size: (bytes) => {
-      const unit = bytes >= kilo * kilo ? 'MB' : bytes >= kilo ? 'KB' : 'B'
-      const scale = unit === 'MB' ? kilo * kilo : unit === 'KB' ? kilo : 1
-      return `${new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(bytes / scale)} ${unit}`
-    },
+    size: fileSize,
     fileAction: (action, file) => `${file.name} ${action}`,
   },
   kbd: {

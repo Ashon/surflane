@@ -439,8 +439,8 @@ test('a time axis ticks on round times and breaks lines where sampling stopped',
   await expect(plot.locator('.recharts-reference-line')).toHaveCount(2)
   const legend = page.getByRole('list', { name: 'Pipeline activity series' })
   await expect(legend.locator('.surf-chart-legend-reference')).toHaveText([
-    'Warning 70 °C',
-    'Limit 85 °C',
+    'Warning 70°C',
+    'Limit 85°C',
   ])
   // Keys step through measurements by their own labels.
   const chart = page.getByRole('application', { name: 'Pipeline activity' })
@@ -871,7 +871,7 @@ test("a plan is a level, not an amount: an unfilled dashed bar in the legend's o
   await page.getByRole('application', { name: 'Pipeline activity' }).focus()
   const readout = page.locator('.surf-chart-readout')
   await expect(readout).toContainText('Week 1')
-  await expect(readout).toContainText('Total: 86 %')
+  await expect(readout).toContainText('Total: 86%')
 })
 
 test('more series than the categorical twelve take the extended ramp, solid, and dashes on cycle by place', async ({

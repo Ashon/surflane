@@ -48,6 +48,11 @@ import { SizeProvider, Stat } from '@surflane/ui'
       'as many as fit',
     ],
     [
+      'Root.timeZone / locale',
+      'the IANA zone and locale every panel writes its times in; the zone is named after them',
+      "the runtime's",
+    ],
+    [
       'Root style --surf-dashboard-panel-min-width',
       'the narrowest a panel gets before the grid drops a column',
       '20rem',
@@ -83,6 +88,11 @@ import { SizeProvider, Stat } from '@surflane/ui'
       '— / labels',
     ],
     [
+      'Panel.updatedAt',
+      'when the values were fetched; a stale panel names this time, so a reader knows how old the last values are',
+      '—',
+    ],
+    [
       'Panel.toolbar',
       "controls on the panel's content, such as how its items are grouped, right after the title; on a narrow panel they take the next line, and a folded panel hides them",
       '—',
@@ -115,7 +125,7 @@ import { SizeProvider, Stat } from '@surflane/ui'
     ],
     [
       'Panel.labels',
-      'about(title), loading, refreshing, error, stale, retry, empty',
+      'about(title), loading, refreshing, error, stale, staleSince(time), retry, empty',
       'English',
     ],
   ],

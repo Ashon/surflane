@@ -31,6 +31,7 @@ import { Popover } from './popover.js'
 import { cx } from './parts.js'
 import { useComponentDensity } from './sizing.js'
 import { useLabels } from './label-context.js'
+import { withUnit } from './format.js'
 import {
   axisStep,
   cueAt,
@@ -146,6 +147,19 @@ export type ChartBaseProps = Omit<
    * keeps the legend on one line: as many as fit the chart's width, the rest folded. */
   legendLimit?: number | 'auto'
   locale?: string
+  /** The IANA time zone a time axis is read in, such as 'UTC': its ticks fall on round
+   * times there, and the axis name says which zone it is. Without it, the runtime's
+   * zone, unnamed. Pass it when rendering on the server, so the client draws the same
+   * ticks. */
+  timeZone?: string
+  /** Charts given the same name inspect together: pointing at a time in one shows the
+   * nearest row of each, so a spike in one panel lines up with the others. On a time
+   * axis they match by time; on a category axis, by row id. */
+  sync?: string
+  /** Called with the start and end of a span dragged across a time axis, earliest
+   * first, such as to zoom a dashboard into it. A TimeRangePicker beside the charts is
+   * the way to the same range by keyboard. */
+  onRangeSelect?: (from: number, to: number) => void
   /** Formats a value for the readout, the table and the value axis ticks. The unit
    * follows it in the readout and the table, and names the axis. */
   formatValue?: (value: number) => string
@@ -350,6 +364,89 @@ function timeTicks(
     else date.setFullYear(date.getFullYear() + count)
   }
   return { ticks, unit }
+}
+const wallFormats = new Map<string, Intl.DateTimeFormat>()
+/** An instant's wall-clock time in a time zone, as the UTC instant with the same date
+ * and time, so UTC arithmetic on it steps the zone's calendar. */
+function wallTime(ms: number, timeZone: string) {
+  let format = wallFormats.get(timeZone)
+  if (!format) {
+    format = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+    })
+    wallFormats.set(timeZone, format)
+  }
+  const field: Record<string, number> = {}
+  for (const part of format.formatToParts(ms))
+    field[part.type] = Number(part.value)
+  return (
+    Date.UTC(
+      field.year,
+      field.month - 1,
+      field.day,
+      field.hour,
+      field.minute,
+      field.second,
+    ) +
+    (((ms % 1000) + 1000) % 1000)
+  )
+}
+/** The instant a wall-clock time in a zone names; in a daylight-saving gap, the
+ * moment after it. */
+function fromWallTime(wall: number, timeZone: string) {
+  const guess = wall - (wallTime(wall, timeZone) - wall)
+  return wall - (wallTime(guess, timeZone) - guess)
+}
+/** timeTicks on a named zone's calendar: the same steps, on round times there. */
+function zonedTimeTicks(
+  min: number,
+  max: number,
+  timeZone: string,
+  fits: (unit: TimeUnit, ms: number) => boolean = () => true,
+) {
+  const [unit, count] =
+    timeSteps.find(
+      ([stepUnit, , ms]) => (max - min) / ms <= 6 && fits(stepUnit, ms),
+    ) ?? timeSteps[timeSteps.length - 1]
+  const date = new Date(wallTime(min, timeZone))
+  date.setUTCSeconds(0, 0)
+  if (unit === 'minute')
+    date.setUTCMinutes(Math.floor(date.getUTCMinutes() / count) * count)
+  else date.setUTCMinutes(0)
+  if (unit === 'hour')
+    date.setUTCHours(Math.floor(date.getUTCHours() / count) * count)
+  else if (unit !== 'minute') date.setUTCHours(0)
+  if (unit === 'month')
+    date.setUTCMonth(Math.floor(date.getUTCMonth() / count) * count, 1)
+  if (unit === 'year') date.setUTCMonth(0, 1)
+  const ticks: number[] = []
+  for (let step = 0; step < 200 && ticks.length < 100; step++) {
+    const tick = fromWallTime(date.getTime(), timeZone)
+    if (tick > max) break
+    // A step into a skipped hour lands on the next one; keep it once.
+    if (tick >= min && tick !== ticks[ticks.length - 1]) ticks.push(tick)
+    if (unit === 'minute') date.setUTCMinutes(date.getUTCMinutes() + count)
+    else if (unit === 'hour') date.setUTCHours(date.getUTCHours() + count)
+    else if (unit === 'day') date.setUTCDate(date.getUTCDate() + count)
+    else if (unit === 'month') date.setUTCMonth(date.getUTCMonth() + count)
+    else date.setUTCFullYear(date.getUTCFullYear() + count)
+  }
+  return { ticks, unit }
+}
+/** The short name of a time zone in a locale, such as UTC or GMT+9. */
+function zoneName(timeZone: string, locale: string | undefined, at: number) {
+  return (
+    dateFormat(locale, { timeZone, timeZoneName: 'short' })
+      .formatToParts(at)
+      .find((part) => part.type === 'timeZoneName')?.value ?? timeZone
+  )
 }
 /** Powers of ten that span low to high, with 2 and 5 between them across one decade. */
 function logTicks(low: number, high: number) {
@@ -855,6 +952,9 @@ function ChartCore({
   legendPosition = 'top',
   legendLimit,
   locale,
+  timeZone,
+  sync,
+  onRangeSelect,
   formatValue,
   labels,
   hiddenSeries,
@@ -999,7 +1099,7 @@ function ChartCore({
   // The readout names the unit after each value; the table names it once, in the header.
   const format = (value: number | null | undefined) => {
     const formatted = formatNumber(value)
-    return formatted === null ? text.missing : `${formatted} ${unit}`
+    return formatted === null ? text.missing : withUnit(formatted, unit)
   }
   const rows = React.useMemo(() => {
     const ids = new Set<string>(),
@@ -1121,6 +1221,76 @@ function ChartCore({
         : [row]
     })
   }, [rows, series, interval, breakAfter])
+  // Another chart in the sync group names the row it inspects; this one shows its
+  // nearest: by time on a time axis, within a row's step of its ends, or by id.
+  const syncMethod = React.useCallback(
+    (_ticks: unknown, other: { activeLabel?: unknown }) => {
+      const label = other.activeLabel
+      if (label === undefined || label === null) return -1
+      if (!timeScale)
+        return plotRows.findIndex((row) => row.id === String(label))
+      const at = Number(label)
+      let best = -1,
+        distance = Infinity
+      plotRows.forEach((row, index) => {
+        const gap = Math.abs((row.time ?? NaN) - at)
+        if (gap < distance) {
+          best = index
+          distance = gap
+        }
+      })
+      const span =
+        plotRows.length > 1
+          ? (plotRows[plotRows.length - 1].time! - plotRows[0].time!) /
+            (plotRows.length - 1)
+          : Infinity
+      return distance <= span ? best : -1
+    },
+    [plotRows, timeScale],
+  )
+  // A span dragged across a time axis, from the row under the press to the row
+  // under the release. The start is kept in a ref, so a quick drag whose moves
+  // never rendered still ends where the pointer let go.
+  const selectionStart = React.useRef<number | undefined>(undefined)
+  const [selection, setSelection] = React.useState<{
+    from: number
+    to: number
+  }>()
+  const labelTime = (state: { activeLabel?: unknown } | null | undefined) => {
+    const at = Number(state?.activeLabel ?? NaN)
+    return Number.isFinite(at) ? at : undefined
+  }
+  const selecting = Boolean(onRangeSelect && timeScale)
+  const selectStart = selecting
+    ? (state: { activeLabel?: unknown } | null) => {
+        const at = labelTime(state)
+        selectionStart.current = at
+        setSelection(at === undefined ? undefined : { from: at, to: at })
+      }
+    : undefined
+  const selectMove = selecting
+    ? (state: { activeLabel?: unknown } | null) => {
+        const from = selectionStart.current,
+          to = labelTime(state)
+        if (from !== undefined && to !== undefined) setSelection({ from, to })
+      }
+    : undefined
+  const selectEnd = selecting
+    ? (state: { activeLabel?: unknown } | null) => {
+        const from = selectionStart.current,
+          to = labelTime(state) ?? selection?.to
+        selectionStart.current = undefined
+        setSelection(undefined)
+        if (from !== undefined && to !== undefined && to !== from)
+          onRangeSelect!(Math.min(from, to), Math.max(from, to))
+      }
+    : undefined
+  const selectCancel = selecting
+    ? () => {
+        selectionStart.current = undefined
+        setSelection(undefined)
+      }
+    : undefined
   const valueOf = (row: Row, key: string) => {
     const value = row.values[key]
     return value === null || (logScale && value <= 0) ? null : value
@@ -1215,16 +1385,16 @@ function ChartCore({
     const first = rows[0].time!,
       last = rows[rows.length - 1].time!
     const formatFor = (unit: TimeUnit) =>
-      dateFormat(
-        locale,
-        unit === 'minute' || unit === 'hour'
+      dateFormat(locale, {
+        timeZone,
+        ...(unit === 'minute' || unit === 'hour'
           ? { hour: 'numeric', minute: '2-digit' }
           : unit === 'day'
             ? { month: 'short', day: 'numeric' }
             : unit === 'month'
               ? { month: 'short', year: 'numeric' }
-              : { year: 'numeric' },
-      )
+              : { year: 'numeric' }),
+      })
     // Pick the step from the plot's width and the width its labels draw at, so a
     // narrow chart steps every 2 or 3 hours instead of dropping uneven ticks.
     const plotWidth = frameWidth - PLOT_INSET
@@ -1241,16 +1411,20 @@ function ChartCore({
       const count = Math.floor((last - first) / ms) + 1
       return count * (label + TICK_GAP) - TICK_GAP <= plotWidth
     }
-    const { ticks: timeAxisTicks, unit: timeUnit } = timeTicks(
-      first,
-      last,
-      fits,
-    )
+    const { ticks: timeAxisTicks, unit: timeUnit } = timeZone
+      ? zonedTimeTicks(first, last, timeZone, fits)
+      : timeTicks(first, last, fits)
+    // The date and time a zone's calendar reads, as a Date whose UTC fields hold them.
+    const wall = (ms: number) =>
+      timeZone
+        ? new Date(wallTime(ms, timeZone))
+        : new Date(ms - new Date(ms).getTimezoneOffset() * MINUTE)
     // Bars sit on their time, so half an interval on each side keeps the end ones whole.
     const pad = type === 'bar' ? (interval || DAY) / 2 : 0
     const subDay = timeUnit === 'minute' || timeUnit === 'hour'
     const tickFormat = formatFor(timeUnit)
     const dayFormat = dateFormat(locale, {
+      timeZone,
       month: 'short',
       day: 'numeric',
     })
@@ -1259,13 +1433,15 @@ function ChartCore({
     // data spans more than one; rows days apart name the day; months apart, the month.
     // The year shows when the data crosses one.
     const step = interval || DAY
-    const firstDate = new Date(first),
-      lastDate = new Date(last)
-    const oneDay = firstDate.toDateString() === lastDate.toDateString()
-    const oneYear = firstDate.getFullYear() === lastDate.getFullYear()
-    const placeFormat = dateFormat(
-      locale,
-      step < DAY
+    const firstDate = wall(first),
+      lastDate = wall(last)
+    const oneDay =
+      firstDate.toISOString().slice(0, 10) ===
+      lastDate.toISOString().slice(0, 10)
+    const oneYear = firstDate.getUTCFullYear() === lastDate.getUTCFullYear()
+    const placeFormat = dateFormat(locale, {
+      timeZone,
+      ...(step < DAY
         ? oneDay
           ? { hour: 'numeric', minute: '2-digit' }
           : {
@@ -1280,21 +1456,37 @@ function ChartCore({
               day: 'numeric',
               year: oneYear ? undefined : 'numeric',
             }
-          : { month: 'short', year: 'numeric' },
-    )
+          : { month: 'short', year: 'numeric' }),
+    })
     return {
       domain: [first - pad, last + pad] as [number, number],
       ticks: timeAxisTicks,
       // Within a day the ticks name hours; one at midnight names the day instead.
       tickFormat: (value: unknown) => {
-        const date = new Date(Number(value))
-        return subDay && date.getHours() === 0 && date.getMinutes() === 0
+        const date = new Date(Number(value)),
+          clock = wall(date.getTime())
+        return subDay &&
+          clock.getUTCHours() === 0 &&
+          clock.getUTCMinutes() === 0
           ? dayFormat.format(date)
           : tickFormat.format(date)
       },
       place: (value: number) => placeFormat.format(new Date(value)),
+      // The axis says which zone its times are in when the chart was given one.
+      zone: timeZone ? zoneName(timeZone, locale, first) : undefined,
     }
-  }, [rows, timeScale, type, interval, locale, frameWidth, frame, fontsReady])
+  }, [
+    rows,
+    timeScale,
+    type,
+    interval,
+    locale,
+    timeZone,
+    frameWidth,
+    frame,
+    fontsReady,
+  ])
+  const xName = time?.zone ? `${xLabel} (${time.zone})` : xLabel
   const hasValues = values.length > 0
   // The first shown series' highest and lowest values, where extremes labels them.
   const extremeRows = (() => {
@@ -1556,6 +1748,12 @@ function ChartCore({
               >
                 <ComposedChart
                   data={plotRows}
+                  syncId={sync}
+                  syncMethod={syncMethod}
+                  onMouseDown={selectStart}
+                  onMouseMove={selectMove}
+                  onMouseUp={selectEnd}
+                  onMouseLeave={selectCancel}
                   accessibilityLayer
                   role='application'
                   aria-label={title}
@@ -1651,6 +1849,16 @@ function ChartCore({
                       the baseline already, and a minimal chart has none to show. */}
                   {!logScale && min < 0 && max > 0 && (
                     <ReferenceLine y={0} stroke='var(--surf-ink-muted)' />
+                  )}
+                  {selection && selection.to !== selection.from && (
+                    <ReferenceArea
+                      x1={Math.min(selection.from, selection.to)}
+                      x2={Math.max(selection.from, selection.to)}
+                      fill='var(--surf-brand)'
+                      fillOpacity={0.12}
+                      stroke='var(--surf-brand)'
+                      strokeOpacity={0.5}
+                    />
                   )}
                   {host && (
                     <Tooltip
@@ -1929,7 +2137,7 @@ function ChartCore({
               </ResponsiveContainer>
               <div className='surf-chart-float' ref={setFloatHost} />
             </div>
-            <p className='surf-chart-axis-label surf-chart-x-label'>{xLabel}</p>
+            <p className='surf-chart-axis-label surf-chart-x-label'>{xName}</p>
           </>
         ) : (
           <div className='surf-chart-empty' role='status'>
@@ -1988,7 +2196,7 @@ function ChartCore({
               <Table.Caption>{text.tableCaption(unit)}</Table.Caption>
               <Table.Head>
                 <Table.Row>
-                  <Table.HeaderCell scope='col'>{xLabel}</Table.HeaderCell>
+                  <Table.HeaderCell scope='col'>{xName}</Table.HeaderCell>
                   {series.map((s) => (
                     <Table.HeaderCell key={s.key} scope='col' numeric>
                       {s.label} ({unit})

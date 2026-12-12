@@ -7,12 +7,15 @@ import { Spinner } from './spinner.js'
 import { StatusIcon } from './status.js'
 import { cx } from './parts.js'
 import { useLabels } from './label-context.js'
+import { formatDateTime } from './format.js'
 
 export type DataStateLabels = {
   loading: string
   refreshing: string
   error: string
   stale: string
+  /** The stale caution when updatedAt says when the values are from, given that time. */
+  staleSince: (time: React.ReactNode) => React.ReactNode
   retry: string
   empty: string
 }
@@ -21,6 +24,9 @@ const defaultLabels: DataStateLabels = {
   refreshing: 'Refreshing',
   error: 'This could not load.',
   stale: 'These are the last values: they could not refresh.',
+  staleSince: (time) => (
+    <>These are the values from {time}: they could not refresh.</>
+  ),
   retry: 'Retry',
   empty: 'Nothing to show yet.',
 }
@@ -45,8 +51,40 @@ export type DataStateProps = Omit<
   /** Where focus goes when a retry takes its own button away; the DataState itself
    * by default. */
   retryFocus?: React.RefObject<HTMLElement | null>
+  /** When the values shown were fetched. A stale caution names this time, so a reader
+   * can tell values from a minute ago from values hours old. */
+  updatedAt?: Date | number
+  /** The IANA time zone that time is written in, such as 'UTC', and named after it.
+   * Pass it, and locale, when rendering on the server, so the client writes the same
+   * text. */
+  timeZone?: string
+  /** The BCP 47 locale the time is written in. Defaults to the runtime's. */
+  locale?: string
   labels?: Partial<DataStateLabels>
   children?: React.ReactNode
+}
+/** When values are from, as a <time>: the time alone today, and the date with it on
+ * any other day. */
+export function UpdatedTime({
+  value,
+  timeZone,
+  locale,
+}: {
+  value: Date | number
+  timeZone?: string
+  locale?: string
+}) {
+  const day = (time: Date | number) =>
+    formatDateTime(time, { locale, timeZone, show: 'date' })
+  return (
+    <time dateTime={new Date(value).toISOString()}>
+      {formatDateTime(value, {
+        locale,
+        timeZone,
+        show: day(value) === day(Date.now()) ? 'time' : 'datetime',
+      })}
+    </time>
+  )
 }
 /** The states of data around any content: loading, an error with a retry, empty,
  * stale values under a caution, and refreshing. Dashboard.Panel draws its body with
@@ -59,6 +97,9 @@ export const DataState = function DataState({
   layout = 'block',
   placeholderHeight,
   retryFocus,
+  updatedAt,
+  timeZone,
+  locale,
   labels,
   className,
   children,
@@ -152,7 +193,19 @@ export const DataState = function DataState({
         <p className='surf-data-state-empty'>{message ?? text.empty}</p>
       ) : state === 'stale' ? (
         <>
-          {notice('caution', message ?? text.stale)}
+          {notice(
+            'caution',
+            message ??
+              (updatedAt === undefined
+                ? text.stale
+                : text.staleSince(
+                    <UpdatedTime
+                      value={updatedAt}
+                      timeZone={timeZone}
+                      locale={locale}
+                    />,
+                  )),
+          )}
           {content}
         </>
       ) : (

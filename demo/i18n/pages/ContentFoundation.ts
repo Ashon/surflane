@@ -179,7 +179,7 @@ const en = {
   sourceNoteAfter:
     '. The relative time uses a fixed reference, not the current time.',
   formattingRules:
-    "Validate invalid dates, NaN, and unsupported locales at the data boundary, and treat them as errors. Don't show zero or the current time for a missing value. Never parse a display string back into a value.",
+    "Validate invalid dates, NaN, and unsupported locales at the data boundary, and treat them as errors. Don't show zero or the current time for a missing value. Never parse a display string back into a value. Write a unit the locale's way: English spaces it from the number, as in 1.5 GiB, and Korean attaches it, as in 1.5GiB; bytes count in powers of 1024 and bit rates in powers of 1000.",
   codeLabel: 'Locale-aware formatting',
   directionIntro:
     'lang sets the language, and dir sets the reading direction. Isolate names that readers enter with dir="auto", and Latin identifiers with bdi dir="ltr". The RTL preview checks layout only.',
@@ -309,7 +309,7 @@ export const text: Record<Locale, typeof en> = {
     sourceNoteBefore: '원본: ',
     sourceNoteAfter: '. 상대 시간은 현재 시각이 아닌 고정된 기준을 씁니다.',
     formattingRules:
-      '잘못된 날짜, NaN, 지원하지 않는 로케일은 데이터 경계에서 검증하고 오류로 처리하세요. 빈 값을 0이나 현재 시각으로 표시하지 마세요. 표시용 문자열을 다시 값으로 파싱하지 마세요.',
+      '잘못된 날짜, NaN, 지원하지 않는 로케일은 데이터 경계에서 검증하고 오류로 처리하세요. 빈 값을 0이나 현재 시각으로 표시하지 마세요. 표시용 문자열을 다시 값으로 파싱하지 마세요. 단위는 로케일대로 쓰세요. 영어는 1.5 GiB처럼 숫자와 띄우고, 한국어는 1.5GiB처럼 붙입니다. 바이트는 1024의 거듭제곱으로, 비트레이트는 1000의 거듭제곱으로 셉니다.',
     codeLabel: '로케일을 따르는 표기',
     directionIntro:
       'lang은 언어를, dir은 읽는 방향을 정합니다. 사용자가 입력한 이름은 dir="auto"로, 라틴 문자 식별자는 bdi dir="ltr"로 격리하세요. RTL 미리보기는 레이아웃만 확인합니다.',

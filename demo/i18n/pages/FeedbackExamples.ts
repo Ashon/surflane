@@ -103,7 +103,7 @@ export const text: Record<Locale, typeof en> = {
       ['block', '블록'],
       ['page', '페이지'],
     ],
-    dsRefreshing: '새로 고치는 중',
+    dsRefreshing: '새로고침 중',
     dsRegion: '클러스터 요약',
     dsRegionTerm: '리전',
     dsInstances: '인스턴스',

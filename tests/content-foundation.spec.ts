@@ -21,8 +21,12 @@ test('locale changes complete sentences, currency and precision while zero stays
     page.getByRole('group', { name: 'Localized format preview' }),
   ).toHaveAttribute('lang', 'en-US')
   await expect(value(page, 0)).toHaveText('1 recorded run')
-  await expect(value(page, 6)).toHaveText('0')
-  await expect(value(page, 7)).toHaveText('Not available yet')
+  await expect(value(page, 9)).toHaveText('0')
+  await expect(value(page, 10)).toHaveText('Not available yet')
+  // Units follow the locale: spaced in English, attached in Korean.
+  await expect(value(page, 3)).toHaveText('1.5 GiB')
+  await expect(value(page, 4)).toHaveText('120 Mb/s')
+  await expect(value(page, 5)).toHaveText('1h 24m')
   await page.getByRole('combobox', { name: 'Formatting locale' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('listbox')).toBeVisible()
@@ -32,7 +36,10 @@ test('locale changes complete sentences, currency and precision while zero stays
     page.getByRole('group', { name: 'Localized format preview' }),
   ).toHaveAttribute('lang', 'ko-KR')
   await expect(value(page, 0)).toHaveText('기록된 실행 1개')
-  await expect(value(page, 7)).toHaveText('아직 제공되지 않음')
+  await expect(value(page, 3)).toHaveText('1.5GiB')
+  await expect(value(page, 4)).toHaveText('120Mb/s')
+  await expect(value(page, 5)).toHaveText('1시간 24분')
+  await expect(value(page, 10)).toHaveText('아직 제공되지 않음')
   await choose(page, 'Formatting locale', 'English / United States')
   await expect(value(page, 0)).toHaveText('1 recorded run')
   await choose(page, 'Recorded run count', '0')
@@ -41,8 +48,8 @@ test('locale changes complete sentences, currency and precision while zero stays
   await expect(value(page, 0)).toHaveText('12 recorded runs')
   await expect(value(page, 1)).toHaveText('$1,234.50')
   await expect(value(page, 2)).toHaveText('87.5%')
-  await expect(value(page, 5)).toHaveText('5 minutes ago')
-  await expect(value(page, 7)).toHaveText('Not available yet')
+  await expect(value(page, 8)).toHaveText('5 minutes ago')
+  await expect(value(page, 10)).toHaveText('Not available yet')
 })
 
 test('explicit time zone handles spring skipped time and autumn repeated time without changing the source instant', async ({
@@ -82,8 +89,8 @@ test('explicit locale and time zone are independent of browser settings', async 
     const page = await context.newPage()
     await page.goto('/foundations/content')
     await waitForCatalogReady(page)
-    results.push((await value(page, 3).textContent())!)
-    await expect(value(page, 4)).toHaveText('Asia/Seoul')
+    results.push((await value(page, 6).textContent())!)
+    await expect(value(page, 7)).toHaveText('Asia/Seoul')
     await context.close()
   }
   expect(results[0]).toBe(results[1])

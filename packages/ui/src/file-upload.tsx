@@ -6,6 +6,7 @@ import { Button } from './button.js'
 import { Progress } from './progress.js'
 import { StatusBadge } from './badge.js'
 import { skin } from './parts.js'
+import { formatBytes } from './format.js'
 import { useLabels } from './label-context.js'
 import { useResetValue, useRootRef } from './form-state.js'
 export type UploadState =
@@ -72,10 +73,7 @@ const labelsDefault: FileUploadLabels = {
   reset: 'Files reset.',
   progress: (file) => `${file.name} upload progress`,
   uploadError: 'Upload failed. Try again.',
-  size: (bytes) => {
-    const unit = bytes >= 1024 * 1024 ? 'MB' : bytes >= 1024 ? 'KB' : 'B'
-    return `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(bytes / (unit === 'MB' ? 1024 * 1024 : unit === 'KB' ? 1024 : 1))} ${unit}`
-  },
+  size: (bytes) => formatBytes(bytes),
   fileAction: (action, file) => `${action} ${file.name}`,
 }
 export type FileUploadProps = Omit<

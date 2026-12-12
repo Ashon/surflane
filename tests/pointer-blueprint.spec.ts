@@ -347,7 +347,7 @@ test('localized definition rows and values receive guides without moving or chan
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/foundations/content')
   await waitForCatalogReady(page)
-  const row = page.locator('.content-value-list > div').nth(3)
+  const row = page.locator('.content-value-list > div').nth(6)
   await row.scrollIntoViewIfNeeded()
   const canvas = page.locator('.pointer-blueprint')
   for (const selector of ['dt', 'dd']) {

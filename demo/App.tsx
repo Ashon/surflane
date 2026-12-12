@@ -25,92 +25,59 @@ import { LandingHero } from './LandingHero'
 import { DeferredContent } from './DeferredContent'
 const MobileCatalogNavigation = lazy(() => import('./MobileCatalogNavigation'))
 // The decorative guide overlay waits for the first screen anyway; it loads after it.
-const PointerBlueprint = lazy(() =>
-  import('./PointerBlueprint').then((module) => ({
-    default: module.PointerBlueprint,
-  })),
+const PointerBlueprint = lazy(
+  () => import('./PointerBlueprint'),
+  'PointerBlueprint',
 )
-const LayersFoundation = lazy(() =>
-  import('./LayersFoundation').then((module) => ({
-    default: module.LayersFoundation,
-  })),
+const LayersFoundation = lazy(
+  () => import('./LayersFoundation'),
+  'LayersFoundation',
 )
-const HierarchyFoundation = lazy(() =>
-  import('./HierarchyFoundation').then((module) => ({
-    default: module.HierarchyFoundation,
-  })),
+const HierarchyFoundation = lazy(
+  () => import('./HierarchyFoundation'),
+  'HierarchyFoundation',
 )
-const InteractionFoundation = lazy(() =>
-  import('./InteractionFoundation').then((module) => ({
-    default: module.InteractionFoundation,
-  })),
+const InteractionFoundation = lazy(
+  () => import('./InteractionFoundation'),
+  'InteractionFoundation',
 )
-const ContentFoundation = lazy(() =>
-  import('./ContentFoundation').then((module) => ({
-    default: module.ContentFoundation,
-  })),
+const ContentFoundation = lazy(
+  () => import('./ContentFoundation'),
+  'ContentFoundation',
 )
-const AccessibilityFoundation = lazy(() =>
-  import('./AccessibilityFoundation').then((module) => ({
-    default: module.AccessibilityFoundation,
-  })),
+const AccessibilityFoundation = lazy(
+  () => import('./AccessibilityFoundation'),
+  'AccessibilityFoundation',
 )
-const IconographyFoundation = lazy(() =>
-  import('./IconographyFoundation').then((module) => ({
-    default: module.IconographyFoundation,
-  })),
+const IconographyFoundation = lazy(
+  () => import('./IconographyFoundation'),
+  'IconographyFoundation',
 )
-const MotionFoundation = lazy(() =>
-  import('./MotionFoundation').then((module) => ({
-    default: module.MotionFoundation,
-  })),
+const MotionFoundation = lazy(
+  () => import('./MotionFoundation'),
+  'MotionFoundation',
 )
 const ThemeFoundation = lazy(() => import('./ThemeFoundation'))
-const ColorFoundation = lazy(() =>
-  import('./ColorFoundation').then((module) => ({
-    default: module.ColorFoundation,
-  })),
+const ColorFoundation = lazy(
+  () => import('./ColorFoundation'),
+  'ColorFoundation',
 )
-const LayoutFoundation = lazy(() =>
-  import('./LayoutFoundation').then((module) => ({
-    default: module.LayoutFoundation,
-  })),
+const LayoutFoundation = lazy(
+  () => import('./LayoutFoundation'),
+  'LayoutFoundation',
 )
-const TypographyFoundation = lazy(() =>
-  import('./TypographyFoundation').then((module) => ({
-    default: module.TypographyFoundation,
-  })),
+const TypographyFoundation = lazy(
+  () => import('./TypographyFoundation'),
+  'TypographyFoundation',
 )
-const FoundationLab = lazy(() =>
-  import('./FoundationLab').then((module) => ({
-    default: module.FoundationLab,
-  })),
-)
-const TokenBrowser = lazy(() =>
-  import('./TokenBrowser').then((module) => ({ default: module.TokenBrowser })),
-)
-const TokenPage = lazy(() =>
-  import('./TokenBrowser').then((module) => ({ default: module.TokenPage })),
-)
-const InteractionLab = lazy(() =>
-  import('./InteractionLab').then((module) => ({
-    default: module.InteractionLab,
-  })),
-)
-const FoundationIndex = lazy(() =>
-  import('./LibraryPages').then((module) => ({
-    default: module.FoundationIndex,
-  })),
-)
-const LibraryIndex = lazy(() =>
-  import('./LibraryPages').then((module) => ({ default: module.LibraryIndex })),
-)
-const DetailPage = lazy(() =>
-  import('./DetailPage').then((module) => ({ default: module.DetailPage })),
-)
-const CoveragePage = lazy(() =>
-  import('./CoveragePage').then((module) => ({ default: module.CoveragePage })),
-)
+const FoundationLab = lazy(() => import('./FoundationLab'), 'FoundationLab')
+const TokenBrowser = lazy(() => import('./TokenBrowser'), 'TokenBrowser')
+const TokenPage = lazy(() => import('./TokenBrowser'), 'TokenPage')
+const InteractionLab = lazy(() => import('./InteractionLab'), 'InteractionLab')
+const FoundationIndex = lazy(() => import('./LibraryPages'), 'FoundationIndex')
+const LibraryIndex = lazy(() => import('./LibraryPages'), 'LibraryIndex')
+const DetailPage = lazy(() => import('./DetailPage'), 'DetailPage')
+const CoveragePage = lazy(() => import('./CoveragePage'), 'CoveragePage')
 const InstallGuide = lazy(() => import('./InstallGuide'))
 import {
   catalog,

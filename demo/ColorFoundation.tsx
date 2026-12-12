@@ -8,9 +8,7 @@ import { DeferredContent, useLive } from './DeferredContent'
 import { FoundationPage, FoundationSection } from './FoundationPage'
 
 // The lab and its color math load as their own chunk and render after the page.
-const PaletteLab = lazy(() =>
-  import('./PaletteLab').then((module) => ({ default: module.PaletteLab })),
-)
+const PaletteLab = lazy(() => import('./PaletteLab'), 'PaletteLab')
 import { useLocale } from './i18n'
 import {
   text,

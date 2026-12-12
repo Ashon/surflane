@@ -9,6 +9,9 @@ import {
   NativeSelect,
   Table,
   ChoiceLabel,
+  formatBitRate,
+  formatBytes,
+  formatDuration,
 } from '@surflane/ui'
 import { CatalogCodeBlock as CodeBlock } from './CatalogCodeBlock'
 import { FoundationPage, FoundationSection } from './FoundationPage'
@@ -29,6 +32,9 @@ const messages = {
       '실행 수',
       '예상 비용 (USD)',
       '사용률',
+      '사용 메모리',
+      '처리량',
+      '실행 시간',
       '발생 시각',
       '시간대',
       '최근 변경',
@@ -45,6 +51,9 @@ const messages = {
       'Recorded runs',
       'Estimated cost (USD)',
       'Utilization',
+      'Memory used',
+      'Throughput',
+      'Run duration',
       'Occurred at',
       'Time zone',
       'Last change',
@@ -122,6 +131,9 @@ export function ContentFoundation() {
       style: 'percent',
       maximumFractionDigits: 1,
     }).format(0.875),
+    formatBytes(1.5 * 1024 ** 3, { locale }),
+    formatBitRate(120e6, { locale }),
+    formatDuration(5_040_000, { locale }),
     <time
       key='time'
       data-content-value='instant'
@@ -338,7 +350,12 @@ const display = new Intl.DateTimeFormat(locale, {
 const countLabel = formatNumber(count, {
   locale,
   missing: messages.notAvailable,
-})`}
+})
+
+// formatBytes, formatBitRate and formatDuration write a unit the locale's way:
+// 1.5 GiB, 120 Mb/s and 1h 24m in English; 1.5GiB, 120Mb/s and 1시간 24분 in Korean.
+const memory = formatBytes(usedBytes, { locale })
+const elapsed = formatDuration(endedAt - startedAt, { locale })`}
         />
         <p>
           <a href='https://402.ecma-international.org/'>{t.ecma402}</a>

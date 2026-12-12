@@ -6,168 +6,74 @@ import { useLocale } from './i18n'
 import { text } from './i18n/pages/ComponentExamples'
 type ExampleProps = { id: string; toggleTheme: () => void }
 const views: Record<ExampleGroup, ComponentType<ExampleProps>> = {
-  richContent: lazy(() =>
-    import('./RichContentExamples').then((module) => ({
-      default: module.RichContentExample,
-    })),
+  richContent: lazy(
+    () => import('./RichContentExamples'),
+    'RichContentExample',
   ),
-  chart: lazy(() =>
-    import('./ChartExample').then((module) => ({
-      default: module.ChartExample,
-    })),
+  chart: lazy(() => import('./ChartExample'), 'ChartExample'),
+  scatterChart: lazy(
+    () => import('./ScatterChartExample'),
+    'ScatterChartExample',
   ),
-  scatterChart: lazy(() =>
-    import('./ScatterChartExample').then((module) => ({
-      default: module.ScatterChartExample,
-    })),
+  themeSwitch: lazy(() => import('./ThemeSwitchExample'), 'ThemeSwitchExample'),
+  datePicker: lazy(() => import('./DatePickerExample'), 'DatePickerExample'),
+  tree: lazy(() => import('./TreeExample'), 'TreeExample'),
+  commandSearch: lazy(
+    () => import('./CommandSearchExample'),
+    'CommandSearchExample',
   ),
-  themeSwitch: lazy(() =>
-    import('./ThemeSwitchExample').then((module) => ({
-      default: module.ThemeSwitchExample,
-    })),
+  asyncJob: lazy(() => import('./AsyncJobExample'), 'AsyncJobExample'),
+  errorRecovery: lazy(
+    () => import('./ErrorRecoveryExample'),
+    'ErrorRecoveryExample',
   ),
-  datePicker: lazy(() =>
-    import('./DatePickerExample').then((module) => ({
-      default: module.DatePickerExample,
-    })),
+  documentation: lazy(
+    () => import('./DocumentationExample'),
+    'DocumentationExample',
   ),
-  tree: lazy(() =>
-    import('./TreeExample').then((module) => ({ default: module.TreeExample })),
+  dataTable: lazy(() => import('./DataTableExample'), 'DataTableExample'),
+  appShell: lazy(() => import('./AppShellExample'), 'AppShellExample'),
+  formWorkflow: lazy(
+    () => import('./FormWorkflowExample'),
+    'FormWorkflowExample',
   ),
-  commandSearch: lazy(() =>
-    import('./CommandSearchExample').then((module) => ({
-      default: module.CommandSearchExample,
-    })),
+  resourceList: lazy(
+    () => import('./ResourceListExample'),
+    'ResourceListExample',
   ),
-  asyncJob: lazy(() =>
-    import('./AsyncJobExample').then((module) => ({
-      default: module.AsyncJobExample,
-    })),
+  dashboard: lazy(() => import('./DashboardExample'), 'DashboardExample'),
+  filterBar: lazy(() => import('./FilterBarExample'), 'FilterBarExample'),
+  pageHeader: lazy(() => import('./PageHeaderExample'), 'PageHeaderExample'),
+  basic: lazy(() => import('./BasicExamples'), 'BasicExample'),
+  forms: lazy(() => import('./FormExamples'), 'FormExample'),
+  navigation: lazy(() => import('./NavigationExamples'), 'NavigationExample'),
+  feedback: lazy(() => import('./FeedbackExamples'), 'FeedbackExample'),
+  data: lazy(() => import('./DataExamples'), 'DataExample'),
+  content: lazy(() => import('./ContentExamples'), 'ContentExample'),
+  advancedForms: lazy(
+    () => import('./AdvancedFormExamples'),
+    'AdvancedFormExample',
   ),
-  errorRecovery: lazy(() =>
-    import('./ErrorRecoveryExample').then((module) => ({
-      default: module.ErrorRecoveryExample,
-    })),
+  inputExtensions: lazy(
+    () => import('./InputExtensionExamples'),
+    'InputExtensionExample',
   ),
-  documentation: lazy(() =>
-    import('./DocumentationExample').then((module) => ({
-      default: module.DocumentationExample,
-    })),
+  commands: lazy(() => import('./CommandExamples'), 'CommandExample'),
+  contextOverlays: lazy(
+    () => import('./ContextOverlayExamples'),
+    'ContextOverlayExample',
   ),
-  dataTable: lazy(() =>
-    import('./DataTableExample').then((module) => ({
-      default: module.DataTableExample,
-    })),
+  fileUpload: lazy(() => import('./FileUploadExample'), 'FileUploadExample'),
+  toast: lazy(() => import('./ToastExample'), 'ToastExample'),
+  timeRange: lazy(() => import('./TimeRangeExample'), 'TimeRangeExample'),
+  otp: lazy(() => import('./OTPFieldExample'), 'OTPFieldExample'),
+  navigationMenu: lazy(
+    () => import('./NavigationMenuExample'),
+    'NavigationMenuExample',
   ),
-  appShell: lazy(() =>
-    import('./AppShellExample').then((module) => ({
-      default: module.AppShellExample,
-    })),
-  ),
-  formWorkflow: lazy(() =>
-    import('./FormWorkflowExample').then((module) => ({
-      default: module.FormWorkflowExample,
-    })),
-  ),
-  resourceList: lazy(() =>
-    import('./ResourceListExample').then((module) => ({
-      default: module.ResourceListExample,
-    })),
-  ),
-  dashboard: lazy(() =>
-    import('./DashboardExample').then((module) => ({
-      default: module.DashboardExample,
-    })),
-  ),
-  filterBar: lazy(() =>
-    import('./FilterBarExample').then((module) => ({
-      default: module.FilterBarExample,
-    })),
-  ),
-  pageHeader: lazy(() =>
-    import('./PageHeaderExample').then((module) => ({
-      default: module.PageHeaderExample,
-    })),
-  ),
-  basic: lazy(() =>
-    import('./BasicExamples').then((module) => ({
-      default: module.BasicExample,
-    })),
-  ),
-  forms: lazy(() =>
-    import('./FormExamples').then((module) => ({
-      default: module.FormExample,
-    })),
-  ),
-  navigation: lazy(() =>
-    import('./NavigationExamples').then((module) => ({
-      default: module.NavigationExample,
-    })),
-  ),
-  feedback: lazy(() =>
-    import('./FeedbackExamples').then((module) => ({
-      default: module.FeedbackExample,
-    })),
-  ),
-  data: lazy(() =>
-    import('./DataExamples').then((module) => ({
-      default: module.DataExample,
-    })),
-  ),
-  content: lazy(() =>
-    import('./ContentExamples').then((module) => ({
-      default: module.ContentExample,
-    })),
-  ),
-  advancedForms: lazy(() =>
-    import('./AdvancedFormExamples').then((module) => ({
-      default: module.AdvancedFormExample,
-    })),
-  ),
-  inputExtensions: lazy(() =>
-    import('./InputExtensionExamples').then((module) => ({
-      default: module.InputExtensionExample,
-    })),
-  ),
-  commands: lazy(() =>
-    import('./CommandExamples').then((module) => ({
-      default: module.CommandExample,
-    })),
-  ),
-  contextOverlays: lazy(() =>
-    import('./ContextOverlayExamples').then((module) => ({
-      default: module.ContextOverlayExample,
-    })),
-  ),
-  fileUpload: lazy(() =>
-    import('./FileUploadExample').then((module) => ({
-      default: module.FileUploadExample,
-    })),
-  ),
-  toast: lazy(() =>
-    import('./ToastExample').then((module) => ({
-      default: module.ToastExample,
-    })),
-  ),
-  timeRange: lazy(() =>
-    import('./TimeRangeExample').then((module) => ({
-      default: module.TimeRangeExample,
-    })),
-  ),
-  otp: lazy(() =>
-    import('./OTPFieldExample').then((module) => ({
-      default: module.OTPFieldExample,
-    })),
-  ),
-  navigationMenu: lazy(() =>
-    import('./NavigationMenuExample').then((module) => ({
-      default: module.NavigationMenuExample,
-    })),
-  ),
-  bottomNavigation: lazy(() =>
-    import('./BottomNavigationExample').then((module) => ({
-      default: module.BottomNavigationExample,
-    })),
+  bottomNavigation: lazy(
+    () => import('./BottomNavigationExample'),
+    'BottomNavigationExample',
   ),
 }
 export function ComponentExample(props: ExampleProps) {

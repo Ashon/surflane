@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../componentDocs'
 export const doc: ComponentDoc = {
   usage: [
-    'Show a key figure on a dashboard: what it measures, its value, how it moved and what it covers. Change takes the change as a number, shows its sign and an arrow, and colors it by direction with the trend tokens. Format values with formatNumber, formatCurrency or formatPercent, so every screen writes numbers the same way.',
+    'Show a key figure on a dashboard: what it measures, its value, how it moved and what it covers. Change takes the change as a number, shows its sign and an arrow, and colors it by direction with the trend tokens. Format values with formatNumber, formatCurrency or formatPercent, and sizes and spans with formatBytes or formatDuration, so every screen writes numbers and units the same way.',
     "Group sets values side by side under one label: one measure across items, such as 'GPU temperature' by node, or one item's figures, such as a session's turns, tools and tokens.",
     "size='small' fits a figure beside other content, such as the counts in a card's footer: the value takes the subsection role and the words around it the caption role. About four small values fit a row at the 20rem card minimum.",
   ],

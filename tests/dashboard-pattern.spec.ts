@@ -92,11 +92,18 @@ test('a dashboard names its region, caps its columns, titles in full and keeps s
     disk.getByRole('group', { name: 'Free disk by node', exact: true }),
   ).toBeVisible()
   await expect(disk.locator('.surf-stat-group-label')).toHaveCount(0)
-  // A failed refresh keeps the last values under a caution with retry.
+  // A failed refresh keeps the last values under a caution with retry, and says
+  // when they are from, in the dashboard's time zone.
   await page
     .getByRole('button', { name: 'Refresh failed', exact: true })
     .click()
-  await expect(disk).toContainText('These are the last values')
+  await expect(disk).toContainText(
+    'These are the values from Oct 17, 2026, 11:30 PM UTC: the panel could not refresh.',
+  )
+  await expect(disk.locator('time')).toHaveAttribute(
+    'datetime',
+    '2026-10-17T23:30:00.000Z',
+  )
   await expect(disk).toContainText('24 GiB')
   await expect(disk.getByRole('button', { name: 'Retry' })).toBeVisible()
 })
@@ -346,4 +353,41 @@ test('a span steps down when its dashboard is narrower than the columns it asks 
       expect(panel, `${width}px dashboard`).toBeGreaterThanOrEqual(
         Math.min(320, Number(width)) - 1,
       )
+})
+test('dashboard time charts read the same time in UTC and zoom together', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto('/patterns/dashboard')
+  await waitForCatalogReady(page)
+  const gpu = page.locator('.surf-chart').first()
+  const latency = page.locator('.surf-chart').nth(1)
+  // The axis names the zone the times are read in.
+  await expect(gpu.locator('.surf-chart-x-label')).toHaveText('Time (UTC)')
+  await expect(latency.locator('.surf-chart-x-label')).toHaveText('Time (UTC)')
+  const plot = (await gpu.locator('.recharts-wrapper').boundingBox())!
+  const y = plot.y + plot.height / 2
+  // Pointing at a time in one chart shows the same time in the other.
+  await page.mouse.move(plot.x + plot.width * 0.3, y)
+  const readout = gpu.locator('.surf-chart-readout')
+  await expect(readout).toContainText(/October 17, 2026, \d\d:\d\d UTC/)
+  const at = (await readout.textContent())!.match(
+    /October 17, 2026, \d\d:\d\d UTC/,
+  )![0]
+  await expect(latency.locator('.surf-chart-readout')).toContainText(at)
+  // A span dragged across one chart zooms both; the dashboard says so and offers
+  // the way back.
+  await page.mouse.down()
+  await page.mouse.move(plot.x + plot.width * 0.6, y, { steps: 8 })
+  await expect(gpu.locator('.recharts-reference-area')).toHaveCount(1)
+  await page.mouse.up()
+  const status = page.getByRole('status').filter({ hasText: /^Showing / })
+  await expect(status).toHaveText(/^Showing \d\d:\d\d–\d\d:\d\d UTC\.$/)
+  const ticks = (chart: typeof gpu) =>
+    chart.locator('.recharts-xAxis-tick-labels text').allTextContents()
+  expect(await ticks(gpu)).toEqual(await ticks(latency))
+  expect(await ticks(gpu)).not.toContain('6:00 PM')
+  await page.getByRole('button', { name: 'Show the whole day' }).click()
+  await expect(status).toHaveCount(0)
+  await expect.poll(() => ticks(gpu)).toContain('6:00 PM')
 })

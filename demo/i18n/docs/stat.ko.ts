@@ -1,7 +1,7 @@
 import type { DocKo } from './types'
 export const doc: DocKo = {
   usage: [
-    '대시보드의 핵심 수치를 보여 주세요. 무엇을 재는지, 값, 어떻게 움직였는지, 무엇을 기준으로 하는지를 함께 둡니다. Change는 변화를 숫자로 받아 부호와 화살표를 보이고, 추세 토큰으로 방향에 맞는 색을 칠합니다. 값은 formatNumber, formatCurrency, formatPercent로 서식을 맞추면 모든 화면이 숫자를 같은 방식으로 씁니다.',
+    '대시보드의 핵심 수치를 보여 주세요. 무엇을 재는지, 값, 어떻게 움직였는지, 무엇을 기준으로 하는지를 함께 둡니다. Change는 변화를 숫자로 받아 부호와 화살표를 보이고, 추세 토큰으로 방향에 맞는 색을 칠합니다. 값은 formatNumber, formatCurrency, formatPercent로, 크기와 시간 길이는 formatBytes, formatDuration으로 서식을 맞추면 모든 화면이 숫자와 단위를 같은 방식으로 씁니다.',
     "Group은 값들을 레이블 하나 아래 나란히 놓습니다. 노드별 'GPU 온도'처럼 항목마다 같은 측정을 놓을 수 있고, 세션의 턴·도구·토큰처럼 한 항목의 여러 수치를 놓을 수도 있습니다.",
     "size='small'은 카드 푸터의 집계처럼 다른 내용 옆에 놓는 수치에 씁니다. 값은 subsection 역할을, 주변 글은 caption 역할을 받습니다. 카드 최소 너비인 20rem에는 작은 값이 한 줄에 4개쯤 들어갑니다.",
   ],

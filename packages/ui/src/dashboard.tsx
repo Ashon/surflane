@@ -9,9 +9,18 @@ import { cx } from './class-names.js'
 import { DataState } from './data-state.js'
 import { useLabels } from './label-context.js'
 
+// The zone and locale the panels write their times in, from Dashboard.Root.
+const TimeContext = /* @__PURE__ */ React.createContext<{
+  timeZone?: string
+  locale?: string
+}>({})
 export type DashboardRootProps = React.ComponentPropsWithoutRef<'div'> & {
   /** Names the dashboard as a region of the page, such as "Cluster overview". */
   label?: string
+  /** The IANA time zone every panel writes its times in, such as 'UTC', and names. */
+  timeZone?: string
+  /** The BCP 47 locale every panel writes its times in. */
+  locale?: string
   /** The most columns a wide screen shows, so a row planned for that many keeps its
    * proportions and a span keeps its meaning. Narrower screens still fit fewer. */
   columns?: number
@@ -21,28 +30,33 @@ export type DashboardRootProps = React.ComponentPropsWithoutRef<'div'> & {
 const Root = function DashboardRoot({
   label,
   columns,
+  timeZone,
+  locale,
   className,
   style,
   ref,
   ...props
 }: DashboardRootProps & { ref?: React.Ref<HTMLDivElement> }) {
+  const time = React.useMemo(() => ({ timeZone, locale }), [timeZone, locale])
   return (
-    <div
-      role={label ? 'region' : undefined}
-      aria-label={label}
-      {...props}
-      ref={ref}
-      data-columns={columns}
-      style={
-        columns
-          ? ({
-              ...style,
-              '--surf-dashboard-columns': columns,
-            } as React.CSSProperties)
-          : style
-      }
-      className={cx('surf-dashboard', className)}
-    />
+    <TimeContext.Provider value={time}>
+      <div
+        role={label ? 'region' : undefined}
+        aria-label={label}
+        {...props}
+        ref={ref}
+        data-columns={columns}
+        style={
+          columns
+            ? ({
+                ...style,
+                '--surf-dashboard-columns': columns,
+              } as React.CSSProperties)
+            : style
+        }
+        className={cx('surf-dashboard', className)}
+      />
+    </TimeContext.Provider>
   )
 }
 export type DashboardPanelLabels = {
@@ -53,6 +67,9 @@ export type DashboardPanelLabels = {
   error: string
   /** Above the last values when a refresh failed. */
   stale: string
+  /** Above the last values when a refresh failed and updatedAt says when they are
+   * from, given that time. */
+  staleSince: (time: React.ReactNode) => React.ReactNode
   retry: string
   empty: string
 }
@@ -62,6 +79,9 @@ const panelLabels: DashboardPanelLabels = {
   refreshing: 'Refreshing',
   error: 'This panel could not load.',
   stale: 'These are the last values: the panel could not refresh.',
+  staleSince: (time) => (
+    <>These are the values from {time}: the panel could not refresh.</>
+  ),
   retry: 'Retry',
   empty: 'No data in this range.',
 }
@@ -88,6 +108,9 @@ export type DashboardPanelProps = Omit<
   refreshing?: boolean
   /** Shows a retry button in the error message. */
   onRetry?: () => void
+  /** When the values shown were fetched. A stale panel names this time, in the
+   * dashboard's time zone. */
+  updatedAt?: Date | number
   /** Why it failed or why it is empty, in place of the default text. */
   message?: React.ReactNode
   /** Controls that act on the panel's content, such as how its items are grouped,
@@ -121,6 +144,7 @@ const Panel = function DashboardPanel({
   state = 'ready',
   refreshing,
   onRetry,
+  updatedAt,
   message,
   toolbar,
   actions,
@@ -140,6 +164,7 @@ const Panel = function DashboardPanel({
 }: DashboardPanelProps & { ref?: React.Ref<HTMLDivElement> }) {
   const provided = useLabels<DashboardPanelLabels>('dashboardPanel')
   const text = { ...panelLabels, ...provided, ...labels }
+  const { timeZone, locale } = React.useContext(TimeContext)
   const id = React.useId()
   const busy = state === 'loading' || refreshing === true
   const titleRef = React.useRef<HTMLHeadingElement>(null)
@@ -257,10 +282,14 @@ const Panel = function DashboardPanel({
           onRetry={onRetry}
           placeholderHeight={placeholderHeight}
           retryFocus={titleRef}
+          updatedAt={updatedAt}
+          timeZone={timeZone}
+          locale={locale}
           labels={{
             loading: text.loading,
             error: text.error,
             stale: text.stale,
+            staleSince: text.staleSince,
             retry: text.retry,
             empty: text.empty,
           }}

@@ -411,11 +411,11 @@ function StatPreview() {
           <Stat.Group label={t.gpuTemperature}>
             <Stat.Root>
               <Stat.Label>dgx-001</Stat.Label>
-              <Stat.Value>62 °C</Stat.Value>
+              <Stat.Value>62°C</Stat.Value>
             </Stat.Root>
             <Stat.Root>
               <Stat.Label>dgx-002</Stat.Label>
-              <Stat.Value>71 °C</Stat.Value>
+              <Stat.Value>71°C</Stat.Value>
             </Stat.Root>
           </Stat.Group>
         </Card.Body>

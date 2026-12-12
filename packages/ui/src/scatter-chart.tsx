@@ -19,6 +19,7 @@ import { Table } from './table.js'
 import { cx } from './parts.js'
 import { useComponentDensity } from './sizing.js'
 import { useLabels } from './label-context.js'
+import { withUnit as unitText } from './format.js'
 import {
   axisStep,
   isNumber,
@@ -242,7 +243,7 @@ export const ScatterChart = function ScatterChart({
   const writeY = (value: number) =>
     formatY ? formatY(value) : number.format(value)
   const withUnit = (value: string, unit?: string) =>
-    unit ? `${value} ${unit}` : value
+    unit ? unitText(value, unit) : value
   const plotted = data.filter((point) => isNumber(point.x) && isNumber(point.y))
   // Left/Right step through the points from left to right, then bottom to top.
   const order = [...plotted].sort(

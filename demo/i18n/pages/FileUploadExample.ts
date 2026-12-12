@@ -12,7 +12,7 @@ const en = {
   cancelReset: 'Cancel reset',
   buildArtifacts: 'Build artifacts',
   buildArtifactsDescription:
-    'Choose up to 3 JSON or text files, 1 KB or smaller each. The transport is simulated locally.',
+    'Choose up to 3 JSON or text files, 1 KiB or smaller each. The transport is simulated locally.',
   inspectSubmittedFiles: 'Inspect submitted files',
   showFieldError: 'Show field error',
   resetFileForm: 'Reset file form',
@@ -59,7 +59,7 @@ export const text: Record<Locale, typeof en> = {
     cancelReset: '초기화 취소',
     buildArtifacts: '빌드 산출물',
     buildArtifactsDescription:
-      'JSON 또는 텍스트 파일을 최대 3개까지 선택하세요. 각 파일은 1KB 이하여야 합니다. 전송 처리는 로컬에서 시뮬레이션됩니다.',
+      'JSON 또는 텍스트 파일을 최대 3개까지 선택하세요. 각 파일은 1KiB 이하여야 합니다. 전송 처리는 로컬에서 시뮬레이션됩니다.',
     inspectSubmittedFiles: '제출된 파일 확인',
     showFieldError: '필드 오류 표시',
     resetFileForm: '파일 폼 초기화',

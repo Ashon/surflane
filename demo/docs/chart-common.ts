@@ -139,8 +139,18 @@ export const chartProps = (marks: Marks, own: Row[]): Row[] => [
       ] satisfies Row[])),
   [
     'locale / formatValue',
-    "Intl number and date locale, as the number helpers take; pass it when the server renders the chart, so its text matches the browser's / optional finite-value formatter (unit appended)",
+    "Intl number and date locale, as the number helpers take; pass it when the server renders the chart, so its text matches the browser's / optional finite-value formatter (unit appended: %, ° and Korean units attach, others follow a space)",
     "the runtime's / maximum 2 fractional digits",
+  ],
+  [
+    'timeZone',
+    "the IANA zone a time axis is read in, such as 'UTC': ticks fall on round times there and the axis name says the zone, as in Time (UTC); pass it when the server renders the chart",
+    "the runtime's, unnamed",
+  ],
+  [
+    'sync / onRangeSelect',
+    'a name that charts inspecting together share: pointing at a time in one shows the nearest row of each, matched by time on a time axis and by row id otherwise / called with the start and end of a span dragged across a time axis, earliest first, such as to zoom a dashboard; a TimeRangePicker beside the charts reaches the same range by keyboard',
+    '—',
   ],
   [
     'hiddenSeries / defaultHiddenSeries / onHiddenSeriesChange',

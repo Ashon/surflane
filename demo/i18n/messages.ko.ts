@@ -10,7 +10,7 @@ export const ko: Messages = {
     preview: '미리보기를 불러오는 중',
     pageFailed: '이 페이지를 불러오지 못했습니다',
     previewFailed: '이 예제를 불러오지 못했습니다',
-    failedHint: '페이지를 새로 고치거나 다른 페이지로 가세요.',
+    failedHint: '페이지를 새로고침하거나 다른 페이지로 가세요.',
     reload: '페이지 새로고침',
     browse: '컴포넌트 둘러보기',
   },
