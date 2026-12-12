@@ -42,6 +42,7 @@ const client = [
   'state-timeline',
   'heatmap',
   'log-stream',
+  'data-grid',
   'split-pane',
   'command-dialog',
   'theme-switch',

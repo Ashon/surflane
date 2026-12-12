@@ -170,6 +170,9 @@ export const koLabels: SurflaneLabels = {
     open: '열기',
     dismiss: '닫기',
   },
+  dataGrid: {
+    resize: (column) => `${column} 너비 조절`,
+  },
   logStream: {
     search: '로그 검색',
     matches: (count) =>

@@ -13,7 +13,7 @@ export const doc: ComponentDoc = {
     "Don't turn the whole table into an ARIA grid. Keep native table semantics.",
     "Don't hide navigation in whole-row clicks. Checkboxes, name links, and sort buttons each act on their own.",
     "Don't auto-select server results that aren't visible.",
-    "Don't assume virtualization or server-wide selection. Neither is implemented, and the example handles only small local data.",
+    "Don't render thousands of rows in this pattern. Page them, or show them in a DataGrid, which renders only the rows in view. Server-wide selection is not implemented either.",
     "Don't filter, sort, or paginate large datasets locally. The product owns server-side filtering, sorting, and pagination, plus URL state, request cancellation, permissions, idempotent bulk changes, and selection validation.",
   ],
   anatomy:

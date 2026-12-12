@@ -105,6 +105,8 @@ const markers = {
     'surf-tree-scroll',
     'surf-log-stream-viewport',
     'surf-log-stream-line',
+    'surf-data-grid',
+    'surf-data-grid-resize',
     'surf-chart',
     'surf-chart-table',
     'surf-scatter-plot',

@@ -79,6 +79,7 @@
 @import './state-timeline.css';
 @import './heatmap.css';
 @import './log-stream.css';
+@import './data-grid.css';
 @import './dashboard.css';
 @import './inline-message.css';
 @import './syntax-highlighter.css';

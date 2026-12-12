@@ -111,6 +111,7 @@ import { Markdown } from '@surflane/ui/markdown'
 import { SyntaxHighlighting } from '@surflane/ui/syntax-highlighting'
 import { Tree, type TreeNode } from '@surflane/ui/tree'
 import { LogStream } from '@surflane/ui/log-stream'
+import { DataGrid } from '@surflane/ui/data-grid'
 
 // Fictional data for a harbor logistics workspace.
 const berths = [
@@ -933,6 +934,16 @@ export function Data() {
         trigger='Go to berth'
         items={[{ id: 'north', label: 'North pier' }]}
         onSelect={() => {}}
+      />
+      <DataGrid
+        label='Berth roster'
+        height={160}
+        rows={['North pier', 'East quay', 'South dock']}
+        getRowId={(row) => row}
+        columns={[
+          { id: 'name', header: 'Berth', cell: (row) => row, width: 160 },
+          { id: 'note', header: 'Note', cell: () => 'Open' },
+        ]}
       />
       <SplitPane label='Berths' defaultSize={240} collapsible>
         <p>North pier, East quay, South dock</p>

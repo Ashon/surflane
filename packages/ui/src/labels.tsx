@@ -15,6 +15,7 @@ import type { HeatmapLabels } from './heatmap.js'
 import type { KbdLabels } from './kbd.js'
 import type { CommandDialogLabels } from './command-dialog.js'
 import type { LogStreamLabels } from './log-stream.js'
+import type { DataGridLabels } from './data-grid.js'
 import type { MarkdownLabels } from './markdown.js'
 import type { NumberFieldLabels } from './number-field.js'
 import type { PaginationLabels } from './pagination.js'
@@ -55,6 +56,7 @@ export type SurflaneLabels = {
   kbd: KbdLabels
   commandDialog: CommandDialogLabels
   logStream: LogStreamLabels
+  dataGrid: DataGridLabels
   markdown: MarkdownLabels & { label: string }
   /** NumberField's step buttons. */
   numberField: NumberFieldLabels

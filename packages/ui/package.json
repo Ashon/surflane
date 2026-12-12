@@ -103,6 +103,7 @@
     "./state-timeline.css": "./dist/css/state-timeline.css",
     "./heatmap.css": "./dist/css/heatmap.css",
     "./log-stream.css": "./dist/css/log-stream.css",
+    "./data-grid.css": "./dist/css/data-grid.css",
     "./dashboard.css": "./dist/css/dashboard.css",
     "./time-range-picker.css": "./dist/css/time-range-picker.css",
     "./tree.css": "./dist/css/tree.css",
@@ -393,6 +394,10 @@
     "./log-stream": {
       "types": "./dist/log-stream.d.ts",
       "import": "./dist/log-stream.js"
+    },
+    "./data-grid": {
+      "types": "./dist/data-grid.d.ts",
+      "import": "./dist/data-grid.js"
     },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",

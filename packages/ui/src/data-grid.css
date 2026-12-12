@@ -1,0 +1,78 @@
+/* Data grid, with the styles of what it renders. */
+@layer surflane.tokens, surflane.themes, surflane.base, surflane.components,
+  surflane.sizes;
+@import './base.css';
+@import './table.css';
+
+@layer surflane.components {
+  .surf-data-grid {
+    min-inline-size: 0;
+  }
+  .surf-data-grid[data-height='fill'],
+  .surf-data-grid[data-height='fill'] > .surf-table-container {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+  /* A cell holds one line in its column's width and ends what does not fit; a
+     header's text does too, beside its resize handle. */
+  .surf-data-grid .surf-table-body .surf-table-cell,
+  .surf-data-grid-header-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .surf-data-grid-header-label {
+    display: block;
+  }
+  /* The rows out of view are two spacers, above and below the rendered rows. */
+  .surf-data-grid-spacer {
+    background: none;
+    box-shadow: none;
+  }
+  /* A column's resize handle is the end of its header: a short line that a pointer
+     drags and the arrow keys move, in the focus color while held or hovered. */
+  .surf-data-grid-resize {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--surf-space-2);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .surf-data-grid-resize::after {
+    content: '';
+    position: absolute;
+    inset-block: var(--surf-space-2);
+    inset-inline-end: 0;
+    inline-size: 1px;
+    background: var(--surf-line);
+  }
+  .surf-data-grid-resize:is(:focus-visible, [data-dragging])::after {
+    inset-block: 0;
+    inline-size: var(--surf-focus-ring-width);
+    background: var(--surf-interaction-focus);
+  }
+  @media (hover: hover) {
+    .surf-data-grid-resize:hover::after {
+      inset-block: 0;
+      inline-size: var(--surf-focus-ring-width);
+      background: var(--surf-interaction-focus);
+    }
+  }
+  /* The ring stays inside the handle, so the next header cell never covers it. */
+  .surf-data-grid-resize:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+    outline-offset: calc(var(--surf-focus-ring-width) * -1);
+  }
+  .surf-data-grid[data-resizing] {
+    cursor: col-resize;
+    user-select: none;
+  }
+  @media (forced-colors: active) {
+    .surf-data-grid-resize::after {
+      background: CanvasText;
+    }
+    .surf-data-grid-resize:is(:focus-visible, [data-dragging])::after {
+      background: Highlight;
+    }
+  }
+}

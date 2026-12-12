@@ -385,6 +385,13 @@ const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
     3,
   ],
   [
+    'data-grid',
+    'Data grid',
+    'Data display',
+    'Shows thousands of rows under a fixed header, with columns people resize.',
+    3,
+  ],
+  [
     'line-chart',
     'Line chart',
     'Charts',
@@ -563,6 +570,7 @@ const nonBase = new Set([
   'heatmap',
   'tree',
   'log-stream',
+  'data-grid',
   'split-pane',
   'command-dialog',
   'line-chart',
@@ -583,6 +591,7 @@ const specialized = new Set([
   'file-upload',
   'tree',
   'log-stream',
+  'data-grid',
   'line-chart',
   'area-chart',
   'bar-chart',
@@ -618,7 +627,7 @@ export const components: CatalogItem[] = definitions.map(
                     ? 'Recharts composition'
                     : id === 'tree'
                       ? 'Headless Tree / TanStack Virtual composition'
-                      : id === 'log-stream'
+                      : id === 'log-stream' || id === 'data-grid'
                         ? 'TanStack Virtual composition'
                         : id === 'command-dialog'
                           ? 'Base UI Dialog / Combobox composition'
