@@ -135,6 +135,8 @@ export const catalogKo: {
     '/charts/heatmap':
       '요일과 시각별 요청처럼 측정 하나를 두 차원에 걸쳐 한 색조의 단계로 칠합니다.',
     '/components/tree': '중첩 리소스를 키보드로 탐색합니다.',
+    '/components/log-stream':
+      '쓰이는 로그를 따라가며 수준, 검색, 줄 바꿈, 복사를 함께 둡니다.',
     '/charts/line-chart':
       '시간에 따라 바뀌는 값을 선으로 그리고, 단위, 범례, 대체 테이블을 함께 둡니다.',
     '/charts/area-chart':

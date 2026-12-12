@@ -157,6 +157,33 @@ export const koLabels: SurflaneLabels = {
     left: '왼쪽 화살표',
     right: '오른쪽 화살표',
   },
+  logStream: {
+    search: '로그 검색',
+    matches: (count) =>
+      count === 0
+        ? '맞는 줄 없음'
+        : `맞는 줄 ${count.toLocaleString('ko-KR')}개`,
+    wrap: '줄 바꿈',
+    follow: '따라가기',
+    newLines: (count) => `새 줄 ${count.toLocaleString('ko-KR')}개 보기`,
+    copyLine: '줄 복사',
+    timeZone: (zone) => `시각 기준: ${zone}`,
+    keyboardHelp:
+      '위아래 화살표로 줄을, Page Up과 Page Down으로 한 화면씩 옮기세요. Home은 첫 줄로, End는 마지막 줄로 가서 다시 새 줄을 따라갑니다. 검색에서 Enter는 다음 결과로 갑니다.',
+    empty: '아직 줄이 없습니다.',
+    line: (index, total, text) =>
+      `${total.toLocaleString('ko-KR')}줄 중 ${index.toLocaleString('ko-KR')}번째 줄: ${text}`,
+    // Log levels stay as logs write them.
+    levels: {
+      trace: 'trace',
+      debug: 'debug',
+      info: 'info',
+      notice: 'notice',
+      warn: 'warn',
+      error: 'error',
+      fatal: 'fatal',
+    },
+  },
   markdown: {
     label: '마크다운 콘텐츠',
     code: (label, line) => `${label}: ${line}행의 코드`,

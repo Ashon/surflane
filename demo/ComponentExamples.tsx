@@ -18,6 +18,7 @@ const views: Record<ExampleGroup, ComponentType<ExampleProps>> = {
   themeSwitch: lazy(() => import('./ThemeSwitchExample'), 'ThemeSwitchExample'),
   datePicker: lazy(() => import('./DatePickerExample'), 'DatePickerExample'),
   tree: lazy(() => import('./TreeExample'), 'TreeExample'),
+  logStream: lazy(() => import('./LogStreamExample'), 'LogStreamExample'),
   commandSearch: lazy(
     () => import('./CommandSearchExample'),
     'CommandSearchExample',

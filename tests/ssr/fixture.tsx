@@ -108,6 +108,7 @@ import {
 import { Markdown } from '@surflane/ui/markdown'
 import { SyntaxHighlighting } from '@surflane/ui/syntax-highlighting'
 import { Tree, type TreeNode } from '@surflane/ui/tree'
+import { LogStream } from '@surflane/ui/log-stream'
 
 // Fictional data for a harbor logistics workspace.
 const berths = [
@@ -925,6 +926,28 @@ export function Data() {
         selectionMode='multiple'
       />
       <Tree nodes={manifest} label='Manifest (static)' virtualized={false} />
+      <LogStream
+        label='Berth log'
+        timeZone='UTC'
+        locale='en-US'
+        height={200}
+        lines={[
+          {
+            id: 'a',
+            time: Date.UTC(2026, 9, 17, 6),
+            level: 'info',
+            source: 'north',
+            message: 'Aurora moored at berth 3',
+          },
+          {
+            id: 'b',
+            time: Date.UTC(2026, 9, 17, 6, 4),
+            level: 'error',
+            source: 'east',
+            message: '\x1b[31mcrane 2 stopped\x1b[0m: hydraulic pressure low',
+          },
+        ]}
+      />
       <ScatterChart
         title='Berths by load and wait'
         description='Each berth by how full it is and how long ships wait; the lines mark the targets.'

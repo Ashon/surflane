@@ -371,6 +371,13 @@ const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
     3,
   ],
   [
+    'log-stream',
+    'Log stream',
+    'Data display',
+    'Follows a log as it is written, with levels, search, wrapping and copy.',
+    3,
+  ],
+  [
     'line-chart',
     'Line chart',
     'Charts',
@@ -541,6 +548,7 @@ const nonBase = new Set([
   'state-timeline',
   'heatmap',
   'tree',
+  'log-stream',
   'line-chart',
   'area-chart',
   'bar-chart',
@@ -558,6 +566,7 @@ const specialized = new Set([
   'date-picker',
   'file-upload',
   'tree',
+  'log-stream',
   'line-chart',
   'area-chart',
   'bar-chart',
@@ -593,13 +602,15 @@ export const components: CatalogItem[] = definitions.map(
                     ? 'Recharts composition'
                     : id === 'tree'
                       ? 'Headless Tree / TanStack Virtual composition'
-                      : id === 'file-upload'
-                        ? 'Native file input / Base UI Field composition'
-                        : specialized.has(id)
-                          ? 'Library evaluation / product composition'
-                          : nonBase.has(id)
-                            ? 'Semantic HTML / product composition'
-                            : 'Base UI',
+                      : id === 'log-stream'
+                        ? 'TanStack Virtual composition'
+                        : id === 'file-upload'
+                          ? 'Native file input / Base UI Field composition'
+                          : specialized.has(id)
+                            ? 'Library evaluation / product composition'
+                            : nonBase.has(id)
+                              ? 'Semantic HTML / product composition'
+                              : 'Base UI',
     upstream: nonBase.has(id) ? undefined : base + id,
   }),
 )

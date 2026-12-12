@@ -74,6 +74,7 @@ export const exampleGroups = {
   themeSwitch: ['theme-switch'],
   datePicker: ['date-picker'],
   tree: ['tree'],
+  logStream: ['log-stream'],
   commandSearch: ['command-search'],
   asyncJob: ['async-job'],
   errorRecovery: ['error-recovery'],

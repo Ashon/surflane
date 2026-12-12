@@ -41,6 +41,7 @@ const client = [
   'scatter-chart',
   'state-timeline',
   'heatmap',
+  'log-stream',
   'theme-switch',
 ]
 

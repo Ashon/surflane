@@ -101,6 +101,7 @@
     "./diverging-bar.css": "./dist/css/diverging-bar.css",
     "./state-timeline.css": "./dist/css/state-timeline.css",
     "./heatmap.css": "./dist/css/heatmap.css",
+    "./log-stream.css": "./dist/css/log-stream.css",
     "./dashboard.css": "./dist/css/dashboard.css",
     "./time-range-picker.css": "./dist/css/time-range-picker.css",
     "./tree.css": "./dist/css/tree.css",
@@ -382,6 +383,10 @@
     "./heatmap": {
       "types": "./dist/heatmap.d.ts",
       "import": "./dist/heatmap.js"
+    },
+    "./log-stream": {
+      "types": "./dist/log-stream.d.ts",
+      "import": "./dist/log-stream.js"
     },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",

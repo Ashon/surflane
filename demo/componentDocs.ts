@@ -75,6 +75,7 @@ import { doc as proportionBar } from './docs/proportion-bar.en'
 import { doc as divergingBar } from './docs/diverging-bar.en'
 import { doc as stateTimeline } from './docs/state-timeline.en'
 import { doc as heatmap } from './docs/heatmap.en'
+import { doc as logStream } from './docs/log-stream.en'
 import { doc as spinner } from './docs/spinner.en'
 import { doc as stat } from './docs/stat.en'
 import { doc as switchDoc } from './docs/switch.en'
@@ -179,6 +180,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   'diverging-bar': divergingBar,
   'state-timeline': stateTimeline,
   heatmap,
+  'log-stream': logStream,
   spinner,
   stat,
   switch: switchDoc,
