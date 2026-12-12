@@ -34,7 +34,9 @@ const initialJSBytes = chunks.reduce((sum, chunk) => sum + chunk.bytes, 0),
 // brought the initial JS to about 323 KiB. Raised in 0.6.0 for AppShell's rail and
 // toggle tooltips: the landing hero renders AppShell, which brings Tooltip into the
 // first screen, 412 KiB in all (88 KB, 30 KB gzipped, more than without Tooltip).
-const budget = 424 * 1024
+// Raised to 426 KiB in 0.27.0, when AppShell's ⌘B moved to useShortcut and brought
+// the shared shortcut rules into the first screen.
+const budget = 426 * 1024
 assert(
   initialJSBytes <= budget,
   `Initial catalog JS ${initialJSBytes} exceeds ${budget} byte budget`,

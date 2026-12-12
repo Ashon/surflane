@@ -5,7 +5,7 @@ import { cx, skin } from './parts.js'
 import { ButtonBase, LinkButton, type ButtonBaseProps } from './button.js'
 import { Icon } from './icon.js'
 import { Tooltip } from './tooltip.js'
-import { commandKey } from './platform.js'
+import { useShortcut } from './shortcut.js'
 import { useLabels } from './label-context.js'
 import { SizeScope } from './sizing.js'
 import {
@@ -19,10 +19,6 @@ import {
   SidebarContext,
   type Shell,
 } from './app-shell-context.js'
-const editable = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable ||
-    /^(input|textarea|select)$/i.test(target.tagName))
 
 export type AppShellRootProps = React.ComponentPropsWithoutRef<'div'> & {
   layout?: 'header' | 'workspace'
@@ -99,29 +95,10 @@ const Root = function AppShellRoot({
     })
     return () => cancelAnimationFrame(frame)
   }, [])
-  React.useEffect(() => {
-    if (!shortcut) return
-    // Not while an input method composes (Korean, Japanese), on a held key's
-    // repeats, or when something nearer, such as an editor, took the key.
-    const toggle = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.keyCode === 229 ||
-        event.repeat ||
-        event.key.toLowerCase() !== 'b' ||
-        event.altKey ||
-        event.shiftKey ||
-        !commandKey(event) ||
-        editable(event.target)
-      )
-        return
-      event.preventDefault()
-      setCollapsed(!latest.current)
-    }
-    document.addEventListener('keydown', toggle)
-    return () => document.removeEventListener('keydown', toggle)
-  }, [shortcut, setCollapsed])
+  // Not while typing, composing or behind a modal, as every shortcut.
+  useShortcut(['mod', 'b'], () => setCollapsed(!latest.current), {
+    enabled: !!shortcut,
+  })
   const sidebarId = React.useId()
   const shell = React.useMemo(
     () => ({ collapsed: value, setCollapsed, sidebarId, shortcut }),

@@ -17,6 +17,3 @@ const subscribe = () => () => {}
  * after: the markup always matches. */
 export const useApplePlatform = () =>
   React.useSyncExternalStore(subscribe, applePlatform, () => false)
-/** Whether a key event holds this platform's command modifier. */
-export const commandKey = (event: KeyboardEvent) =>
-  applePlatform() ? event.metaKey : event.ctrlKey

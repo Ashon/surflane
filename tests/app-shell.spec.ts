@@ -394,7 +394,6 @@ test('the shell keeps and remembers its sidebar state, with a shortcut and rail 
         new KeyboardEvent('keydown', {
           key: 'b',
           ctrlKey: true,
-          metaKey: true,
           bubbles: true,
           cancelable: true,
           ...init,
@@ -405,7 +404,6 @@ test('the shell keeps and remembers its sidebar state, with a shortcut and rail 
     const handled = new KeyboardEvent('keydown', {
       key: 'b',
       ctrlKey: true,
-      metaKey: true,
       bubbles: true,
       cancelable: true,
     })
@@ -414,6 +412,11 @@ test('the shell keeps and remembers its sidebar state, with a shortcut and rail 
   })
   await expect(shell).toHaveAttribute('data-sidebar', 'expanded')
   await page.keyboard.press('ControlOrMeta+b')
+  await expect(shell).toHaveAttribute('data-sidebar', 'collapsed')
+  // ⌘ or Ctrl, either one, as a Mac with a PC keyboard presses it.
+  await page.keyboard.press('Control+b')
+  await expect(shell).toHaveAttribute('data-sidebar', 'expanded')
+  await page.keyboard.press('Meta+b')
   await expect(shell).toHaveAttribute('data-sidebar', 'collapsed')
   // On the rail, a link's name appears as a tooltip.
   await sidebar.getByRole('link', { name: 'Resources', exact: true }).hover()
