@@ -377,11 +377,12 @@ test('tree virtual rows recompute with size and preserve expansion and selection
     await choose(page, size)
     await expect(first).toHaveAttribute('aria-selected', 'true')
     await expect(first).toHaveAttribute('aria-expanded', 'true')
-    expect((await first.boundingBox())!.height).toBe([36, 44, 52][i])
+    // A table row's height at each size, repeating at a table's pitch.
+    expect((await first.boundingBox())!.height).toBe([34, 38, 46][i])
     const second = tree.getByRole('treeitem').nth(1)
     expect(
       (await second.boundingBox())!.y - (await first.boundingBox())!.y,
-    ).toBe([36, 44, 52][i])
+    ).toBe([38, 42, 50][i])
   }
 })
 

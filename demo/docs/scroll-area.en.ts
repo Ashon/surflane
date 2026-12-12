@@ -5,7 +5,7 @@ export const doc: ComponentDoc = {
   avoid:
     "Don't split the page into needless nested scroll regions. Use a single scroll region instead. Give a label to any region whose content scrolls out of view.",
   keyboard:
-    'Tab focuses the region. Arrow keys and Page Up or Page Down scroll it. Wheel and touch scrolling keep working. label gives the region its accessible name.',
+    'While its content overflows, Tab focuses the region, and arrow keys and Page Up or Page Down scroll it. While everything fits, it is neither a Tab stop nor a landmark. Wheel and touch scrolling keep working. label gives the region its accessible name.',
   anatomy: 'ScrollArea(label) → Root / Viewport + Scrollbar / Thumb / Corner',
   tokens: [
     '--surf-scrollbar-indicator-size',
@@ -18,7 +18,11 @@ export const doc: ComponentDoc = {
   <table>...</table>
 </ScrollArea>`,
   props: [
-    ['label', 'accessible region name', '—'],
+    [
+      'label',
+      'accessible region name; the area is a region and a Tab stop only while its content overflows',
+      '—',
+    ],
     [
       'orientation',
       'vertical | horizontal | both; limits native scrolling and visible bars to those axes',

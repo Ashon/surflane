@@ -101,6 +101,9 @@
     padding: var(--surf-ui-density-padding, var(--surf-space-6));
     background: var(--surf-canvas);
     border-radius: var(--surf-app-shell-page-radius);
+    /* No edge, unless a higher contrast asks for one. */
+    outline: 1px solid var(--surf-plane-edge);
+    outline-offset: -1px;
     overflow-wrap: break-word;
     --surf-plane: var(--surf-canvas);
     --surf-recessed: var(--surf-surface);
@@ -132,11 +135,13 @@
     cursor: pointer;
     transition: background-color var(--surf-duration-fast) var(--surf-ease-out);
   }
-  .surf-app-shell-link:hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-app-shell-link:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-app-shell-link:active:not([aria-current='page']) {
     background-image: linear-gradient(

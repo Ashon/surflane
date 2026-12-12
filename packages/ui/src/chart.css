@@ -151,11 +151,13 @@
   .surf-chart-legend-button span {
     overflow-wrap: anywhere;
   }
-  .surf-chart-legend-button:hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-chart-legend-button:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-chart-legend-button:active {
     background-image: linear-gradient(
@@ -343,6 +345,27 @@
   .surf-chart-table .surf-scroll-viewport {
     max-block-size: 320px;
   }
+  /* At the default density a chart's own words wait for use, so the data leads:
+     the keyboard help shows while keyboard focus is inside the chart, and the readout keeps
+     its room, so nothing shifts, but shows its box and values only while a row is
+     inspected. Until then its hint, like the help, is for assistive technology. */
+  .surf-chart:not(:has(:focus-visible)) .surf-chart-help,
+  .surf-chart-readout:not([data-chart-readout]) > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .surf-chart-inspector:has(.surf-chart-readout:not([data-chart-readout])) {
+    background: transparent;
+  }
+  /* Tick figures line up down the value axis. */
+  .surf-chart-plot .recharts-cartesian-axis-tick text {
+    font-variant-numeric: tabular-nums;
+  }
   /* Compact, for charts in dashboard cards: the plot, its legend and the floating
      values show; the caption, keyboard help, readout and x-axis name stay for
      assistive technology. Its gap is the compact inset, from the density scope its
@@ -434,6 +457,8 @@
       --surf-ink-muted: CanvasText;
       --surf-line: GrayText;
       --surf-control-border: CanvasText;
+      --surf-chart-accent: CanvasText;
+      --surf-chart-context: GrayText;
       --surf-chart-series-1: CanvasText;
       --surf-chart-series-2: CanvasText;
       --surf-chart-series-3: CanvasText;

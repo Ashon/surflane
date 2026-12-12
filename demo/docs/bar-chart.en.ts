@@ -7,7 +7,7 @@ import {
 } from './chart-common'
 export const doc: ComponentDoc = {
   usage:
-    'Compare amounts per period or category as bars, such as runs per day, tokens per day by kind or an allocation against its targets. A bar\'s length is its amount, so bars always start at zero on a linear axis. Always provide a title, a factual summary, and axis names with units. Series default to brand and neutral fills, told apart by fill patterns; pass palette="categorical" when color must separate categories, such as kinds or buckets, or palette="extended" for a chart with more series than twelve. stacked adds the series into one bar per row, whose top is their total and which the readout names. A plan, such as a target, is a level to reach: an unfilled dashed bar beside its series, outside the stack and its total. With xScale="time", rows sit by data[].time, each bar centered on its own. references draw thresholds and target bands, and mark events and periods on the x axis. In a dashboard card, density="compact" keeps the plot, legend and floating values; minimal leaves the marks alone. Pass data as an immutable array that the caller owns.',
+    'Compare amounts per period or category as bars, such as runs per day, tokens per day by kind or an allocation against its targets. A bar\'s length is its amount, so bars always start at zero on a linear axis. Always provide a title, a factual summary, and axis names with units. Bars are at most 24px wide, rounded at the end that reads the value. Series take the categorical hues, in an order that stays apart with color-vision deficiencies too, as plain fills; a chart\'s only series draws in the data accent. texture adds fill patterns for a chart that must read without color, as forced colors and print do on their own; palette="neutral" draws in ink told apart by patterns; palette="extended" adds a second dozen hues for more than twelve series. stacked adds the series into one bar per row, whose top is their total and which the readout names. A plan, such as a target, is a level to reach: an unfilled dashed bar beside its series, outside the stack and its total. With xScale="time", rows sit by data[].time, each bar centered on its own. references draw thresholds and target bands, and mark events and periods on the x axis. In a dashboard card, density="compact" keeps the plot, legend and floating values; minimal leaves the marks alone. Pass data as an immutable array that the caller owns.',
   avoid: [
     "Don't draw a long or finely sampled series as bars, such as a day every ten minutes: past a few dozen rows the bars thin out to lines. Use LineChart.",
     'Don\'t expect bars for values far from zero or orders of magnitude apart: a bar starts at zero, and a log axis has none. Use LineChart, with includeZero={false} or yScale="log".',
@@ -40,13 +40,17 @@ const data: ChartDatum[] = [
     { key: 'prefill', label: 'Prefill' },
     { key: 'decode', label: 'Decode' },
   ]}
-  palette='categorical'
   stacked
 />`,
   props: chartProps('bar', [
     [
       'stacked',
       'stacks the series into one bar per row, whose top is their total, which the readout adds; a comparison or a plan is read against the stack, not added to it, so it stands beside it and stays out of the total',
+      'false',
+    ],
+    [
+      'texture',
+      'fills each series with its own pattern over its color, hatched or dotted, for a chart that must read without color; forced colors and print take the patterns on their own',
       'false',
     ],
   ]),

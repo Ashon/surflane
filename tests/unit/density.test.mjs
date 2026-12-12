@@ -73,7 +73,15 @@ test('compact roles grow from the inside out, on the 4px grid', () => {
 })
 
 test('a compact row keeps the 24px target and never outgrows the default row', () => {
-  const row = role('row')
+  // The row reads the scope's own target, which a compact scope sets to the
+  // 24px floor under a mouse; a coarse pointer raises it to 44px (below).
+  const target = variant('--surf-control-target-size', compactScope)
+  const row = px(
+    variant('--surf-ui-density-row', compactScope).replaceAll(
+      'var(--surf-control-target-size)',
+      target,
+    ),
+  )
   const floor = px(rawValue('--surf-control-target-size-min'))
   assert.equal(floor, 24)
   assert.ok(row >= floor, `row ${row}px >= target ${floor}px`)
@@ -82,7 +90,17 @@ test('a compact row keeps the 24px target and never outgrows the default row', (
   assert.equal(
     px(variant('--surf-control-target-size', compactScope)),
     floor,
-    'compact controls keep the 24px target, not the 44px one',
+    'compact controls keep the 24px target under a mouse, not the 44px one',
+  )
+  assert.equal(
+    px(
+      variant(
+        '--surf-control-target-size',
+        '@media (pointer: coarse) / [data-ui-density="compact"]',
+      ),
+    ),
+    px(rawValue('--surf-control-target-size-enhanced')),
+    'a finger gets the 44px target in compact too',
   )
 })
 

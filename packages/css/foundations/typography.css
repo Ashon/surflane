@@ -74,11 +74,18 @@
     line-height: var(--surf-type-code-leading);
     letter-spacing: var(--surf-tracking-mono);
   }
+  /* A compact region steps a metric down to the section role. */
   .surf-text[data-variant='metric'] {
     font-family: var(--surf-font-display);
-    font-size: var(--surf-type-metric-size);
-    line-height: var(--surf-type-metric-leading);
-    letter-spacing: var(--surf-type-metric-tracking);
+    font-size: var(--surf-ui-density-metric-size, var(--surf-type-metric-size));
+    line-height: var(
+      --surf-ui-density-metric-leading,
+      var(--surf-type-metric-leading)
+    );
+    letter-spacing: var(
+      --surf-ui-density-metric-tracking,
+      var(--surf-type-metric-tracking)
+    );
     font-variant-numeric: tabular-nums;
     font-weight: var(--surf-weight-medium);
   }

@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { build } from 'esbuild'
+import postcss from 'postcss'
 
 for (const name of ['ui', 'tokens']) {
   const root = resolve('packages', name)
@@ -91,6 +92,30 @@ assert.deepEqual(
 console.log(
   '@surflane: type is set with longhands, so inherited font settings reach every component',
 )
+// Hover is for a pointer that hovers. On touch a tap leaves :hover on until the next
+// tap elsewhere, so a hover layer would read as a selection: every :hover rule sits
+// in @media (hover: hover).
+const latchingHover = typeSheets.flatMap((file) => {
+  const found = []
+  postcss.parse(readFileSync(file, 'utf8')).walkRules((rule) => {
+    if (!rule.selector.includes(':hover')) return
+    for (let parent = rule.parent; parent; parent = parent.parent)
+      if (
+        parent.type === 'atrule' &&
+        parent.name === 'media' &&
+        /hover:\s*hover/.test(parent.params)
+      )
+        return
+    found.push(`${file}: ${rule.selector.split('\n')[0]}`)
+  })
+  return found
+})
+assert.deepEqual(
+  latchingHover,
+  [],
+  'every :hover rule sits in @media (hover: hover), so a tap does not leave it on',
+)
+console.log('@surflane: every hover rule waits for a pointer that hovers')
 // Other lengths and durations move to tokens over time. The count may only fall: lower
 // it when values move to tokens, never raise it. 0, 1px hairlines and @media
 // conditions stay literal.

@@ -1949,9 +1949,9 @@ body,
   flex-wrap: wrap;
   align-items: center;
   gap: var(--surf-space-2) var(--surf-space-6);
-  /* The whole footer recedes: muted text mixed toward the chrome keeps 5:1 or
-   * more in both themes and every neutral preset. */
-  color: color-mix(in oklch, var(--surf-ink-muted) 75%, var(--surf-chrome));
+  /* The whole footer recedes in muted text, which keeps 4.5:1 on the chrome in
+   * both themes and every neutral preset. */
+  color: var(--surf-ink-muted);
   font-size: var(--surf-type-caption-size);
   line-height: var(--surf-type-caption-leading);
 }
@@ -1973,8 +1973,10 @@ body,
 .catalog-site-footer a {
   color: inherit;
 }
-.catalog-site-footer a:hover {
-  color: var(--surf-ink-body);
+@media (hover: hover) {
+  .catalog-site-footer a:hover {
+    color: var(--surf-ink-body);
+  }
 }
 /* Small screens: brand and copyright, then the links, aligned with the top bar's mark. */
 @media (max-width: 760px) {

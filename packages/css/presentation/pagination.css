@@ -48,11 +48,13 @@
     border-color: var(--surf-control-border);
   }
   /* Only a control that can act shows hover and pressed layers. */
-  .surf-pagination-control:is(a, button):where([href], :enabled):hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-pagination-control:is(a, button):where([href], :enabled):hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   /* Pressed layers show touch feedback in the control's shape instead. */
   .surf-pagination-control:is(a, button) {

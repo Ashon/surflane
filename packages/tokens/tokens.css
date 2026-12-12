@@ -49,6 +49,9 @@
     --surf-ink-muted: oklch(
       0.81668066 0.0183769 253.3626611
     ); /* Gray 50. Secondary text: table of contents, captions, descriptions, table headers */
+    /* Gray 50. A field's placeholder: its own role, so an empty field can be set
+       apart from a filled one without moving secondary text. */
+    --surf-control-placeholder: oklch(0.81668066 0.0183769 253.3626611);
     --surf-ink-body: oklch(
       0.91321146 0.017061 242.44074644
     ); /* Gray 40. Body text */
@@ -109,7 +112,8 @@
     --surf-selected: oklch(0.93531009 0.01353396 240.96010253); /* Gray 30 */
     --surf-line: oklch(0.93531009 0.01353396 240.96010253); /* Gray 30 */
 
-    --surf-ink-muted: oklch(0.37866351 0.01730498 248.2836448); /* Gray 70 */
+    --surf-ink-muted: oklch(0.5 0.0179 250.8); /* Gray 60 */
+    --surf-control-placeholder: oklch(0.5 0.0179 250.8); /* Gray 60 */
     --surf-ink-body: oklch(0.27850211 0.01320057 253.03643104); /* Gray 80 */
     --surf-ink: oklch(0.2368845 0.00973297 248.23792711); /* Gray 90 */
 
@@ -258,7 +262,6 @@
     /* Deprecated: a disabled field sits on --surf-recessed, which follows its plane. */
     --surf-control-disabled-background: var(--surf-surface);
     --surf-control-disabled-opacity: 0.55;
-    --surf-control-placeholder: var(--surf-ink-muted);
     /* Focus is one ring: outside the element, or inside it where a container would clip
      * it. Text fields show a soft halo of --surf-control-focus-ring instead. */
     --surf-focus-ring-width: 2px;
@@ -399,11 +402,8 @@
   [data-theme='light'] {
     --surf-brand-mark: oklch(from var(--surf-brand) min(l, 0.6) min(c, 0.12) h);
     --surf-slider-track: var(--surf-surface);
-    --surf-status-success-fg: color-mix(
-      in srgb,
-      var(--surf-success) 25%,
-      var(--surf-ink)
-    );
+    /* The tone's own hue at text lightness, 7:1 on the sheet, not mixed toward ink, so a success badge reads green beside a neutral one. */
+    --surf-status-success-fg: oklch(0.45 0.11 155);
     --surf-status-success-bg: color-mix(
       in srgb,
       var(--surf-success) 9%,
@@ -427,11 +427,8 @@
       from color-mix(in srgb, var(--surf-danger) 30%, var(--surf-line)) 0.64 c
         h / alpha
     );
-    --surf-status-caution-fg: color-mix(
-      in srgb,
-      var(--surf-caution) 25%,
-      var(--surf-ink)
-    );
+    /* Amber at text lightness, 6.7:1 on the sheet: yellow has no readable dark step, so caution text turns toward amber. */
+    --surf-status-caution-fg: oklch(0.48 0.11 70);
     --surf-status-caution-bg: color-mix(
       in srgb,
       var(--surf-caution) 12%,
@@ -441,11 +438,8 @@
       from color-mix(in srgb, var(--surf-caution) 45%, var(--surf-line)) 0.64 c
         h / alpha
     );
-    --surf-status-info-fg: color-mix(
-      in srgb,
-      var(--surf-info) 45%,
-      var(--surf-ink)
-    );
+    /* Blue at text lightness, 6.6:1 on the sheet. */
+    --surf-status-info-fg: oklch(0.48 0.13 255);
     --surf-status-info-bg: color-mix(
       in srgb,
       var(--surf-info) 8%,
@@ -501,6 +495,26 @@
   :root[data-theme='light'],
   [data-theme='light'] {
     --surf-control-background: var(--surf-canvas);
+  }
+  /* Planes alone set regions apart. A display that loses a small tone step, a
+     shared screen, a projector or a wall display, can ask for an edge as well:
+     prefers-contrast: more, or data-contrast='more' on the page or a region, draws
+     a hairline round each card, surface and the AppShell sheet. */
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --surf-plane-edge: oklch(0 0 0 / 0);
+  }
+  @media (prefers-contrast: more) {
+    :root,
+    [data-theme='dark'],
+    [data-theme='light'] {
+      --surf-plane-edge: var(--surf-control-choice-border);
+    }
+  }
+  [data-contrast='more'],
+  [data-contrast='more'] :is([data-theme='dark'], [data-theme='light']) {
+    --surf-plane-edge: var(--surf-control-choice-border);
   }
   @media (max-width: 760px), (pointer: coarse) {
     :root,
@@ -589,7 +603,8 @@
       --surf-selected: oklch(0.93531009 0.01353396 240.96010253); /* Gray 30 */
       --surf-line: oklch(0.93531009 0.01353396 240.96010253); /* Gray 30 */
 
-      --surf-ink-muted: oklch(0.37866351 0.01730498 248.2836448); /* Gray 70 */
+      --surf-ink-muted: oklch(0.5 0.0179 250.8); /* Gray 60 */
+      --surf-control-placeholder: oklch(0.5 0.0179 250.8); /* Gray 60 */
       --surf-ink-body: oklch(0.27850211 0.01320057 253.03643104); /* Gray 80 */
       --surf-ink: oklch(0.2368845 0.00973297 248.23792711); /* Gray 90 */
 
@@ -626,11 +641,9 @@
       --surf-shadow-float: 0 12px 32px -8px
         oklch(0.2368845 0.00973297 248.23792711 / 0.18);
 
-      --surf-status-success-fg: color-mix(
-        in srgb,
-        var(--surf-success) 25%,
-        var(--surf-ink)
-      );
+      /* The tone's own hue at text lightness, 7:1 on the sheet, not mixed toward ink, so a success badge reads green beside a neutral one. */
+
+      --surf-status-success-fg: oklch(0.45 0.11 155);
       --surf-status-success-bg: color-mix(
         in srgb,
         var(--surf-success) 9%,
@@ -654,11 +667,8 @@
         from color-mix(in srgb, var(--surf-danger) 30%, var(--surf-line)) 0.64 c
           h / alpha
       );
-      --surf-status-caution-fg: color-mix(
-        in srgb,
-        var(--surf-caution) 25%,
-        var(--surf-ink)
-      );
+      /* Amber at text lightness, 6.7:1 on the sheet: yellow has no readable dark step, so caution text turns toward amber. */
+      --surf-status-caution-fg: oklch(0.48 0.11 70);
       --surf-status-caution-bg: color-mix(
         in srgb,
         var(--surf-caution) 12%,
@@ -668,11 +678,8 @@
         from color-mix(in srgb, var(--surf-caution) 45%, var(--surf-line)) 0.64
           c h / alpha
       );
-      --surf-status-info-fg: color-mix(
-        in srgb,
-        var(--surf-info) 45%,
-        var(--surf-ink)
-      );
+      /* Blue at text lightness, 6.6:1 on the sheet. */
+      --surf-status-info-fg: oklch(0.48 0.13 255);
       --surf-status-info-bg: color-mix(
         in srgb,
         var(--surf-info) 8%,
@@ -777,6 +784,35 @@
     --surf-control-switch-height: 22px;
     --surf-control-switch-thumb: 14px;
   }
+  /* The light sheet's muted ink is a step lighter (Gray 60), so a control's edge
+     takes more of it: the same 3.7:1 edge it had, its hover a step past it. */
+  :root[data-theme='light'],
+  [data-theme='light'] {
+    --surf-control-choice-border: color-mix(
+      in srgb,
+      var(--surf-ink-muted) 75%,
+      var(--surf-line)
+    );
+    --surf-control-choice-hover-border: color-mix(
+      in srgb,
+      var(--surf-ink-muted) 90%,
+      var(--surf-line)
+    );
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']):not([data-theme='light']) {
+      --surf-control-choice-border: color-mix(
+        in srgb,
+        var(--surf-ink-muted) 75%,
+        var(--surf-line)
+      );
+      --surf-control-choice-hover-border: color-mix(
+        in srgb,
+        var(--surf-ink-muted) 90%,
+        var(--surf-line)
+      );
+    }
+  }
 
   :root,
   [data-theme='dark'],
@@ -843,7 +879,23 @@
     );
   }
 
-  /* Neutral/brand strokes are distinguished by marker and dash or fill pattern. */
+  /* The data accent: one metric on its own, drawn the same in a chart, a bar list,
+   * a sparkline and a meter. It is a mark color, the brand's 3:1 mark, never a text
+   * ink, so data does not wear the labels' color. */
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --surf-chart-accent: var(--surf-brand-mark);
+    /* Series read as context behind an emphasis: there to compare against, quiet
+       enough that the emphasized ones lead. */
+    --surf-chart-context: color-mix(
+      in srgb,
+      var(--surf-ink-muted) 45%,
+      var(--surf-line)
+    );
+  }
+  /* The neutral palette's inks, an opt-in for print-first or monochrome charts:
+   * their series are told apart by marker and dash or fill pattern. */
   :root,
   [data-theme='dark'],
   [data-theme='light'] {
@@ -851,93 +903,95 @@
     --surf-chart-series-2: var(--surf-ink-body);
     --surf-chart-series-3: var(--surf-ink-muted);
   }
-  /* Categories that color must tell apart, such as buckets or sectors. Six hues at one
-   * lightness, then six more halfway between them at another, each 3:1 against the
-   * sheet; charts still add marks and dashes. Twenty-four hold the same twelve hues a
-   * step along the ramp, deeper on this sheet and lighter on the light one, for a
-   * chart with more series than twelve: as far apart as a set that size can be read,
-   * and 3:1 on the sheet and a card like the twelve. */
+  /* Categories that color must tell apart, such as buckets or sectors: twelve hues,
+   * each 3:1 against the sheet, in an order that keeps neighbors apart for protanopia
+   * and deuteranopia as well as to everyone (blue, green, violet, amber, pink, red,
+   * lavender, olive, then the four quietest), since series take them in order.
+   * Charts still add marks and dashes. Twenty-four hold the same twelve hues a step
+   * along the ramp, deeper on this sheet and lighter on the light one, for a chart
+   * with more series than twelve: as far apart as a set that size can be read, and
+   * 3:1 on the sheet and a card like the twelve. */
   :root,
   [data-theme='dark'],
   [data-theme='light'] {
     --surf-chart-category-1: oklch(0.76 0.12 250);
-    --surf-chart-category-2: oklch(0.78 0.11 185);
-    --surf-chart-category-3: oklch(0.8 0.14 135);
+    --surf-chart-category-2: oklch(0.8 0.14 135);
+    --surf-chart-category-3: oklch(0.74 0.12 310);
     --surf-chart-category-4: oklch(0.82 0.13 80);
-    --surf-chart-category-5: oklch(0.74 0.14 25);
-    --surf-chart-category-6: oklch(0.74 0.12 310);
+    --surf-chart-category-5: oklch(0.86 0.095 345);
+    --surf-chart-category-6: oklch(0.74 0.14 25);
     --surf-chart-category-7: oklch(0.84 0.065 280);
-    --surf-chart-category-8: oklch(0.88 0.085 215);
-    --surf-chart-category-9: oklch(0.92 0.1 160);
-    --surf-chart-category-10: oklch(0.9 0.105 108);
-    --surf-chart-category-11: oklch(0.87 0.065 52);
-    --surf-chart-category-12: oklch(0.86 0.095 345);
+    --surf-chart-category-8: oklch(0.9 0.105 108);
+    --surf-chart-category-9: oklch(0.78 0.11 185);
+    --surf-chart-category-10: oklch(0.92 0.1 160);
+    --surf-chart-category-11: oklch(0.88 0.085 215);
+    --surf-chart-category-12: oklch(0.87 0.065 52);
     --surf-chart-category-13: oklch(0.56 0.12 250);
-    --surf-chart-category-14: oklch(0.63 0.11 185);
-    --surf-chart-category-15: oklch(0.55 0.14 135);
+    --surf-chart-category-14: oklch(0.55 0.14 135);
+    --surf-chart-category-15: oklch(0.61 0.12 310);
     --surf-chart-category-16: oklch(0.64 0.13 80);
-    --surf-chart-category-17: oklch(0.58 0.14 25);
-    --surf-chart-category-18: oklch(0.61 0.12 310);
+    --surf-chart-category-17: oklch(0.68 0.095 345);
+    --surf-chart-category-18: oklch(0.58 0.14 25);
     --surf-chart-category-19: oklch(0.67 0.065 280);
-    --surf-chart-category-20: oklch(0.7 0.085 215);
-    --surf-chart-category-21: oklch(0.71 0.1 160);
-    --surf-chart-category-22: oklch(0.73 0.105 108);
-    --surf-chart-category-23: oklch(0.69 0.065 52);
-    --surf-chart-category-24: oklch(0.68 0.095 345);
+    --surf-chart-category-20: oklch(0.73 0.105 108);
+    --surf-chart-category-21: oklch(0.63 0.11 185);
+    --surf-chart-category-22: oklch(0.71 0.1 160);
+    --surf-chart-category-23: oklch(0.7 0.085 215);
+    --surf-chart-category-24: oklch(0.69 0.065 52);
   }
   :root[data-theme='light'],
   [data-theme='light'] {
     --surf-chart-category-1: oklch(0.5 0.14 255);
-    --surf-chart-category-2: oklch(0.52 0.09 190);
-    --surf-chart-category-3: oklch(0.52 0.12 140);
+    --surf-chart-category-2: oklch(0.52 0.12 140);
+    --surf-chart-category-3: oklch(0.5 0.15 310);
     --surf-chart-category-4: oklch(0.56 0.12 70);
-    --surf-chart-category-5: oklch(0.54 0.17 25);
-    --surf-chart-category-6: oklch(0.5 0.15 310);
+    --surf-chart-category-5: oklch(0.4 0.12 345);
+    --surf-chart-category-6: oklch(0.54 0.17 25);
     --surf-chart-category-7: oklch(0.38 0.12 280);
-    --surf-chart-category-8: oklch(0.44 0.075 215);
-    --surf-chart-category-9: oklch(0.4 0.09 160);
-    --surf-chart-category-10: oklch(0.45 0.09 108);
-    --surf-chart-category-11: oklch(0.42 0.105 52);
-    --surf-chart-category-12: oklch(0.4 0.12 345);
+    --surf-chart-category-8: oklch(0.45 0.09 108);
+    --surf-chart-category-9: oklch(0.52 0.09 190);
+    --surf-chart-category-10: oklch(0.4 0.09 160);
+    --surf-chart-category-11: oklch(0.44 0.075 215);
+    --surf-chart-category-12: oklch(0.42 0.105 52);
     --surf-chart-category-13: oklch(0.64 0.14 255);
-    --surf-chart-category-14: oklch(0.63 0.085 190);
-    --surf-chart-category-15: oklch(0.62 0.13 140);
+    --surf-chart-category-14: oklch(0.62 0.13 140);
+    --surf-chart-category-15: oklch(0.64 0.15 310);
     --surf-chart-category-16: oklch(0.64 0.12 70);
-    --surf-chart-category-17: oklch(0.64 0.17 25);
-    --surf-chart-category-18: oklch(0.64 0.15 310);
+    --surf-chart-category-17: oklch(0.58 0.12 345);
+    --surf-chart-category-18: oklch(0.64 0.17 25);
     --surf-chart-category-19: oklch(0.58 0.12 280);
-    --surf-chart-category-20: oklch(0.58 0.075 215);
-    --surf-chart-category-21: oklch(0.58 0.09 160);
-    --surf-chart-category-22: oklch(0.59 0.09 108);
-    --surf-chart-category-23: oklch(0.6 0.105 52);
-    --surf-chart-category-24: oklch(0.58 0.12 345);
+    --surf-chart-category-20: oklch(0.59 0.09 108);
+    --surf-chart-category-21: oklch(0.63 0.085 190);
+    --surf-chart-category-22: oklch(0.58 0.09 160);
+    --surf-chart-category-23: oklch(0.58 0.075 215);
+    --surf-chart-category-24: oklch(0.6 0.105 52);
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme='dark']):not([data-theme='light']) {
       --surf-chart-category-1: oklch(0.5 0.14 255);
-      --surf-chart-category-2: oklch(0.52 0.09 190);
-      --surf-chart-category-3: oklch(0.52 0.12 140);
+      --surf-chart-category-2: oklch(0.52 0.12 140);
+      --surf-chart-category-3: oklch(0.5 0.15 310);
       --surf-chart-category-4: oklch(0.56 0.12 70);
-      --surf-chart-category-5: oklch(0.54 0.17 25);
-      --surf-chart-category-6: oklch(0.5 0.15 310);
+      --surf-chart-category-5: oklch(0.4 0.12 345);
+      --surf-chart-category-6: oklch(0.54 0.17 25);
       --surf-chart-category-7: oklch(0.38 0.12 280);
-      --surf-chart-category-8: oklch(0.44 0.075 215);
-      --surf-chart-category-9: oklch(0.4 0.09 160);
-      --surf-chart-category-10: oklch(0.45 0.09 108);
-      --surf-chart-category-11: oklch(0.42 0.105 52);
-      --surf-chart-category-12: oklch(0.4 0.12 345);
+      --surf-chart-category-8: oklch(0.45 0.09 108);
+      --surf-chart-category-9: oklch(0.52 0.09 190);
+      --surf-chart-category-10: oklch(0.4 0.09 160);
+      --surf-chart-category-11: oklch(0.44 0.075 215);
+      --surf-chart-category-12: oklch(0.42 0.105 52);
       --surf-chart-category-13: oklch(0.64 0.14 255);
-      --surf-chart-category-14: oklch(0.63 0.085 190);
-      --surf-chart-category-15: oklch(0.62 0.13 140);
+      --surf-chart-category-14: oklch(0.62 0.13 140);
+      --surf-chart-category-15: oklch(0.64 0.15 310);
       --surf-chart-category-16: oklch(0.64 0.12 70);
-      --surf-chart-category-17: oklch(0.64 0.17 25);
-      --surf-chart-category-18: oklch(0.64 0.15 310);
+      --surf-chart-category-17: oklch(0.58 0.12 345);
+      --surf-chart-category-18: oklch(0.64 0.17 25);
       --surf-chart-category-19: oklch(0.58 0.12 280);
-      --surf-chart-category-20: oklch(0.58 0.075 215);
-      --surf-chart-category-21: oklch(0.58 0.09 160);
-      --surf-chart-category-22: oklch(0.59 0.09 108);
-      --surf-chart-category-23: oklch(0.6 0.105 52);
-      --surf-chart-category-24: oklch(0.58 0.12 345);
+      --surf-chart-category-20: oklch(0.59 0.09 108);
+      --surf-chart-category-21: oklch(0.63 0.085 190);
+      --surf-chart-category-22: oklch(0.58 0.09 160);
+      --surf-chart-category-23: oklch(0.58 0.075 215);
+      --surf-chart-category-24: oklch(0.6 0.105 52);
     }
   }
 

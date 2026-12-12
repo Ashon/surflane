@@ -25,6 +25,19 @@
     min-width: 0;
     flex: 1 1 240px;
   }
+  /* The title role steps down to the page role in a compact region, as a panel's
+     title steps down to the label role. Another variant keeps its own size. */
+  .surf-page-header-copy > .surf-heading[data-size='title'] {
+    font-size: var(--surf-ui-density-heading-size, var(--surf-type-title-size));
+    line-height: var(
+      --surf-ui-density-heading-leading,
+      var(--surf-type-title-leading)
+    );
+    letter-spacing: var(
+      --surf-ui-density-heading-tracking,
+      var(--surf-type-title-tracking)
+    );
+  }
   .surf-page-header-description {
     max-width: var(--surf-layout-description-measure);
   }

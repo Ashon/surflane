@@ -169,6 +169,7 @@ const en = {
     'Inset a nested plane equally on all sides, with the radius max(0, outer radius − inset).',
     'Blur the screen to check: the regions should still read from tone and spacing alone.',
     'Forced colors flatten every plane to Canvas, so cards, surfaces, toolbars and menubars draw a 1px `CanvasText` edge there.',
+    "A display can lose a small tone step: a shared screen, a projector, a wall display. With `prefers-contrast: more`, or `data-contrast='more'` on the page or a region, cards, surfaces and the AppShell sheet draw a hairline in `--surf-plane-edge` as well.",
   ],
   elevationRules: [
     'Floating UI takes `--surf-shadow-float` with its `--surf-layer-*` token. A shadow without its layer misreports what is on top.',
@@ -313,6 +314,7 @@ export const text: Record<Locale, typeof en> = {
       '안에 놓는 면은 네 변의 여백을 같게 두고, 반경을 max(0, 바깥 반경 − 여백)로 맞추세요.',
       '화면을 흐리게 보며 확인하세요. 영역은 톤과 간격만으로 읽혀야 합니다.',
       '강제 색상 모드는 모든 면을 Canvas로 평평하게 만듭니다. 그래서 카드, 보조 면, 툴바, 메뉴 막대는 그곳에서 1px `CanvasText` 테두리를 그립니다.',
+      "작은 톤 차이는 화면 공유, 프로젝터, 벽면 디스플레이에서 사라질 수 있습니다. `prefers-contrast: more`나 페이지 또는 영역의 `data-contrast='more'`가 있으면 카드, 보조 면, AppShell 시트가 `--surf-plane-edge` 색의 가는 선도 함께 그립니다.",
     ],
     elevationRules: [
       '떠 있는 UI는 `--surf-shadow-float`와 `--surf-layer-*` 토큰을 함께 씁니다. 레이어 없는 그림자는 무엇이 위인지 잘못 알립니다.',

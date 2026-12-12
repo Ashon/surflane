@@ -26,12 +26,19 @@
     line-height: var(--surf-type-label-leading);
     letter-spacing: var(--surf-type-label-tracking);
   }
+  /* The metric role, a step down in a compact region; small keeps its own. */
   .surf-stat-value {
     color: var(--surf-ink);
     font-family: var(--surf-font-display);
-    font-size: var(--surf-type-metric-size);
-    line-height: var(--surf-type-metric-leading);
-    letter-spacing: var(--surf-type-metric-tracking);
+    font-size: var(--surf-ui-density-metric-size, var(--surf-type-metric-size));
+    line-height: var(
+      --surf-ui-density-metric-leading,
+      var(--surf-type-metric-leading)
+    );
+    letter-spacing: var(
+      --surf-ui-density-metric-tracking,
+      var(--surf-type-metric-tracking)
+    );
     font-weight: var(--surf-weight-medium);
     font-variant-numeric: tabular-nums;
   }

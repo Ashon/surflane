@@ -83,7 +83,7 @@
     display: block;
     block-size: 100%;
     border-radius: inherit;
-    background: var(--surf-brand-mark);
+    background: var(--surf-chart-accent);
   }
   .surf-bar-list-value {
     color: var(--surf-ink);

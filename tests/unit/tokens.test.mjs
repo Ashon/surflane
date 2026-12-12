@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { differenceEuclidean } from 'culori'
+import { converter, differenceEuclidean } from 'culori'
 import { contrast, rawValue, resolve } from './token-colors.mjs'
 
 // How far two colors sit apart, and every pair of a list's places.
@@ -86,6 +86,54 @@ test('the categorical ramp keeps every pair of its colors apart', () => {
         away >= 0.05,
         `category-${a + 1} and category-${b + 1} in ${theme}: ${away.toFixed(3)}`,
       )
+    }
+  }
+})
+// A series' color comes from its place in the order, so the colors that sit beside
+// each other in a legend must also differ for the one reader in twelve who sees red
+// and green alike. Machado et al. (2009) at full severity simulates protanopia and
+// deuteranopia; the order keeps neighbors 0.12 apart in OKLab under both, where
+// 0.08 is the floor a chart can rely on color alone, and 0.15 apart to everyone.
+// The first eight are the series a chart colors before it folds the rest away.
+const toLinear = converter('lrgb')
+const deficiencies = [
+  [
+    [0.152286, 1.052583, -0.204868],
+    [0.114503, 0.786281, 0.099216],
+    [-0.003882, -0.048116, 1.051998],
+  ],
+  [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ],
+]
+const simulate = (color, matrix) => {
+  const { r, g, b } = toLinear(color)
+  const [x, y, z] = matrix.map(([u, v, w]) =>
+    Math.min(1, Math.max(0, u * r + v * g + w * b)),
+  )
+  return { mode: 'lrgb', r: x, g: y, b: z }
+}
+test('neighbors in the categorical order stay apart with protanopia and deuteranopia', () => {
+  for (const theme of ['dark', 'light']) {
+    const colors = Array.from({ length: 8 }, (_, index) =>
+      resolve(`--surf-chart-category-${index + 1}`, theme),
+    )
+    for (let index = 1; index < colors.length; index++) {
+      const [a, b] = [colors[index - 1], colors[index]]
+      const seen = separate(a, b)
+      assert.ok(
+        seen >= 0.15,
+        `category-${index} and category-${index + 1} in ${theme}: ${seen.toFixed(3)}`,
+      )
+      for (const matrix of deficiencies) {
+        const away = separate(simulate(a, matrix), simulate(b, matrix))
+        assert.ok(
+          away >= 0.12,
+          `category-${index} and category-${index + 1} in ${theme} with a color-vision deficiency: ${away.toFixed(3)}`,
+        )
+      }
     }
   }
 })
@@ -227,4 +275,24 @@ test('a relative color takes an oklch origin, or a mix that keeps its hue', () =
     for (const origin of relativeOrigins(readFileSync(sheet, 'utf8')))
       for (const theme of ['dark', 'light'])
         assertOrigin(origin, theme, sheet.pathname.split('/packages/')[1])
+})
+
+test("a placeholder reads 4.5:1 in its field, and stays apart from the field's value", () => {
+  // The placeholder is its own role, so an empty field can be told from a filled
+  // one at a glance: in light it is Gray 60, well under the value's near-black.
+  for (const theme of ['dark', 'light']) {
+    assert.ok(
+      contrast(
+        '--surf-control-placeholder',
+        '--surf-control-background',
+        theme,
+      ) >= 4.5,
+    )
+    assert.ok(
+      contrast('--surf-ink', '--surf-control-placeholder', theme) >= 1.4,
+      theme,
+    )
+  }
+  // Light secondary text sits a clear step under body text, not a near-black.
+  assert.ok(contrast('--surf-ink-body', '--surf-ink-muted', 'light') >= 2)
 })

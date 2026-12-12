@@ -298,7 +298,18 @@ for (const [route, selector] of [
     await expect(plane).toHaveCSS('outline-style', 'solid')
     await expect(plane).toHaveCSS('outline-width', '1px')
     await page.emulateMedia({ forcedColors: 'none' })
-    await expect(plane).toHaveCSS('outline-style', 'none')
+    // Outside forced colors no edge shows, unless a higher contrast asks for one.
+    await expect
+      .poll(() =>
+        plane.evaluate((el) => {
+          const style = getComputedStyle(el)
+          return (
+            style.outlineStyle === 'none' ||
+            /rgba\(0, 0, 0, 0\)|\/ 0\)$/.test(style.outlineColor)
+          )
+        }),
+      )
+      .toBe(true)
   })
 test('chart references, the gap between series and a sticky column edge keep the text color in forced colors', async ({
   page,
@@ -358,3 +369,36 @@ test('chart references, the gap between series and a sticky column edge keep the
       }),
   ).toEqual([canvasText, '1'])
 })
+
+// Planes set regions apart by tone alone. A higher contrast, from the system or
+// data-contrast='more' on a region, adds a hairline at each card and the sheet,
+// in either theme, and only then.
+for (const [route, selector] of [
+  ['/patterns/dashboard', 'main .surf-card'],
+  ['/patterns/app-shell', 'main .surf-app-shell-content'],
+])
+  test(`${route}: a higher contrast draws an edge at ${selector}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(route)
+    await waitForCatalogReady(page)
+    const plane = page.locator(selector).first()
+    // A transparent edge, however the browser writes it.
+    const clear = (edge: string) => /rgba\(0, 0, 0, 0\)|\/ 0\)$/.test(edge)
+    const edge = () =>
+      plane.evaluate((el) => {
+        const style = getComputedStyle(el)
+        return `${style.outlineWidth} ${style.outlineColor}`
+      })
+    expect(clear(await edge())).toBe(true)
+    await page.emulateMedia({ contrast: 'more' })
+    expect(await edge()).toMatch(/^1px /)
+    expect(clear(await edge())).toBe(false)
+    await page.emulateMedia({ contrast: null })
+    expect(clear(await edge())).toBe(true)
+    await page.evaluate(() =>
+      document.documentElement.setAttribute('data-contrast', 'more'),
+    )
+    expect(clear(await edge())).toBe(false)
+  })

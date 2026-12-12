@@ -42,24 +42,34 @@
       var(--surf-type-body-size)
     );
   }
-  .surf-input:hover:not(:disabled, [aria-disabled='true'], [readonly], :focus),
-  .surf-select-trigger:hover:not(
-      :disabled,
-      [aria-disabled='true'],
-      :focus-visible
-    ) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
-    border-color: var(--surf-control-hover-border);
+  @media (hover: hover) {
+    .surf-input:hover:not(
+        :disabled,
+        [aria-disabled='true'],
+        [readonly],
+        :focus
+      ),
+    .surf-select-trigger:hover:not(
+        :disabled,
+        [aria-disabled='true'],
+        :focus-visible
+      ) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+      border-color: var(--surf-control-hover-border);
+    }
   }
   .surf-input:focus,
   .surf-select-trigger:focus-visible {
     background: var(--surf-control-focus-background);
     border-color: var(--surf-control-focus);
-    box-shadow: 0 0 0 var(--surf-control-focus-ring-size)
-      var(--surf-control-focus-ring);
+    /* The edge doubles to 2px in the focus color, a 3:1 change a halo alone
+       doesn't make; the soft halo stays outside it. */
+    box-shadow:
+      inset 0 0 0 1px var(--surf-control-focus),
+      0 0 0 var(--surf-control-focus-ring-size) var(--surf-control-focus-ring);
   }
   .surf-input:disabled,
   .surf-select-trigger:disabled {
@@ -76,10 +86,14 @@
   }
   /* An invalid field keeps its edge while hovered; hover still tints the fill. */
   .surf-input[aria-invalid='true'],
-  .surf-input[aria-invalid='true']:hover,
-  .surf-select-trigger[aria-invalid='true'],
-  .surf-select-trigger[aria-invalid='true']:hover {
+  .surf-select-trigger[aria-invalid='true'] {
     border-color: var(--surf-status-danger-fg);
+  }
+  @media (hover: hover) {
+    .surf-input[aria-invalid='true']:hover,
+    .surf-select-trigger[aria-invalid='true']:hover {
+      border-color: var(--surf-status-danger-fg);
+    }
   }
   /* Forced colors drop the border color and the halo, so focus becomes an outline. */
   @media (forced-colors: active) {

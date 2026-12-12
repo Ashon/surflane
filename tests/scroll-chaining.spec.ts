@@ -10,10 +10,13 @@ for (const width of [1440, 320])
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/foundations/color')
     await waitForCatalogReady(page)
-    const region = page.getByRole('region', {
-      name: 'Text on surfaces',
-      exact: true,
-    })
+    // A region only while it overflows, as at 320px, so it is found by its group.
+    const region = page
+      .locator('.color-group')
+      .filter({
+        has: page.getByRole('heading', { name: /^Text on surfaces/ }),
+      })
+      .locator('.surf-scroll-viewport')
     await region.scrollIntoViewIfNeeded()
     const before = await doc(page).evaluate((el) => el.scrollTop)
     await region.hover()

@@ -37,14 +37,16 @@
       border-color var(--surf-duration-fast) var(--surf-ease-out),
       box-shadow var(--surf-duration-fast) var(--surf-ease-out);
   }
-  .surf-checkbox:hover:not([data-disabled], [data-readonly]),
-  .surf-radio:hover:not([data-disabled], [data-readonly]),
-  .surf-switch:hover:not([data-disabled], [data-readonly]) {
-    border-color: var(--surf-control-choice-hover-border);
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-checkbox:hover:not([data-disabled], [data-readonly]),
+    .surf-radio:hover:not([data-disabled], [data-readonly]),
+    .surf-switch:hover:not([data-disabled], [data-readonly]) {
+      border-color: var(--surf-control-choice-hover-border);
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-checkbox:is([data-checked], [data-indeterminate]),
   .surf-radio[data-checked],
@@ -54,28 +56,32 @@
     color: var(--surf-control-choice-selected-fg);
   }
   /* Label hover shares the same feedback as the small control itself. */
-  .surf-choice-label:hover
-    :is(.surf-checkbox, .surf-radio, .surf-switch):not(
-      [data-disabled],
-      [data-readonly]
-    ) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
-    border-color: var(--surf-control-choice-hover-border);
+  @media (hover: hover) {
+    .surf-choice-label:hover
+      :is(.surf-checkbox, .surf-radio, .surf-switch):not(
+        [data-disabled],
+        [data-readonly]
+      ) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+      border-color: var(--surf-control-choice-hover-border);
+    }
   }
-  :is(.surf-checkbox, .surf-radio, .surf-switch):is(
-      [data-checked],
-      [data-indeterminate]
-    ):hover:not([data-disabled], [data-readonly]),
-  .surf-choice-label:hover
+  @media (hover: hover) {
     :is(.surf-checkbox, .surf-radio, .surf-switch):is(
-      [data-checked],
-      [data-indeterminate]
-    ):not([data-disabled], [data-readonly]) {
-    background: var(--surf-control-choice-selected-hover-bg);
-    border-color: var(--surf-control-choice-selected-border);
+        [data-checked],
+        [data-indeterminate]
+      ):hover:not([data-disabled], [data-readonly]),
+    .surf-choice-label:hover
+      :is(.surf-checkbox, .surf-radio, .surf-switch):is(
+        [data-checked],
+        [data-indeterminate]
+      ):not([data-disabled], [data-readonly]) {
+      background: var(--surf-control-choice-selected-hover-bg);
+      border-color: var(--surf-control-choice-selected-border);
+    }
   }
   .surf-checkbox:focus-visible,
   .surf-radio:focus-visible,
@@ -96,20 +102,24 @@
   }
   /* An invalid control keeps its edge through every hover, checked or not; hover
      still tints the fill. Each selector matches the hover rule it must outrank. */
-  :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid],
-  :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:hover,
-  :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:is(
-      [data-checked],
-      [data-indeterminate]
-    ):hover,
-  .surf-choice-label:hover
-    :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid],
-  .surf-choice-label:hover
-    :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:is(
-      [data-checked],
-      [data-indeterminate]
-    ) {
+  :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid] {
     border-color: var(--surf-status-danger-fg);
+  }
+  @media (hover: hover) {
+    :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:hover,
+    :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:is(
+        [data-checked],
+        [data-indeterminate]
+      ):hover,
+    .surf-choice-label:hover
+      :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid],
+    .surf-choice-label:hover
+      :is(.surf-checkbox, .surf-radio, .surf-switch)[data-invalid]:is(
+        [data-checked],
+        [data-indeterminate]
+      ) {
+      border-color: var(--surf-status-danger-fg);
+    }
   }
   /* On touch and narrow screens a ChoiceLabel makes the whole row the target. A
      choice without one, such as a table row's checkbox, keeps its size and reaches

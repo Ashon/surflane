@@ -106,6 +106,9 @@
     border-radius: var(--surf-radius-lg);
     background: var(--surf-surface);
     color: var(--surf-ink);
+    /* No edge, unless a higher contrast asks for one. */
+    outline: 1px solid var(--surf-plane-edge);
+    outline-offset: -1px;
     --surf-plane: var(--surf-surface);
     --surf-recessed: var(--surf-canvas);
   }

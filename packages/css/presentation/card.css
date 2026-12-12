@@ -19,6 +19,9 @@
     border-radius: var(--surf-radius-lg);
     background: var(--surf-surface);
     color: var(--surf-ink-body);
+    /* No edge, unless a higher contrast asks for one. */
+    outline: 1px solid var(--surf-plane-edge);
+    outline-offset: -1px;
     /* On the card, the canvas is the recessed step: tracks and read-only values show. */
     --surf-plane: var(--surf-surface);
     --surf-recessed: var(--surf-canvas);
@@ -97,11 +100,13 @@
   .surf-card-action:focus-visible {
     outline: none;
   }
-  .surf-card:has(.surf-card-action:hover) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-card:has(.surf-card-action:hover) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-card:has(.surf-card-action:active) {
     background-image: linear-gradient(

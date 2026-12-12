@@ -220,11 +220,11 @@ test('Meter turns its fill by range and marks a target and ticks named for assis
       probe.remove()
       return color
     }, token)
-  // Lower is better: 30 of 64 GiB is in the best range and keeps the plain fill.
+  // Lower is better: 30 of 64 GiB is in the best range and keeps the data accent.
   await expect(memory).toHaveAttribute('data-tone', 'optimum')
   await expect(fill).toHaveCSS(
     'background-color',
-    await colorOf('--surf-ink-body'),
+    await colorOf('--surf-chart-accent'),
   )
   const allocate = page.getByRole('button', { name: 'Allocate 8 GiB' })
   await allocate.click()
@@ -233,7 +233,7 @@ test('Meter turns its fill by range and marks a target and ticks named for assis
   await expect(memory).toHaveAttribute('data-tone', 'caution')
   await expect(fill).toHaveCSS(
     'background-color',
-    await colorOf('--surf-status-caution-fg'),
+    await colorOf('--surf-status-caution-mark'),
   )
   await allocate.click()
   await allocate.click()
@@ -241,7 +241,7 @@ test('Meter turns its fill by range and marks a target and ticks named for assis
   await expect(memory).toHaveAttribute('data-tone', 'danger')
   await expect(fill).toHaveCSS(
     'background-color',
-    await colorOf('--surf-status-danger-fg'),
+    await colorOf('--surf-status-danger-mark'),
   )
   // A target crosses the track at 40% and is named in the description.
   const bonds = page.getByRole('meter', { name: 'Bonds in the portfolio' })

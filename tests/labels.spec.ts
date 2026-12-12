@@ -19,6 +19,9 @@ test('CodeBlock and Markdown take their copy text and part names from labels', (
       }),
     ),
   ).toContain('코드 복사')
+  // A table's scroll area takes its name only while it overflows, which a server
+  // render can't know, so its label is read where Markdown asks for it.
+  const tables: string[] = []
   const markdown = html(
     React.createElement(Markdown, {
       // A task item with no text takes the task label.
@@ -27,14 +30,17 @@ test('CodeBlock and Markdown take their copy text and part names from labels', (
       label: '문서',
       labels: {
         code: (label: string, line: number) => `${label}: ${line}행의 코드`,
-        table: (label: string, line: number) => `${label}: ${line}행의 표`,
+        table: (label: string, line: number) => {
+          tables.push(`${label}: ${line}행의 표`)
+          return tables.at(-1)!
+        },
         task: '할 일 항목',
         copy: '복사',
       },
     }),
   )
   expect(markdown).toContain('문서: 1행의 코드')
-  expect(markdown).toContain('문서: 5행의 표')
+  expect(tables).toContain('문서: 5행의 표')
   expect(markdown).toContain('aria-label="할 일 항목"')
   expect(markdown).toContain('>복사<')
 })

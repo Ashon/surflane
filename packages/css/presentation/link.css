@@ -10,8 +10,10 @@
     border-radius: calc(var(--surf-radius-sm) / 3);
     overflow-wrap: anywhere;
   }
-  .surf-link:hover {
-    color: var(--surf-brand-ink);
+  @media (hover: hover) {
+    .surf-link:hover {
+      color: var(--surf-brand-ink);
+    }
   }
   .surf-link:focus-visible {
     outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);

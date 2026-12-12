@@ -263,16 +263,15 @@ type Preset = Partial<
 // What each sample is best read with; picking a sample applies what its page's
 // chart takes.
 const presets: Record<string, Preset> = {
-  tokens: { stacked: true, palette: 'categorical' },
+  tokens: { stacked: true },
   throughput: { yScale: 'log' },
   disk: { curve: 'step' },
-  projects: { palette: 'categorical', legendLimit: 4 },
+  projects: { legendLimit: 4 },
   // Sixteen series: past the twelve the plot takes the extended ramp.
   services: { palette: 'extended', legendLimit: 'auto' },
   // A price, far from zero: the line takes the height.
   closes: { includeZero: false },
   portfolio: { includeZero: false },
-  allocation: { palette: 'categorical' },
 }
 // The samples each chart reads well: a line takes them all; an area and a bar are
 // amounts, so they leave out what only a line says, such as a price far from zero,
@@ -338,8 +337,12 @@ export function ChartExample({ id }: { id: string }) {
   const [hidden, setHidden] = useState<string[]>([])
   const [palette, setPalette] = useState<
     'neutral' | 'categorical' | 'extended'
-  >('neutral')
-  const [dashes, setDashes] = useState(true)
+  >('categorical')
+  // Dashes follow the palette until the reader sets them: on for neutral ink only.
+  const [ownDashes, setDashes] = useState<boolean>()
+  const dashes = ownDashes ?? palette === 'neutral'
+  const [texture, setTexture] = useState(false)
+  const [emphasize, setEmphasize] = useState(false)
   const [includeZero, setIncludeZero] = useState(true)
   const [minimal, setMinimal] = useState(false)
   const [extremes, setExtremes] = useState(false)
@@ -355,8 +358,8 @@ export function ChartExample({ id }: { id: string }) {
     setYScale(preset.yScale ?? 'linear')
     setCurve(preset.curve ?? 'linear')
     setStacked(preset.stacked ?? false)
-    setPalette(preset.palette ?? 'neutral')
-    setDashes(preset.dashes ?? true)
+    setPalette(preset.palette ?? 'categorical')
+    setDashes(preset.dashes)
     setLegendLimit(preset.legendLimit)
     setIncludeZero(preset.includeZero ?? true)
   }
@@ -568,6 +571,9 @@ export function ChartExample({ id }: { id: string }) {
     data: sample.data,
     series: sample.series ?? series,
     palette,
+    // The first series read against the rest, which turn to context.
+    emphasis: emphasize ? [(sample.series ?? series)[0].key] : undefined,
+    readoutOrder: emphasize ? ('value' as const) : undefined,
     minimal,
     extremes,
     locale,
@@ -752,19 +758,36 @@ export function ChartExample({ id }: { id: string }) {
         >
           {t.extremes}
         </ChoiceLabel>
-        {/* The markers keep telling the series apart once the dashes are off. */}
+        <ChoiceLabel
+          control={
+            <Checkbox.Root checked={emphasize} onCheckedChange={setEmphasize}>
+              <Checkbox.Indicator />
+            </Checkbox.Root>
+          }
+        >
+          {t.emphasizeFirst}
+        </ChoiceLabel>
+        {/* Dashes tell neutral ink apart; with hues a dash would read as a plan. */}
         {line && (
           <ChoiceLabel
             control={
-              <Checkbox.Root
-                checked={!dashes}
-                onCheckedChange={(solid) => setDashes(!solid)}
-              >
+              <Checkbox.Root checked={dashes} onCheckedChange={setDashes}>
                 <Checkbox.Indicator />
               </Checkbox.Root>
             }
           >
-            {t.solidLines}
+            {t.dashedSeries}
+          </ChoiceLabel>
+        )}
+        {kind !== 'line' && (
+          <ChoiceLabel
+            control={
+              <Checkbox.Root checked={texture} onCheckedChange={setTexture}>
+                <Checkbox.Indicator />
+              </Checkbox.Root>
+            }
+          >
+            {t.fillPatterns}
           </ChoiceLabel>
         )}
       </div>
@@ -784,10 +807,11 @@ export function ChartExample({ id }: { id: string }) {
           curve={curve}
           dashes={dashes}
           stacked={stacked}
+          texture={texture}
           breakAfter={sample.breakAfter}
         />
       ) : (
-        <BarChart {...chart} stacked={stacked} />
+        <BarChart {...chart} stacked={stacked} texture={texture} />
       )}
       <Text color='secondary' role='status' aria-label={t.selectionResultLabel}>
         {notice}

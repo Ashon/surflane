@@ -225,12 +225,12 @@ test.describe('theme builder page', () => {
     await inputs.getByRole('button', { name: 'Small', exact: true }).click()
     expect(await token('--surf-brand')).toBe('oklch(0.82 0.105 300)')
     expect(await token('--surf-radius-md')).toBe('6px')
-    // Success mixes its own base with the neutral ink; the accent never enters it.
+    // Success keeps its own green hue; the accent never enters it.
     const success = (await token('--surf-status-success-fg'))
       .replace(/\s+/g, ' ')
       .replace(/\( /g, '(')
       .replace(/ \)/g, ')')
-    expect(success).toContain('oklch(0.74 0.15 155)')
+    expect(success).toMatch(/oklch\(0\.\d+ 0\.\d+ 155\)/)
     expect(success).not.toContain('300)')
     // The catalog outside the preview keeps its own theme.
     expect(

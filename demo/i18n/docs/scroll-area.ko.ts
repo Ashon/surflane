@@ -5,9 +5,10 @@ export const doc: DocKo = {
   avoid:
     '페이지를 불필요한 중첩 스크롤 영역으로 나누지 마세요. 대신 단일 스크롤 영역을 사용하세요. 콘텐츠가 뷰 밖으로 스크롤되는 모든 영역에 label을 지정하세요.',
   keyboard:
-    'Tab이 영역에 포커스를 둡니다. 화살표 키와 Page Up 또는 Page Down으로 스크롤합니다. 휠과 터치 스크롤은 계속 동작합니다. label이 영역의 접근 가능한 이름을 제공합니다.',
+    '콘텐츠가 넘치는 동안 Tab이 영역에 포커스를 두고, 화살표 키와 Page Up 또는 Page Down으로 스크롤합니다. 모두 들어맞는 동안에는 Tab 정지점도 랜드마크도 아닙니다. 휠과 터치 스크롤은 계속 동작합니다. label이 영역의 접근 가능한 이름을 제공합니다.',
   props: {
-    label: '접근 가능한 영역 이름',
+    label:
+      '접근 가능한 영역 이름. 콘텐츠가 넘치는 동안에만 영역이자 Tab 정지점이 됩니다',
     orientation:
       'vertical | horizontal | both; 네이티브 스크롤과 표시되는 바를 해당 축으로 제한합니다.',
     scrollChain:

@@ -40,6 +40,7 @@ import {
   seriesColor,
   useFontReady,
   useFrameWidth,
+  useTexture,
 } from './chart-shared.js'
 
 export type ChartDatum = {
@@ -114,10 +115,13 @@ export type ChartBaseProps = Omit<
    * its container's height, as in a stretched dashboard row, and the plot the room
    * its caption and legend leave, never less than the default. */
   height?: number | 'fill'
-  /** neutral tells series apart by ink, dashes or fill patterns, and markers.
-   * categorical adds twelve hues, for categories that color must separate, such as
-   * buckets or sectors. extended adds a second dozen, the same twelve hues a step
-   * deeper, for a chart with more series than twelve, such as a fleet of services. */
+  /** categorical, the default, gives each series a hue in an order that keeps
+   * neighbors apart for color-vision deficiencies too, with markers beside it; a
+   * chart's only series draws in --surf-chart-accent. Past eight series, fold the
+   * rest into an Other series or split the chart. neutral draws in ink and tells
+   * series apart by dashes or fill patterns and markers, for a print-first or
+   * monochrome house style. extended adds a second dozen hues, the same twelve a
+   * step deeper. */
   palette?: 'neutral' | 'categorical' | 'extended'
   /** category spaces the rows evenly and names them by label. time places them by
    * data[].time and puts ticks on round times. */
@@ -150,12 +154,27 @@ export type ChartBaseProps = Omit<
   hiddenSeries?: readonly string[]
   defaultHiddenSeries?: readonly string[]
   onHiddenSeriesChange?: (keys: string[]) => void
+  /** Keys of the series to read against the rest, such as the outlier among a
+   * fleet: they keep their colors and draw on top, and every other series turns a
+   * quiet context gray under them. Pointing at or focusing a legend entry does the
+   * same for its series while it lasts; Alt or Option and a click shows that
+   * series alone. */
+  emphasis?: readonly string[]
+  /** The order inspecting a row lists the series in: the legend's, or the highest
+   * value first, to find which one is out of line. */
+  readoutOrder?: 'series' | 'value'
+  /** The least the value axis spans, such as [0, 100] for every chart in a grid of
+   * small multiples, so they share one scale. A value or reference past it still
+   * widens it; the ends round to steps as they do without it. */
+  yDomain?: readonly [number, number]
 }
 /** How a line runs from row to row, on a line chart and along an area's top. */
 type ChartLineProps = {
-  /** false draws every line solid and leaves the markers to tell the series apart,
-   * for a house style that reads lines without dashes. A plan keeps its dash, which
-   * is what makes it a plan. Set --surf-chart-line-width for the lines' weight, and
+  /** Cycles a dash per series, so lines differ without color. On by default only
+   * with palette="neutral", where ink alone can't tell them apart: elsewhere a dash
+   * means a plan, a comparison or a threshold, so series stay solid. A plan keeps
+   * its dash either way, which is what makes it a plan. Set
+   * --surf-chart-line-width for the lines' weight, and
    * --surf-chart-line-quiet-ratio: 1 to give a comparison or plan the same weight
    * as the rest. */
   dashes?: boolean
@@ -181,21 +200,30 @@ export type LineChartProps = ChartBaseProps &
      * side it is on and by how much. */
     difference?: ChartDifference
   }
+/** How bars and areas fill. */
+type ChartFillProps = {
+  /** Fills each series with its own pattern over its color, hatched or dotted, for
+   * a chart that must read without color. Forced colors and print take the
+   * patterns on their own; otherwise fills are plain. */
+  texture?: boolean
+}
 export type AreaChartProps = ChartBaseProps &
-  ChartLineProps & {
+  ChartLineProps &
+  ChartFillProps & {
     /** Stacks the series, so the top of the stack is their total. A comparison or
      * a plan is read against the stack: it draws on its own, out of the total. */
     stacked?: boolean
   }
-export type BarChartProps = ChartBaseProps & {
-  /** Stacks the series, so the top of a bar is their total. A comparison or a plan
-   * is read against the stack: it draws on its own, out of the total. */
-  stacked?: boolean
-}
+export type BarChartProps = ChartBaseProps &
+  ChartFillProps & {
+    /** Stacks the series, so the top of a bar is their total. A comparison or a
+     * plan is read against the stack: it draws on its own, out of the total. */
+    stacked?: boolean
+  }
 /** @deprecated Chart's props, every chart's at once; use LineChartProps,
  * AreaChartProps or BarChartProps. */
 export type ChartProps = LineChartProps &
-  Pick<AreaChartProps, 'stacked'> & {
+  Pick<AreaChartProps, 'stacked' | 'texture'> & {
     /** @deprecated Use LineChart, AreaChart or BarChart. */
     type?: 'line' | 'bar' | 'area'
     /** @deprecated The earlier name for difference. */
@@ -252,7 +280,8 @@ const chartLabels: ChartLabels = {
   high: 'High',
   low: 'Low',
 }
-const lineDashes = [null, '7 4', '2 4', '10 3 2 3', '12 5', '4 3']
+// None of them is a plan's or a reference's short even dash.
+const lineDashes = [null, '9 3', '2 4', '10 3 2 3', '16 4', '10 3 2 3 2 3']
 /** The dash a cue draws with; null is the solid line of each round. */
 const lineDash = (cue: number) => lineDashes[cue % lineDashes.length]
 // A plan's dash: short and even, as a target line reads.
@@ -424,6 +453,11 @@ type SeriesLook = {
   /** A comparison or a plan: the quiet share of the line weight, drawn under the
    * rest and kept out of a stack and its total. */
   quiet: boolean
+  /** A bar or area fills with its pattern, not its plain color. */
+  texture: boolean
+  /** Context behind an emphasis: the quiet gray and weight, drawn first, without
+   * dash or markers. */
+  dimmed: boolean
 }
 /** A series' swatch, as the legend and the floating values draw it. */
 function SeriesMark({
@@ -435,7 +469,7 @@ function SeriesMark({
   pattern: string
   look: SeriesLook
 }) {
-  const { cue, color, dash, plan, quiet } = look
+  const { cue, color, dash, plan, quiet, texture, dimmed } = look
   return (
     <svg
       className='surf-chart-mark'
@@ -457,23 +491,25 @@ function SeriesMark({
         />
       ) : type === 'bar' ? (
         <>
-          <defs>
-            <Pattern id={pattern} color={color} index={cue} />
-          </defs>
+          {texture && (
+            <defs>
+              <Pattern id={pattern} color={color} index={cue} />
+            </defs>
+          )}
           <rect
             x='4'
             y='3'
             width='24'
             height='14'
             rx='2'
-            fill={`url(#${pattern})`}
+            fill={texture ? `url(#${pattern})` : color}
           />
         </>
       ) : (
         <>
           <path
             className='surf-chart-mark-line'
-            data-quiet={quiet || undefined}
+            data-quiet={quiet || dimmed || undefined}
             d='M1 10h30'
             stroke={color}
             strokeDasharray={dash ?? undefined}
@@ -646,24 +682,30 @@ export type ChartSeriesMarkProps = {
   /** The series' place in the chart's series, which sets its dash, marker and color. */
   index: number
   palette?: 'neutral' | 'categorical' | 'extended'
+  /** The swatch of a chart's only series, in --surf-chart-accent. */
+  accent?: boolean
   color?: string
   /** The swatch of a comparison series (ChartSeries.comparison): muted ink, at the
    * quiet weight. */
   comparison?: boolean
   /** The swatch of a plan (ChartSeries.planOf): index is the planned series'. */
   plan?: boolean
-  /** false for a key beside a chart drawn with dashes={false}: a solid line. */
+  /** The chart's dashes: on by default with palette="neutral", as on the chart. */
   dashes?: boolean
+  /** The chart's texture, for a bar's swatch. */
+  texture?: boolean
 }
 /** A series' swatch as Chart's legend draws it, for a legend or key of your own. */
 export function ChartSeriesMark({
   type = 'line',
   index,
-  palette = 'neutral',
+  palette = 'categorical',
+  accent = false,
   color,
   comparison = false,
   plan = false,
-  dashes = true,
+  dashes = palette === 'neutral',
+  texture = false,
 }: ChartSeriesMarkProps) {
   const id = React.useId().replace(/[^a-zA-Z0-9_-]/g, '_')
   const cue = cueAt(index)
@@ -677,10 +719,13 @@ export function ChartSeriesMark({
           index,
           palette,
           color ?? (comparison ? 'var(--surf-ink-muted)' : undefined),
+          accent && !comparison,
         ),
         dash: plan ? planDash : dashes ? lineDash(cue) : null,
         plan,
         quiet: plan || comparison,
+        texture,
+        dimmed: false,
       }}
     />
   )
@@ -793,8 +838,9 @@ function ChartCore({
   type = 'line',
   height,
   includeZero = true,
-  palette = 'neutral',
-  dashes = true,
+  palette = 'categorical',
+  dashes = palette === 'neutral',
+  texture: ownTexture = false,
   xScale = 'category',
   breakAfter,
   yScale = 'linear',
@@ -814,6 +860,9 @@ function ChartCore({
   hiddenSeries,
   defaultHiddenSeries = [],
   onHiddenSeriesChange,
+  emphasis,
+  readoutOrder = 'series',
+  yDomain: ownDomain,
   className,
   ref,
   ...props
@@ -828,6 +877,12 @@ function ChartCore({
     const planned = key ? series.findIndex((s) => s.key === key) : -1
     return planned >= 0 && planned !== index ? planned : index
   }
+  // A chart of one series, besides its plans and comparisons, draws it in the data
+  // accent, the color a lone metric takes in every chart, list and sparkline.
+  const lone =
+    palette !== 'neutral' &&
+    series.filter((s) => !s.planOf && !s.comparison).length === 1
+  const texture = useTexture(ownTexture)
   const colorFor = (index: number): string =>
     plannedIndex(index) !== index && !series[index]?.color
       ? colorFor(plannedIndex(index))
@@ -836,13 +891,33 @@ function ChartCore({
           palette,
           series[index]?.color ??
             (series[index]?.comparison ? 'var(--surf-ink-muted)' : undefined),
+          lone,
         )
+  // A legend entry pointed at or focused lifts its series over the rest for as long
+  // as it is; otherwise the caller's emphasis holds.
+  const [lifted, setLifted] = React.useState<string | null>(null)
+  const focus = lifted ? [lifted] : (emphasis ?? [])
   const looks: SeriesLook[] = series.map((s, index) => {
     const planned = plannedIndex(index)
     const plan = planned !== index
     // The cue steps once past each dozen (cueAt), so a series never shares its
     // marker, dash and pattern with the one a dozen before it as well as its hue.
     const cue = cueAt(planned)
+    // A plan or a comparison of a series in focus stays with it.
+    const dimmed =
+      focus.length > 0 &&
+      !focus.includes(s.key) &&
+      !focus.includes(s.planOf ?? '')
+    if (dimmed)
+      return {
+        cue,
+        color: 'var(--surf-chart-context)',
+        dash: plan ? planDash : null,
+        plan,
+        quiet: plan || Boolean(s.comparison),
+        texture: false,
+        dimmed,
+      }
     return {
       cue,
       color: colorFor(index),
@@ -855,6 +930,8 @@ function ChartCore({
           : lineDash(cue),
       plan,
       quiet: plan || Boolean(s.comparison),
+      texture: texture && type !== 'line',
+      dimmed,
     }
   })
   const timeScale = xScale === 'time'
@@ -1064,6 +1141,8 @@ function ChartCore({
   // A stack sums the series that are parts of a whole: a comparison or a plan is
   // read against them, not added to them, so it draws on its own.
   const inStack = (s: ChartSeries) => stacks && !looks[series.indexOf(s)]?.quiet
+  // The stack's last shown series draws on top, so its bars take the rounded end.
+  const stackTop = [...visible].reverse().find(inStack)?.key
   // The value axis spans the visible values (their sums when stacked) and the
   // references, widened to round steps so its ticks read cleanly.
   const values = rows
@@ -1088,7 +1167,10 @@ function ChartCore({
   const referenceValues = references
     .flatMap((r) => ('y' in r ? [r.y] : 'from' in r ? [r.from, r.to] : []))
     .filter((v) => isNumber(v) && (!logScale || v > 0))
-  const extent = [...sums, ...(values.length ? referenceValues : [])]
+  const floor = (ownDomain ?? []).filter(
+    (v) => isNumber(v) && (!logScale || v > 0),
+  )
+  const extent = [...sums, ...(values.length ? referenceValues : []), ...floor]
   // Bars grow from zero, so they always keep it on a linear axis.
   const keepZero = !logScale && (includeZero || type === 'bar')
   const start = keepZero ? 0 : (extent[0] ?? 0)
@@ -1246,6 +1328,21 @@ function ChartCore({
         .filter((s) => (s.key === key ? !hidden.has(key) : hidden.has(s.key)))
         .map((s) => s.key),
     )
+  // Shows one series alone, or everything again when it already is.
+  const solo = (key: string) =>
+    changeHidden(
+      visible.length === 1 && visible[0].key === key
+        ? []
+        : series.filter((s) => s.key !== key).map((s) => s.key),
+    )
+  // The series in the order inspecting a row lists them.
+  const inspected = (row: Row, list: readonly ChartSeries[]) =>
+    readoutOrder === 'value'
+      ? [...list].sort(
+          (a, b) =>
+            (row.values[b.key] ?? -Infinity) - (row.values[a.key] ?? -Infinity),
+        )
+      : list
   const fill = height === 'fill'
   const chartHeight =
     typeof height === 'number' && Number.isFinite(height)
@@ -1297,7 +1394,11 @@ function ChartCore({
       className='surf-chart-legend-button'
       aria-label={text.series(s.label)}
       aria-pressed={!hidden.has(s.key)}
-      onClick={() => toggle(s.key)}
+      onClick={(event) => (event.altKey ? solo(s.key) : toggle(s.key))}
+      onPointerEnter={() => visible.length > 1 && setLifted(s.key)}
+      onPointerLeave={() => setLifted(null)}
+      onFocus={() => visible.length > 1 && setLifted(s.key)}
+      onBlur={() => setLifted(null)}
     >
       <SeriesMark
         type={type}
@@ -1469,16 +1570,18 @@ function ChartCore({
                   }
                   baseValue={logScale ? min : undefined}
                 >
-                  <defs>
-                    {series.map((s, index) => (
-                      <Pattern
-                        key={s.key}
-                        id={`${id}-pattern-${index}`}
-                        index={looks[index].cue}
-                        color={looks[index].color}
-                      />
-                    ))}
-                  </defs>
+                  {texture && type !== 'line' && (
+                    <defs>
+                      {series.map((s, index) => (
+                        <Pattern
+                          key={s.key}
+                          id={`${id}-pattern-${index}`}
+                          index={looks[index].cue}
+                          color={looks[index].color}
+                        />
+                      ))}
+                    </defs>
+                  )}
                   {!minimal && (
                     <CartesianGrid vertical={false} stroke='var(--surf-line)' />
                   )}
@@ -1573,7 +1676,7 @@ function ChartCore({
                                   <>
                                     <strong>{row.label}</strong>
                                     <ul>
-                                      {visible.map((s) => (
+                                      {inspected(row, visible).map((s) => (
                                         <li key={s.key}>
                                           {s.label}: {format(row.values[s.key])}
                                         </li>
@@ -1626,7 +1729,8 @@ function ChartCore({
                     .sort(([, a], [, b]) =>
                       type === 'bar'
                         ? 0
-                        : Number(looks[b].quiet) - Number(looks[a].quiet),
+                        : Number(looks[b].dimmed) - Number(looks[a].dimmed) ||
+                          Number(looks[b].quiet) - Number(looks[a].quiet),
                     )
                     .map(([s, index]) => {
                       const look = looks[index]
@@ -1635,10 +1739,18 @@ function ChartCore({
                       // every line's.
                       const seriesClass = cx(
                         'surf-chart-series',
-                        look.quiet && 'surf-chart-series-quiet',
+                        (look.quiet || look.dimmed) &&
+                          'surf-chart-series-quiet',
                         look.plan && 'surf-chart-series-plan',
                       )
+                      // Recharts keeps a mark's layer from its first render, so the
+                      // context behind an emphasis takes the layer just under the
+                      // lines (400) or areas (100) rather than the drawing order.
+                      const layer = look.dimmed
+                        ? { zIndex: type === 'area' ? 99 : 399 }
+                        : {}
                       const common = {
+                        ...layer,
                         name: s.label,
                         dataKey: accessors.get(s.key)!,
                         hide: hidden.has(s.key),
@@ -1649,11 +1761,14 @@ function ChartCore({
                       }
                       // A minimal chart draws the line alone; the readout names each
                       // point. Past 40 points the markers go too, so they don't
-                      // crowd. With the dashes off they are the only thing left
-                      // telling two series apart without color, so a solid chart
-                      // keeps them.
+                      // crowd, where hue or dash still tells the lines apart. A
+                      // neutral chart with its dashes off has only the markers left,
+                      // so it keeps them.
                       const dot =
-                        (rows.length > 40 && dashes) || minimal
+                        (rows.length > 40 &&
+                          (dashes || palette !== 'neutral')) ||
+                        minimal ||
+                        look.dimmed
                           ? false
                           : (dot: Pick<DotProps, 'cx' | 'cy'>) => (
                               <Marker
@@ -1668,14 +1783,21 @@ function ChartCore({
                       // dashed outline and an area's its dashed line, unfilled.
                       const fill = look.plan
                         ? 'none'
-                        : `url(#${id}-pattern-${index})`
+                        : look.texture
+                          ? `url(#${id}-pattern-${index})`
+                          : look.color
                       return type === 'bar' ? (
                         <Bar
                           key={s.key}
                           {...common}
                           fill={fill}
                           strokeDasharray={look.plan ? planDash : undefined}
-                          maxBarSize={48}
+                          // Thin bars, rounded at the end that reads the value:
+                          // the top of a stack, not each joint inside it.
+                          maxBarSize={24}
+                          radius={
+                            !inStack(s) || s.key === stackTop ? [4, 4, 0, 0] : 0
+                          }
                         />
                       ) : type === 'area' ? (
                         <Area
@@ -1754,8 +1876,9 @@ function ChartCore({
                         <>
                           <strong>{row.label}</strong>
                           <ul>
-                            {series.map((s, index) =>
-                              hidden.has(s.key) ? null : (
+                            {inspected(row, visible).map((s) => {
+                              const index = series.indexOf(s)
+                              return (
                                 <li key={s.key}>
                                   <SeriesMark
                                     type={type}
@@ -1767,8 +1890,8 @@ function ChartCore({
                                     {format(row.values[s.key])}
                                   </span>
                                 </li>
-                              ),
-                            )}
+                              )
+                            })}
                             {stacks && (
                               <li className='surf-chart-tooltip-total'>
                                 <span>{text.total}</span>

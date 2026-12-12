@@ -838,10 +838,8 @@ test('a guide continues past the edge of its scroll area instead of stopping the
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/components/table')
   await waitForCatalogReady(page)
-  const region = page.getByRole('region', {
-    name: 'Environment comparison',
-    exact: true,
-  })
+  // The table fits at this width, so its scroll area is not a region.
+  const region = page.locator('[data-preview-size] .surf-scroll-viewport')
   const row = page.locator('[data-preview-size] tbody tr').nth(1)
   await row.scrollIntoViewIfNeeded()
   const area = (await region.boundingBox())!,

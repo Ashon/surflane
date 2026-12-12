@@ -140,6 +140,9 @@ test('bar and area modes preserve zero, negatives, non-color patterns and data c
     }
   })
   expect(geometry).toEqual({ positive: true, negative: true })
+  // Plain fills by default; patterns are for a chart that must read without color.
+  await expect(page.locator('.surf-chart-plot pattern')).toHaveCount(0)
+  await page.getByRole('checkbox', { name: 'Fill patterns' }).click()
   await expect(page.locator('.surf-chart-plot pattern path')).toHaveCount(1)
   await expect(page.locator('.surf-chart-plot pattern circle')).toHaveCount(1)
   await page.getByText('View data table', { exact: true }).click()
@@ -294,9 +297,10 @@ test('pointer readout, responsive themes, high contrast and reduced motion keep 
     await page
       .locator('.surf-chart')
       .evaluate((el) =>
-        getComputedStyle(el).getPropertyValue('--surf-chart-series-1').trim(),
+        getComputedStyle(el).getPropertyValue('--surf-chart-category-1').trim(),
       ),
   ).toBe('CanvasText')
+  // Forced colors take the patterns on their own, so bars still differ.
   await expect(page.locator('.surf-chart-plot pattern path')).toHaveCount(1)
   await page.getByRole('application').focus()
   await page.keyboard.press('ArrowRight')
@@ -843,8 +847,9 @@ test("a plan is a level, not an amount: an unfilled dashed bar in the legend's o
     }),
   )
   const [growth, growthPlan, income, incomePlan] = bars
-  expect(growth[0]).toMatch(/^url\(#/)
-  expect(income[0]).toMatch(/^url\(#/)
+  // A series fills with its plain hue; its plan leaves the fill empty.
+  expect(growth[0]).toMatch(/^var\(--surf-chart-category-/)
+  expect(income[0]).toMatch(/^var\(--surf-chart-category-/)
   expect(growthPlan).toEqual(['none', growth[1], '5 4'])
   expect(incomePlan).toEqual(['none', income[1], '5 4'])
   // Their swatches are the same outlines, at the quiet weight.
@@ -869,7 +874,7 @@ test("a plan is a level, not an amount: an unfilled dashed bar in the legend's o
   await expect(readout).toContainText('Total: 86 %')
 })
 
-test('more series than the categorical twelve take the extended ramp, and dashes off leaves the markers to tell them apart', async ({
+test('more series than the categorical twelve take the extended ramp, solid, and dashes on cycle by place', async ({
   page,
 }) => {
   await open(page)
@@ -885,15 +890,24 @@ test('more series than the categorical twelve take the extended ramp, and dashes
   expect(strokes[11]).toBe('var(--surf-chart-category-12)')
   expect(strokes[12]).toBe('var(--surf-chart-category-13)')
   expect(strokes[15]).toBe('var(--surf-chart-category-16)')
-  // Dashed by default, so the places apart never rest on color alone. The six
-  // dashes cycle, so every sixth line is the solid one of the round.
+  // Hues tell them apart, so they draw solid: a dash would read as a plan.
+  const solid = await plot
+    .locator('.recharts-line-curve')
+    .evaluateAll((paths) =>
+      paths.map((path) => path.getAttribute('stroke-dasharray')),
+    )
+  expect(solid).toEqual(solid.map(() => null))
+  // Every line keeps its markers beside its hue: seven rows each.
+  await expect(plot.locator('.recharts-line-dots *')).toHaveCount(16 * 7)
+  // Dashes turned on cycle by place; none is a plan's or a threshold's dash.
+  await page.getByRole('checkbox', { name: 'Dashed series' }).click()
   const dashed = await plot
     .locator('.recharts-line-curve')
     .evaluateAll((paths) =>
       paths.map((path) => path.getAttribute('stroke-dasharray')),
     )
   expect(new Set(dashed)).toEqual(
-    new Set([null, '7 4', '2 4', '10 3 2 3', '12 5', '4 3']),
+    new Set([null, '9 3', '2 4', '10 3 2 3', '16 4', '10 3 2 3 2 3']),
   )
   // The second dozen step once into the dashes and markers, so the thirteenth line
   // never shares all its cues with the first, whose hue family it repeats.
@@ -910,28 +924,21 @@ test('more series than the categorical twelve take the extended ramp, and dashes
   })
   expect(cues[12][0]).not.toEqual(cues[0][0])
   expect(cues[12][1]).not.toEqual(cues[0][1])
-  await page.getByRole('checkbox', { name: 'Solid lines only' }).click()
-  const solid = await plot
-    .locator('.recharts-line-curve')
-    .evaluateAll((paths) =>
-      paths.map((path) => path.getAttribute('stroke-dasharray')),
-    )
-  expect(solid).toEqual(solid.map(() => null))
-  // Every line keeps its markers, which is what tells sixteen of them apart
-  // without color: seven rows each, in the three shapes.
-  await expect(plot.locator('.recharts-line-dots *')).toHaveCount(16 * 7)
 })
 
-test('a chart drawn solid keeps its markers past 40 points, where a dashed one drops them', async ({
+test('past 40 points markers go, except on neutral ink drawn solid, where they are all that is left', async ({
   page,
 }) => {
   await open(page)
   await choose(page, 'Chart data', 'Daily closes on trading days')
   const plot = page.locator('.surf-chart-plot')
-  // 44 rows: the markers would crowd the line, so a dashed chart leaves them out.
+  // 44 rows: the markers would crowd the line, and the hue tells it apart.
   await expect(plot.locator('.recharts-line-dots *')).toHaveCount(0)
-  await page.getByRole('checkbox', { name: 'Solid lines only' }).click()
-  // Solid, the markers are the only thing left telling series apart, so they stay.
+  await choose(page, 'Palette', 'Neutral')
+  // Neutral ink is dashed by default, so the markers still stay out.
+  await expect(plot.locator('.recharts-line-dots *')).toHaveCount(0)
+  await page.getByRole('checkbox', { name: 'Dashed series' }).click()
+  // Solid ink: the markers are the only thing left telling series apart.
   await expect(plot.locator('.recharts-line-dots *')).toHaveCount(44)
 })
 
@@ -1044,4 +1051,69 @@ test('the data table disclosure is a full target on a phone, compact or not', as
   expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   await choose(page, 'Density', 'Compact')
   expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+})
+
+test('emphasis keeps a series in color over the rest in context gray, and a legend entry lifts or solos its own', async ({
+  page,
+}) => {
+  await open(page)
+  await choose(page, 'Chart data', 'Twelve projects')
+  const plot = page.locator('.surf-chart-plot')
+  const strokes = () =>
+    plot
+      .locator('.recharts-line-curve')
+      .evaluateAll((paths) => paths.map((path) => path.getAttribute('stroke')))
+  // Twelve hues, one per project, in order.
+  expect((await strokes()).slice(0, 2)).toEqual([
+    'var(--surf-chart-category-1)',
+    'var(--surf-chart-category-2)',
+  ])
+  await page
+    .getByRole('checkbox', { name: 'Emphasize the first series' })
+    .click()
+  // The rest draw first, under it, in the context gray; the first keeps its hue.
+  await expect
+    .poll(async () => (await strokes()).at(-1))
+    .toBe('var(--surf-chart-category-1)')
+  const emphasized = await strokes()
+  expect(new Set(emphasized.slice(0, -1))).toEqual(
+    new Set(['var(--surf-chart-context)']),
+  )
+  // Inspecting a row lists the series from the highest value down.
+  await page.getByRole('application', { name: 'Pipeline activity' }).focus()
+  await page.keyboard.press('ArrowRight')
+  const values = await page
+    .locator('[data-chart-readout] li')
+    .evaluateAll((items) =>
+      items.map((item) => Number(item.textContent!.split(': ')[1])),
+    )
+  expect(values).toEqual([...values].sort((a, b) => b - a))
+  await page
+    .getByRole('checkbox', { name: 'Emphasize the first series' })
+    .click()
+  // Pointing at a legend entry lifts its series for as long as it lasts.
+  const legend = page.locator('.surf-chart-legend')
+  const second = legend.getByRole('button', {
+    name: (await legend.getByRole('button').nth(1).getAttribute('aria-label'))!,
+  })
+  await second.hover()
+  // Recharts may take a frame to move a mark to its new layer.
+  await expect
+    .poll(async () => (await strokes()).at(-1))
+    .toBe('var(--surf-chart-category-2)')
+  const lifted = await strokes()
+  expect(lifted.filter((s) => s === 'var(--surf-chart-context)')).toHaveLength(
+    lifted.length - 1,
+  )
+  await page.mouse.move(0, 0)
+  await expect
+    .poll(async () => (await strokes()).includes('var(--surf-chart-context)'))
+    .toBe(false)
+  // Alt and a click shows it alone; again, every series.
+  await second.click({ modifiers: ['Alt'] })
+  await expect(legend.getByRole('button', { pressed: true })).toHaveCount(1)
+  await second.click({ modifiers: ['Alt'] })
+  await expect(page.locator('.surf-chart-plot .recharts-line')).toHaveCount(12)
+  // The legend shows four entries, the rest folded behind "+8".
+  await expect(legend.getByRole('button', { pressed: true })).toHaveCount(4)
 })

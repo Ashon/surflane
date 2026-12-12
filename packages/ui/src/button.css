@@ -45,14 +45,18 @@
   }
   /* Hover adds the state layer over the variant's own fill, so a primary, a
      pressed toggle and a transparent toolbar button all step by the same amount. */
-  .surf-button:hover:not(:disabled, [data-disabled], [data-variant='link']) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-button:hover:not(:disabled, [data-disabled], [data-variant='link']) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
-  .surf-button[data-variant='link']:hover:not(:disabled, [data-disabled]) {
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    .surf-button[data-variant='link']:hover:not(:disabled, [data-disabled]) {
+      text-decoration-thickness: 2px;
+    }
   }
   .surf-button:focus-visible {
     outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);

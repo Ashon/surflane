@@ -43,12 +43,14 @@
   }
   /* State layers paint over the tab's own fill, so hovering or pressing the
      selected tab keeps it selected. */
-  .surf-tabs-tab:hover:not(:disabled):not([data-disabled]) {
-    color: var(--surf-ink);
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-tabs-tab:hover:not(:disabled):not([data-disabled]) {
+      color: var(--surf-ink);
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-tabs-tab:active:not(:disabled):not([data-disabled]) {
     background-image: linear-gradient(

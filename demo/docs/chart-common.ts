@@ -92,7 +92,7 @@ export const chartProps = (marks: Marks, own: Row[]): Row[] => [
   ],
   [
     'density',
-    'default | compact: compact keeps the plot, legend and floating values; caption, help and readout stay for assistive technology',
+    'default | compact: at default the keyboard help shows while keyboard focus is inside the chart, and the readout keeps its room but shows only while a row is inspected; compact keeps the plot, legend and floating values, and caption, help and readout stay for assistive technology',
     'default',
   ],
   [
@@ -113,9 +113,9 @@ export const chartProps = (marks: Marks, own: Row[]): Row[] => [
   [
     'palette',
     marks === 'bar'
-      ? 'neutral | categorical | extended: ink with fill patterns, twelve hues for categories, or twenty-four, the same twelve a step along the ramp, for more series than twelve; the patterns step once past every twelve, so two series a dozen apart never share their color and pattern at once'
-      : 'neutral | categorical | extended: ink with dashes and markers, twelve hues for categories, or twenty-four, the same twelve a step along the ramp, for more series than twelve; the dashes and markers step once past every twelve, so two series a dozen apart never share their color, dash and shape at once',
-    'neutral',
+      ? "categorical | neutral | extended: categorical gives each series a hue, in an order whose neighbors stay apart with protanopia and deuteranopia too, and a chart's only series the data accent, --surf-chart-accent; neutral draws in ink told apart by fill patterns, for a print-first house style; extended adds a second dozen hues, the same twelve a step along the ramp. Past eight series, fold the rest into Other or split the chart"
+      : "categorical | neutral | extended: categorical gives each series a hue, in an order whose neighbors stay apart with protanopia and deuteranopia too, with markers beside it, and a chart's only series the data accent, --surf-chart-accent; neutral draws in ink told apart by dashes and markers, for a print-first house style; extended adds a second dozen hues, the same twelve a step along the ramp. Past eight series, fold the rest into Other or split the chart",
+    'categorical',
   ],
   ...(marks === 'bar'
     ? ([
@@ -144,8 +144,23 @@ export const chartProps = (marks: Marks, own: Row[]): Row[] => [
   ],
   [
     'hiddenSeries / defaultHiddenSeries / onHiddenSeriesChange',
-    'controlled or uncontrolled hidden keys; callback requests the next keys',
+    'controlled or uncontrolled hidden keys; callback requests the next keys. Alt or Option and a click on a legend entry shows its series alone, and again shows every series',
     'uncontrolled / []',
+  ],
+  [
+    'emphasis',
+    'readonly series keys to read against the rest, such as the outlier among a fleet: they keep their colors and draw on top, and every other series turns the quiet context gray, --surf-chart-context, under them. Pointing at or focusing a legend entry does the same for its series while it lasts',
+    '—',
+  ],
+  [
+    'readoutOrder',
+    "series | value: the order inspecting a row lists the series in, the legend's or the highest value first",
+    'series',
+  ],
+  [
+    'yDomain',
+    '[min, max]: the least the value axis spans, such as [0, 100] for every chart in a grid of small multiples, so they share one scale; a value or reference past it still widens it',
+    '—',
   ],
   [
     'labels',
@@ -154,8 +169,8 @@ export const chartProps = (marks: Marks, own: Row[]): Row[] => [
   ],
   [
     'ChartSeriesMark',
-    `{type, index, palette, color, comparison, plan, dashes}: a series' swatch as the legend draws it, for a key of your own; give it type='${marks}' and the flags of the series it keys`,
-    'line / neutral / dashed',
+    `{type, index, palette, accent, color, comparison, plan, dashes, texture}: a series' swatch as the legend draws it, for a key of your own; give it type='${marks}', the chart's palette, dashes and texture, accent for a chart's only series, and the flags of the series it keys`,
+    'line / categorical / dashed with neutral',
   ],
   [
     'ref / className / figure props',

@@ -6,12 +6,17 @@
 @import './gauge.css';
 
 @layer surflane.components {
-  /* The fill takes its range's tone; the best range keeps the plain fill. */
+  /* A meter measures, so its fill is the data accent. A range's tone takes over as a
+     mark, the color a status draws without words; the best range keeps the
+     accent. Text colors are for text. */
+  .surf-meter .surf-gauge-indicator {
+    background: var(--surf-chart-accent);
+  }
   .surf-meter[data-tone='caution'] .surf-gauge-indicator {
-    background: var(--surf-status-caution-fg);
+    background: var(--surf-status-caution-mark);
   }
   .surf-meter[data-tone='danger'] .surf-gauge-indicator {
-    background: var(--surf-status-danger-fg);
+    background: var(--surf-status-danger-mark);
   }
   /* A target and ticks reach past the track, so it stops clipping them; the fill
      keeps the track's rounded ends itself. */
@@ -46,6 +51,8 @@
     translate: 50% 0;
   }
   @media (forced-colors: active) {
+    .surf-meter .surf-gauge-indicator,
+    .surf-meter[data-tone] .surf-gauge-indicator,
     .surf-meter-target,
     .surf-meter-tick {
       background: CanvasText;

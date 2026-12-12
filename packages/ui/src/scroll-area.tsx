@@ -10,13 +10,16 @@ export const ScrollArea = function ScrollArea({
   style,
   rootClassName,
   rootStyle,
-  tabIndex = label ? 0 : undefined,
-  role = label ? 'region' : undefined,
+  tabIndex: ownTabIndex,
+  role: ownRole,
   className,
   children,
   ref,
   ...props
 }: React.ComponentPropsWithoutRef<'div'> & {
+  /** Names the area. While its content overflows, it is a region the Tab key
+   * reaches and the arrow keys scroll; while everything fits, it is neither, so
+   * a page of tables and code that fit adds no stops or landmarks. */
   label?: string
   rootClassName?: string
   rootStyle?: React.CSSProperties
@@ -28,6 +31,36 @@ export const ScrollArea = function ScrollArea({
    * scroller, such as an AppShell's content, sets none. */
   fade?: 'both' | 'start' | 'end' | 'none'
 } & { ref?: React.Ref<HTMLDivElement> }) {
+  const viewport = React.useRef<HTMLDivElement | null>(null)
+  const setViewport = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      viewport.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref],
+  )
+  // Whether anything is out of view on the axes that scroll.
+  const [overflows, setOverflows] = React.useState(false)
+  React.useEffect(() => {
+    const node = viewport.current
+    if (!node || !label) return
+    const measure = () =>
+      setOverflows(
+        (orientation !== 'vertical' &&
+          node.scrollWidth > node.clientWidth + 1) ||
+          (orientation !== 'horizontal' &&
+            node.scrollHeight > node.clientHeight + 1),
+      )
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    if (node.firstElementChild) observer.observe(node.firstElementChild)
+    return () => observer.disconnect()
+  }, [label, orientation])
+  const scrolls = Boolean(label) && overflows
+  const role = ownRole ?? (scrolls ? 'region' : undefined)
+  const tabIndex = ownTabIndex ?? (scrolls ? 0 : undefined)
   const dragPointer = React.useRef<number | null>(null)
   const clearDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (dragPointer.current !== event.pointerId) return
@@ -73,10 +106,10 @@ export const ScrollArea = function ScrollArea({
     >
       <BaseScrollArea.Viewport
         {...props}
-        ref={ref}
+        ref={setViewport}
         className={cx('surf-scroll-viewport', className)}
         role={role}
-        aria-label={label}
+        aria-label={role ? label : undefined}
         tabIndex={tabIndex}
         data-scroll-orientation={orientation}
         style={{

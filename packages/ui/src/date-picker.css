@@ -34,29 +34,41 @@
       border-color var(--surf-duration-fast) var(--surf-ease-out),
       box-shadow var(--surf-duration-fast) var(--surf-ease-out);
   }
-  :is(.surf-date-picker, .surf-time-field):not([data-disabled], [data-readonly])
-    .surf-date-group:hover:not([data-focus-within], :focus-within) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
-    border-color: var(--surf-control-hover-border);
+  @media (hover: hover) {
+    :is(.surf-date-picker, .surf-time-field):not(
+        [data-disabled],
+        [data-readonly]
+      )
+      .surf-date-group:hover:not([data-focus-within], :focus-within) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+      border-color: var(--surf-control-hover-border);
+    }
   }
   .surf-date-group[data-focus-within],
   .surf-date-group:focus-within {
     background: var(--surf-control-focus-background);
     border-color: var(--surf-control-focus);
-    box-shadow: 0 0 0 var(--surf-control-focus-ring-size)
-      var(--surf-control-focus-ring);
+    /* The edge doubles to 2px in the focus color, a 3:1 change a halo alone
+       doesn't make; the soft halo stays outside it. */
+    box-shadow:
+      inset 0 0 0 1px var(--surf-control-focus),
+      0 0 0 var(--surf-control-focus-ring-size) var(--surf-control-focus-ring);
   }
   /* An invalid field keeps its edge while hovered; hover still tints the fill. */
-  :is(.surf-date-picker, .surf-time-field)[data-invalid] .surf-date-group,
-  :is(.surf-date-picker, .surf-time-field)[data-invalid]:not(
-      [data-disabled],
-      [data-readonly]
-    )
-    .surf-date-group:hover {
+  :is(.surf-date-picker, .surf-time-field)[data-invalid] .surf-date-group {
     border-color: var(--surf-status-danger-fg);
+  }
+  @media (hover: hover) {
+    :is(.surf-date-picker, .surf-time-field)[data-invalid]:not(
+        [data-disabled],
+        [data-readonly]
+      )
+      .surf-date-group:hover {
+      border-color: var(--surf-status-danger-fg);
+    }
   }
   /* Disabled fades the field, as in every other field: the label and the reason
      beside it stay readable. */

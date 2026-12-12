@@ -28,11 +28,13 @@
     outline-offset: var(--surf-focus-ring-inset);
     transition: background-color var(--surf-duration-fast) var(--surf-ease-out);
   }
-  .surf-tree-item:hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-tree-item:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-tree-item[aria-selected='true'] {
     background-color: var(--surf-selected);
@@ -58,11 +60,13 @@
     background: transparent;
     color: inherit;
   }
-  .surf-tree-toggle:hover:not(:disabled) {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-tree-toggle:hover:not(:disabled) {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-tree-toggle:active:not(:disabled) {
     background-image: linear-gradient(

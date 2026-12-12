@@ -105,11 +105,11 @@ function hit(target: Locator) {
 }
 
 // Every control on every page, measured the same way. A part inside a field
-// group is pressed through its group, a choice inside a label through the
-// label, and a compact scope keeps its controls at their size, floored at
-// --surf-control-target-size-min (24px). Text links inside running text are
-// exempt, as WCAG's inline exception allows; a control with text needs the
-// height, an icon-only one both sides.
+// group is pressed through its group, and a choice inside a label through the
+// label. A compact scope takes the full target too: density sets how close things
+// sit, not how big a press is. Text links inside running text are exempt, as
+// WCAG's inline exception allows; a control with text needs the height, an
+// icon-only one both sides.
 const pages = [
   ...components
     .filter((item) => item.stage !== 'planned')
@@ -166,12 +166,8 @@ for (const route of pages)
             d++
           return 2 * d + 1
         }
-        // A 44px target holds 43 points across its center, a 24px one 23.
-        const need = control.closest(
-          '[data-ui-density="compact"], [data-density="compact"]',
-        )
-          ? 23
-          : 43
+        // A 44px target holds 43 points across its center.
+        const need = 43
         const height = extent((d) => [0, d]),
           width = extent((d) => [d, 0])
         const iconOnly = !(control.textContent ?? '').trim()

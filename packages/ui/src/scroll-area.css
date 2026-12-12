@@ -195,7 +195,6 @@
     transition: opacity var(--surf-duration-fast) var(--surf-ease-out);
   }
   .surf-scrollbar[data-scrolling],
-  .surf-scrollbar:hover,
   .surf-scroll-root[data-scroll-near-x]
     > .surf-scrollbar[data-orientation='horizontal'],
   .surf-scroll-root[data-scroll-near-y]
@@ -207,6 +206,11 @@
   .surf-scroll-root:has(> .surf-scroll-viewport:focus-visible)
     > .surf-scrollbar {
     opacity: 1;
+  }
+  @media (hover: hover) {
+    .surf-scrollbar:hover {
+      opacity: 1;
+    }
   }
   /* The thumb plus the bar's padding on both sides. */
   .surf-scrollbar[data-orientation='horizontal'] {
@@ -232,8 +236,10 @@
     background: var(--surf-ink-muted);
     opacity: 0.45;
   }
-  .surf-scrollbar:hover .surf-scroll-thumb {
-    opacity: 0.8;
+  @media (hover: hover) {
+    .surf-scrollbar:hover .surf-scroll-thumb {
+      opacity: 0.8;
+    }
   }
   /* On touch-only screens a scrollbar is a position indicator, as native mobile
    * scrollbars are: content scrolls by swiping, so the bar overlaying its edge

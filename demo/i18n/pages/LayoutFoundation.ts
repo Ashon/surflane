@@ -114,7 +114,7 @@ const en = {
     ],
     [
       'Targets keep their floor',
-      'Compact rows and controls keep at least 24px, the WCAG 2.2 AA minimum. On touch screens, default controls grow to 44px; compact ones keep their size.',
+      'Compact rows and controls keep at least 24px, the WCAG 2.2 AA minimum, under a mouse. On touch screens every control grows to 44px, compact ones too: density sets how close things sit, not how big a press is.',
     ],
     [
       'A set value wins',
@@ -160,7 +160,7 @@ const en = {
     [
       '--surf-ui-density-row',
       '32px',
-      'A collection row: Menu, Select and Combobox options, sidebar and vertical navigation links, Tree items, DescriptionList rows, Accordion triggers',
+      'A collection row: Menu, Select and Combobox options, sidebar and vertical navigation links, DescriptionList rows, Accordion triggers',
     ],
   ],
   densityFormsLabel: 'Compact forms by part',
@@ -176,14 +176,29 @@ const en = {
       'LineChart, AreaChart, BarChart',
       "Caption, keyboard help, readout and x-axis name left to assistive technology, unless density='default'. On touch screens its legend keys and table disclosure keep the 44px target.",
     ],
-    ['Table sort controls', "The row's line and padding, 28px"],
+    [
+      'Tree rows',
+      "A compact table row's height and pitch, 30px rows 32px apart",
+    ],
+    [
+      'PageHeader title',
+      'The page role, 24px, where the default is the title role',
+    ],
+    [
+      'Stat values and metric text',
+      "The section role, 20px; Stat size='small' keeps its 16px",
+    ],
+    [
+      'Table sort controls',
+      "The row's line and padding, 28px, as a sortable header is a body row's height at either density",
+    ],
     ['AppShell rail', '32px links, square on a 56px rail'],
-    ['Controls on touch screens', 'Their own size, at least 24px'],
+    ['Controls on touch screens', 'The 44px target, as at the default density'],
   ],
   densityUse:
     "Keep forms, documents and phone-first screens at the default density. Set compact on a whole region, not on single parts, so neighboring blocks match; a table people read closely opts back with density='default'.",
   densityFloor:
-    'Compact never takes a target under 24px, the WCAG 2.2 AA minimum. On touch screens its controls keep their size instead of growing to 44px.',
+    'Compact never takes a target under 24px, the WCAG 2.2 AA minimum. On touch screens its controls grow to 44px as default ones do; to keep them at their size on touch too, set --surf-control-target-size to var(--surf-control-target-size-min) on the region.',
   directionIntro:
     "Components mirror for right-to-left languages when two things are set: dir='rtl' on the page or region turns the layout, and DirectionProvider direction='rtl' around it turns arrow keys and the popups that render outside the region. Every side in the stylesheets is logical, so padding, alignment and docked parts follow the reading direction.",
   directionTableLabel: 'Right-to-left behavior by part',
@@ -327,7 +342,7 @@ export const text: Record<Locale, typeof en> = {
       ],
       [
         '대상은 하한을 지킵니다',
-        'compact의 줄과 컨트롤은 WCAG 2.2 AA 최소치인 24px 이상을 지킵니다. 터치 화면에서 기본 컨트롤은 44px로 커지고, compact 컨트롤은 제 크기를 지킵니다.',
+        'compact의 줄과 컨트롤은 마우스에서 WCAG 2.2 AA 최소치인 24px 이상을 지킵니다. 터치 화면에서는 compact 컨트롤도 모두 44px로 커집니다. 밀도는 얼마나 가까이 놓는지를 정하지, 누르는 크기를 정하지 않습니다.',
       ],
       [
         '정해 둔 값이 이깁니다',
@@ -373,7 +388,7 @@ export const text: Record<Locale, typeof en> = {
       [
         '--surf-ui-density-row',
         '32px',
-        '컬렉션 줄: Menu, Select, Combobox 선택지, 사이드바와 세로 내비게이션 링크, Tree 항목, DescriptionList 줄, Accordion 트리거',
+        '컬렉션 줄: Menu, Select, Combobox 선택지, 사이드바와 세로 내비게이션 링크, DescriptionList 줄, Accordion 트리거',
       ],
     ],
     densityFormsLabel: '부품별 촘촘한 형태',
@@ -386,14 +401,23 @@ export const text: Record<Locale, typeof en> = {
         'LineChart, AreaChart, BarChart',
         "캡션, 키보드 도움말, 값 읽기, x축 이름은 보조 기술에 맡김. density='default'면 그대로. 터치 화면에서 범례 키와 표 펼침 단추는 44px 대상을 지킴",
       ],
-      ['Table 정렬 컨트롤', '줄의 한 줄 높이와 패딩, 28px'],
+      ['Tree 줄', 'compact 표 줄의 높이와 간격. 30px 줄이 32px마다'],
+      ['PageHeader 제목', '페이지 역할 24px. 기본은 타이틀 역할'],
+      [
+        'Stat 값과 지표 텍스트',
+        "섹션 역할 20px. Stat size='small'은 16px 그대로",
+      ],
+      [
+        'Table 정렬 컨트롤',
+        '줄의 한 줄 높이와 패딩, 28px. 정렬 헤더는 어느 밀도에서나 본문 줄 높이',
+      ],
       ['AppShell 레일', '32px 링크, 56px 레일 위의 정사각형'],
-      ['터치 화면의 컨트롤', '제 크기, 최소 24px'],
+      ['터치 화면의 컨트롤', '기본 밀도처럼 44px 대상'],
     ],
     densityUse:
       "폼, 문서, 휴대폰 중심 화면은 기본 밀도로 두세요. compact는 부품 하나가 아니라 영역 전체에 정해서 이웃한 블록이 서로 맞게 하세요. 자세히 읽는 표는 density='default'로 되돌립니다.",
     densityFloor:
-      'compact는 대상을 WCAG 2.2 AA 최소치인 24px 밑으로 줄이지 않습니다. 터치 화면에서 컨트롤은 44px로 커지는 대신 제 크기를 지킵니다.',
+      'compact는 대상을 WCAG 2.2 AA 최소치인 24px 밑으로 줄이지 않습니다. 터치 화면에서는 기본 컨트롤처럼 44px로 커집니다. 터치에서도 제 크기를 지키려면 그 영역에 --surf-control-target-size를 var(--surf-control-target-size-min)으로 주세요.',
     directionIntro:
       "두 가지를 정하면 컴포넌트가 오른쪽에서 왼쪽으로 쓰는 언어에 맞게 뒤집힙니다. 페이지나 영역의 dir='rtl'은 레이아웃을, 그것을 감싼 DirectionProvider direction='rtl'은 화살표 키와 영역 밖에 그려지는 팝업을 뒤집습니다. 스타일시트의 모든 방향은 논리 속성이라서 패딩, 정렬, 붙어 있는 부품이 읽기 방향을 따릅니다.",
     directionTableLabel: '부품별 오른쪽에서 왼쪽 동작',

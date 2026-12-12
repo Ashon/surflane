@@ -277,7 +277,7 @@ test('long content scrolls with the wheel and thumb, then hands the wheel to the
   // Embedded in a document, both regions chain to the page at their edges instead of trapping the wheel.
   await expect(content).toHaveCSS('overscroll-behavior-y', 'auto')
   await expect(
-    page.getByRole('region', { name: 'Workspace destinations', exact: true }),
+    page.locator('.app-shell-menu-scroll .surf-scroll-viewport'),
   ).toHaveCSS('overscroll-behavior-y', 'auto')
   await content.evaluate((el) => (el.scrollTop = el.scrollHeight))
   await content.hover()
@@ -301,10 +301,8 @@ test('the workspace surface grows through the scroll boundary and closes only at
         name: 'Long workspace content',
         exact: true,
       })
-      const viewport = page.getByRole('region', {
-        name: 'Workspace content',
-        exact: true,
-      })
+      // A region only while it overflows, so it is found by its class.
+      const viewport = page.locator('.app-shell-content-viewport')
       const surface = page.locator('.app-shell-preview .surf-app-shell-page')
       // A desktop page insets 12px on each side; on a phone it meets the edges.
       const inset = width > 760 ? 12 : 0
@@ -905,7 +903,7 @@ test("a page's tab bar sits at its top on the brand row's line and starts where 
   ).toEqual([])
 })
 
-test('compact density makes the sidebar rows and toggle 32px, and touch never makes them smaller', async ({
+test('compact density makes the sidebar rows and toggle 32px, and a finger still gets 44px', async ({
   browser,
 }) => {
   const React = await import('react')
@@ -974,10 +972,11 @@ test('compact density makes the sidebar rows and toggle 32px, and touch never ma
     await context.close()
     return sizes
   }
-  // Link rows, a row rendered as a button and the toggle are 32px, on touch too:
-  // compact keeps a control at its size, never under the row.
+  // Link rows, a row rendered as a button and the toggle are 32px with a mouse.
+  // Density sets how close things sit, not how big a press is: on touch they
+  // take the 44px target, as at the default density.
   expect(await rows(false)).toEqual([32, 32, 32])
-  expect(await rows(true)).toEqual([32, 32, 32])
+  expect(await rows(true)).toEqual([44, 44, 44])
 })
 
 test('a link on the rail is a square with the sidebar padding beside it, the page padding in compact density', async ({
@@ -1073,15 +1072,22 @@ test('a link on the rail is a square with the sidebar padding beside it, the pag
     centers: [38, 38],
     page: 24,
   })
-  // Compact: 32px squares, and the sidebar keeps the page's 12px beside them.
-  for (const touch of [false, true])
-    expect(await measure(true, touch)).toEqual({
-      rail: 56,
-      link: [32, 32],
-      beside: [12, 12],
-      centers: [28, 28],
-      page: 12,
-    })
+  // Compact: 32px squares, and the sidebar keeps the page's 12px beside them. On
+  // touch the squares take the 44px target and the column grows with them.
+  expect(await measure(true, false)).toEqual({
+    rail: 56,
+    link: [32, 32],
+    beside: [12, 12],
+    centers: [28, 28],
+    page: 12,
+  })
+  expect(await measure(true, true)).toEqual({
+    rail: 68,
+    link: [44, 44],
+    beside: [12, 12],
+    centers: [34, 34],
+    page: 12,
+  })
 })
 
 test("a square Avatar takes the mark size as a link's icon, as the brand's mark does", async ({

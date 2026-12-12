@@ -160,8 +160,10 @@
     background: var(--surf-scrollbar-thumb);
     border-radius: var(--surf-scrollbar-radius);
   }
-  .surf-dialog-body::-webkit-scrollbar-thumb:hover {
-    background: var(--surf-scrollbar-thumb-hover);
+  @media (hover: hover) {
+    .surf-dialog-body::-webkit-scrollbar-thumb:hover {
+      background: var(--surf-scrollbar-thumb-hover);
+    }
   }
   .surf-dialog-footer {
     display: flex;

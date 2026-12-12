@@ -13,7 +13,9 @@
     inline-size: 100%;
     block-size: var(--surf-sparkline-height);
     overflow: visible;
-    color: var(--surf-ink-body);
+    /* A trend with no direction to tell is the data accent, as a lone chart series
+       is; a rise, a fall or a flat run takes its trend color. */
+    color: var(--surf-chart-accent);
     fill: none;
   }
   .surf-sparkline[data-size='small'] {

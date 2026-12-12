@@ -7,7 +7,7 @@ import {
 } from './chart-common'
 export const doc: ComponentDoc = {
   usage:
-    'Fill amounts along time as areas, such as disk used or tokens by project, and stack them so the top of the stack is their total. The fill is an amount, so an area always rises from zero on a linear axis. Always provide a title, a factual summary, and axis names with units. Series default to brand and neutral fills, told apart by fill patterns, dashes and markers; pass palette="categorical" when color must separate categories, such as projects, or palette="extended" for a chart with more series than twelve; dashes={false} draws the tops solid. stacked adds the series into their total, which the readout names; a comparison or a plan, such as a target, draws as its line alone and stays out of the total. With xScale="time", rows sit by data[].time and an area breaks where sampling stops, or past breakAfter; curve="step" holds values sampled on change, such as disk used. references draw thresholds and target bands, and mark events and periods on the x axis. In a dashboard card, density="compact" keeps the plot, legend and floating values; minimal leaves the marks alone. Pass data as an immutable array that the caller owns.',
+    'Fill amounts along time as areas, such as disk used or tokens by project, and stack them so the top of the stack is their total. The fill is an amount, so an area always rises from zero on a linear axis. Always provide a title, a factual summary, and axis names with units. Series take the categorical hues, in an order that stays apart with color-vision deficiencies too, as plain fills with markers on their tops; a chart\'s only series draws in the data accent. texture adds fill patterns for a chart that must read without color, as forced colors and print do on their own; palette="neutral" draws in ink told apart by patterns, dashes and markers; palette="extended" adds a second dozen hues for more than twelve series. stacked adds the series into their total, which the readout names; a comparison or a plan, such as a target, draws as its line alone and stays out of the total. With xScale="time", rows sit by data[].time and an area breaks where sampling stops, or past breakAfter; curve="step" holds values sampled on change, such as disk used. references draw thresholds and target bands, and mark events and periods on the x axis. In a dashboard card, density="compact" keeps the plot, legend and floating values; minimal leaves the marks alone. Pass data as an immutable array that the caller owns.',
   avoid: [
     'Don\'t fill values far from zero, such as a price, or values orders of magnitude apart: the fill would claim an amount that isn\'t there. Use LineChart, with includeZero={false} or yScale="log".',
     "Don't stack series that don't add up, such as a temperature per node. Stack only parts of a total, and draw the rest with LineChart.",
@@ -55,8 +55,13 @@ const data: ChartDatum[] = [
     ],
     [
       'dashes',
-      "false draws every area's top solid and leaves the markers to tell the series apart; a plan keeps its dash, which is what makes it a plan",
-      'true',
+      'cycles a dash along each top, so series differ without color, for palette="neutral"; elsewhere a dash means a plan, a comparison or a threshold. A plan keeps its dash either way, which is what makes it a plan',
+      'true with neutral, else false',
+    ],
+    [
+      'texture',
+      'fills each series with its own pattern over its color, hatched or dotted, for a chart that must read without color; forced colors and print take the patterns on their own',
+      'false',
     ],
   ]),
 }

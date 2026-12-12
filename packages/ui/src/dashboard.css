@@ -111,11 +111,13 @@
     text-align: start;
     cursor: pointer;
   }
-  .surf-dashboard-panel-toggle:hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-dashboard-panel-toggle:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-dashboard-panel-toggle:active {
     background-image: linear-gradient(

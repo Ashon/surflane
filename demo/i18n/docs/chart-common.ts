@@ -51,7 +51,7 @@ export const chartPropsKo = (marks: Marks): Record<string, string> => ({
   references:
     '읽기 전용 ({y, label, tone?} | {from, to, label, tone?} | {x, label, tone?} | {xFrom, xTo, label, tone?})[]: 값 축이 닿는 임계선과 띠, 데이터 id나 시각에 놓는 사건 선과 기간. neutral, caution, danger로 칠합니다. 범례가 값이나 자리와 함께 이름을 적고, 행을 살피면 그 행의 사건과 기간을 말합니다',
   density:
-    'default | compact: compact는 플롯, 범례, 떠 있는 값만 보이고 캡션, 도움말, 값 영역은 보조 기술에만 남깁니다',
+    'default | compact: default에서 키보드 도움말은 키보드 포커스가 차트 안에 있는 동안 보이고, 값 영역은 자리를 지키되 줄을 살펴보는 동안에만 보입니다. compact는 플롯, 범례, 떠 있는 값만 보이고 캡션, 도움말, 값 영역은 보조 기술에만 남깁니다',
   minimal:
     '카드 위 추세처럼 표시만 남깁니다. 축, 격자, 범례, 축 이름은 화면에서 빠지고, 값 영역, 키보드, 기준선, 데이터 표는 남으며, 축 이름은 보조 기술에 남고, 데이터 표 펼침은 키보드 포커스가 닿을 때만 보입니다',
   extremes:
@@ -60,8 +60,8 @@ export const chartPropsKo = (marks: Marks): Record<string, string> => ({
     'top | bottom / 범례에 보일 항목 수. 시리즈, 기준선·이벤트, 차이의 두 쪽 순서이며 나머지는 "+N" 팝오버로 접습니다. auto는 한 줄에 들어가는 만큼 보입니다',
   palette:
     marks === 'bar'
-      ? 'neutral | categorical | extended: 잉크에 채움 패턴으로 구분하거나, 범주에는 열두 색상, 시리즈가 열둘을 넘으면 같은 열두 색조를 한 단계 다른 스물넷을 씁니다. 두 번째 열둘은 채움 패턴도 한 단계 어긋나게 시작하므로, 12개씩 떨어진 시리즈가 색과 패턴을 동시에 공유하지는 않습니다'
-      : 'neutral | categorical | extended: 잉크에 대시와 마커로 구분하거나, 범주에는 열두 색상, 시리즈가 열둘을 넘으면 같은 열두 색조를 한 단계 다른 스물넷을 씁니다. 두 번째 열둘은 대시와 마커도 한 단계 어긋나게 시작하므로, 12개씩 떨어진 시리즈가 색과 대시와 모양을 동시에 공유하지는 않습니다',
+      ? 'categorical | neutral | extended: categorical은 시리즈마다 색조를 주며, 그 순서는 적색맹과 녹색맹에서도 이웃끼리 구분됩니다. 차트의 시리즈가 하나면 데이터 강조색 --surf-chart-accent로 그립니다. neutral은 잉크로 그리고 채움 패턴으로 구분해 인쇄를 앞세운 스타일에 맞고, extended는 같은 열두 색조를 한 단계 다른 열둘을 더합니다. 시리즈가 여덟을 넘으면 나머지를 기타로 합치거나 차트를 나누세요'
+      : 'categorical | neutral | extended: categorical은 시리즈마다 색조와 마커를 주며, 그 순서는 적색맹과 녹색맹에서도 이웃끼리 구분됩니다. 차트의 시리즈가 하나면 데이터 강조색 --surf-chart-accent로 그립니다. neutral은 잉크로 그리고 대시와 마커로 구분해 인쇄를 앞세운 스타일에 맞고, extended는 같은 열두 색조를 한 단계 다른 열둘을 더합니다. 시리즈가 여덟을 넘으면 나머지를 기타로 합치거나 차트를 나누세요',
   ...(marks === 'bar'
     ? {
         '--surf-chart-line-width / --surf-chart-line-quiet-ratio':
@@ -76,10 +76,16 @@ export const chartPropsKo = (marks: Marks): Record<string, string> => ({
   'locale / formatValue':
     'Intl 숫자·날짜 locale. 숫자 도우미처럼 받습니다. 서버가 차트를 그리면 넘겨서 브라우저와 글자가 같게 하세요 / 선택적 유한 값 포맷터(단위 추가)',
   'hiddenSeries / defaultHiddenSeries / onHiddenSeriesChange':
-    '제어 또는 비제어 숨김 키; 콜백이 다음 키를 요청',
+    '제어 또는 비제어 숨김 키; 콜백이 다음 키를 요청. 범례 항목을 Alt(Option)와 함께 누르면 그 시리즈만 보이고, 한 번 더 누르면 모두 보입니다',
+  emphasis:
+    '나머지와 견줘 읽을 시리즈 키. 여러 서비스 가운데 튀는 하나 같은 것입니다. 이 시리즈는 제 색을 지키고 위에 그려지며, 다른 시리즈는 그 아래에서 조용한 맥락 회색 --surf-chart-context로 바뀝니다. 범례 항목을 가리키거나 포커스하는 동안에도 그 시리즈에 같은 일이 일어납니다',
+  readoutOrder:
+    'series | value: 행을 살필 때 시리즈를 나열하는 순서. 범례 순서이거나 큰 값부터입니다',
+  yDomain:
+    '[min, max]: 값 축이 적어도 덮을 범위. 작은 차트 여럿을 나란히 둘 때 모두 [0, 100]을 주면 같은 척도를 씁니다. 범위를 넘는 값이나 기준선은 여전히 축을 넓힙니다',
   labels:
     '차트가 보여 주거나 알리는 텍스트: missing, empty, noSeries, showAll, keyboardHelp, values, viewTable, table, tableCaption, inspectHint, noRows, legend(title), series(label), moreSeries(count), moreEntries(count), total, high, low',
-  ChartSeriesMark: `{type, index, palette, color, comparison, plan, dashes}: 범례가 그리는 시리즈 견본. 직접 만든 범례에 쓰며, type='${marks}'에 견본이 가리키는 시리즈의 플래그를 그대로 넘깁니다`,
+  ChartSeriesMark: `{type, index, palette, accent, color, comparison, plan, dashes, texture}: 범례가 그리는 시리즈 견본. 직접 만든 범례에 쓰며, type='${marks}'와 차트의 palette, dashes, texture, 시리즈가 하나인 차트라면 accent, 그리고 견본이 가리키는 시리즈의 플래그를 그대로 넘깁니다`,
   'ref / className / figure props':
     '루트 HTMLElement ref와 네이티브 figure 속성',
   Chart:

@@ -63,6 +63,22 @@
     font-weight: var(--surf-weight-medium);
     color: var(--surf-ink);
   }
+  /* On touch a row that holds a checkbox, radio or switch is a full press tall at
+     either density, so its control's 44px target doesn't reach into the next
+     row's. A cell's height is its least height. */
+  @media (pointer: coarse) {
+    .surf-table-row:has(:is(.surf-checkbox, .surf-radio, .surf-switch))
+      > .surf-table-cell {
+      height: var(--surf-control-target-size);
+    }
+  }
+  /* A badge in a cell hangs into the row's padding, so a status column doesn't
+     make its rows taller than the rest: a row stays 38px by default. */
+  :where(.surf-table-cell) .surf-badge {
+    margin-block: calc(
+      -1 * var(--surf-ui-badge-padding-y, var(--surf-space-1))
+    );
+  }
   .surf-table-body > .surf-table-row > :first-child {
     border-start-start-radius: var(--surf-radius-md);
     border-end-start-radius: var(--surf-radius-md);
@@ -81,11 +97,13 @@
   }
   /* Hover is a layer over the row's own fill, a stripe or a selection. Keyboard focus
    * shows on the control that holds it, not as a hover. */
-  .surf-table-body > .surf-table-row:hover > * {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-table-body > .surf-table-row:hover > * {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   /* A selected row takes the selected tone and an edge in the focus color, so it
    * reads as held. Each cell draws its share of the edge; inset shadows follow a
@@ -393,8 +411,10 @@
     vertical-align: bottom;
   }
   /* Loading, empty, error and permission messages span every column. */
-  .surf-table-body > .surf-table-message-row:hover > * {
-    background-image: none;
+  @media (hover: hover) {
+    .surf-table-body > .surf-table-message-row:hover > * {
+      background-image: none;
+    }
   }
 }
 @layer surflane.sizes {
@@ -402,22 +422,29 @@
   .surf-table-header > .surf-button:where(:not([data-size^='icon'])) {
     padding-inline: var(--surf-space-3);
   }
-  /* A sort control is part of its header row, so in compact density it takes the
-     row's space, not a control's size: its line and the row padding, no less than
-     the 24px target. Out of compact the compact height is invalid and the control
-     keeps the Button's height. */
+  /* A sort control is part of its header row: at every density it takes the row's
+     own height, its line and the row padding, and hangs into that padding, so a
+     sortable header is as tall as a body row (38px by default) instead of a
+     button plus padding. A mouse target keeps the 24px floor; touch grows it. */
   .surf-table-header > .surf-table-sort {
-    --surf-table-sort-compact-height: max(
+    --surf-table-sort-padding: var(
+      --surf-ui-density-row-padding,
+      var(--surf-ui-table-padding-y, var(--surf-space-2))
+    );
+    --surf-table-sort-height: max(
       var(--surf-control-target-size-min),
-      calc(1lh + 2 * var(--surf-ui-density-row-padding))
+      calc(1lh + 2 * var(--surf-table-sort-padding))
     );
-    block-size: var(
-      --surf-table-sort-compact-height,
-      var(--surf-control-height)
-    );
-    min-block-size: var(
-      --surf-table-sort-compact-height,
-      var(--surf-control-height)
-    );
+    block-size: var(--surf-table-sort-height);
+    min-block-size: var(--surf-table-sort-height);
+    margin-block: calc(-1 * var(--surf-table-sort-padding));
+  }
+  @media (max-width: 760px), (pointer: coarse) {
+    .surf-table-header > .surf-table-sort {
+      --surf-table-sort-height: max(
+        var(--surf-control-target-size),
+        calc(1lh + 2 * var(--surf-table-sort-padding))
+      );
+    }
   }
 }

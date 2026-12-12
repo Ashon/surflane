@@ -5,9 +5,11 @@
 @layer surflane.components {
   /* Compact density sets items 4px apart and pads each 4px above and below and
      12px at its sides, like a compact table's rows. */
+  /* Rows repeat at a table's pitch: half the density's item space between them,
+     38 + 4px by default, so a list and a table side by side keep one rhythm. */
   .surf-list {
     display: grid;
-    gap: var(--surf-ui-density-item, var(--surf-space-2));
+    gap: calc(var(--surf-ui-density-item, var(--surf-space-2)) / 2);
     padding: 0;
     margin: 0;
     list-style: none;
@@ -24,14 +26,23 @@
   }
   /* Hover is a layer over the item's own fill, a selected one too. Keyboard focus
      shows on the control that holds it, not as a hover. */
-  .surf-list-item:hover {
-    background-image: linear-gradient(
-      var(--surf-interaction-hover-bg),
-      var(--surf-interaction-hover-bg)
-    );
+  @media (hover: hover) {
+    .surf-list-item:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   .surf-list-item[data-selected] {
     background-color: var(--surf-selected);
+  }
+  /* A badge in a row hangs into the row's padding, so a status doesn't make its
+     row taller than the rest. */
+  :where(.surf-list-item) .surf-badge {
+    margin-block: calc(
+      -1 * var(--surf-ui-badge-padding-y, var(--surf-space-1))
+    );
   }
   .surf-list-content {
     flex: 1;

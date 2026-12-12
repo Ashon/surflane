@@ -92,12 +92,19 @@
       calc((var(--surf-ui-row, var(--surf-control-height)) - 1lh) / 2 - 1px)
     );
   }
-  .surf-navigation-link:hover,
   .surf-navigation-link[data-highlighted] {
     background-image: linear-gradient(
       var(--surf-interaction-hover-bg),
       var(--surf-interaction-hover-bg)
     );
+  }
+  @media (hover: hover) {
+    .surf-navigation-link:hover {
+      background-image: linear-gradient(
+        var(--surf-interaction-hover-bg),
+        var(--surf-interaction-hover-bg)
+      );
+    }
   }
   /* A link that names a destination and says what is there: the title at the link's
      size in medium weight, the description under it in the compact role, quieter. */

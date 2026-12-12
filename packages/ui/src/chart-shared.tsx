@@ -18,19 +18,38 @@ export function axisStep(low: number, high: number) {
     step = roundStep(step * 1.01)
   return step
 }
-/** A series' color: the caller's, or the palette's for its place. */
+/** A series' color: the caller's, the data accent for a chart's only series, or
+ * the palette's for its place. */
 export function seriesColor(
   index: number,
   palette: 'neutral' | 'categorical' | 'extended',
   color?: string,
+  accent = false,
 ) {
   if (color) return color
+  if (accent) return 'var(--surf-chart-accent)'
   if (palette === 'neutral')
     return `var(--surf-chart-series-${(index % 3) + 1})`
   // Twenty-four hold; the second dozen are the same twelve hues a step deeper, so a
   // thirteenth series is the first color's own family, deeper.
   const hues = palette === 'extended' ? 24 : 12
   return `var(--surf-chart-category-${(index % hues) + 1})`
+}
+const textureQuery = '(forced-colors: active), print'
+const subscribeTexture = (onChange: () => void) => {
+  const query = window.matchMedia(textureQuery)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+/** Whether fills take their patterns: when asked for, and wherever color is gone,
+ * in forced colors and on paper, so bars and areas still tell series apart. */
+export function useTexture(own: boolean) {
+  const needed = React.useSyncExternalStore(
+    subscribeTexture,
+    () => window.matchMedia(textureQuery).matches,
+    () => false,
+  )
+  return own || needed
 }
 /** Which dash, marker and fill pattern a place draws with.
  *

@@ -213,8 +213,10 @@
     border-radius: var(--surf-scrollbar-radius);
     background: var(--surf-scrollbar-thumb);
   }
-  .surf-panel-body::-webkit-scrollbar-thumb:hover {
-    background: var(--surf-scrollbar-thumb-hover);
+  @media (hover: hover) {
+    .surf-panel-body::-webkit-scrollbar-thumb:hover {
+      background: var(--surf-scrollbar-thumb-hover);
+    }
   }
   .surf-panel-footer {
     flex: none;

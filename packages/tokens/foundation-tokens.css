@@ -202,9 +202,10 @@
     --surf-size-otp-small: 36px;
     --surf-size-otp-default: 44px;
     --surf-size-otp-large: 52px;
-    --surf-size-tree-row-small: 36px;
-    --surf-size-tree-row-default: 44px;
-    --surf-size-tree-row-large: 52px;
+    /* A tree row is a table row at its size, so the two line up side by side. */
+    --surf-size-tree-row-small: 34px;
+    --surf-size-tree-row-default: 38px;
+    --surf-size-tree-row-large: 46px;
     --surf-size-textarea-padding-small: 8px;
     --surf-size-textarea-padding-default: 12px;
     --surf-size-textarea-padding-large: 16px;
@@ -282,12 +283,18 @@
     --surf-ui-density-title-size: initial;
     --surf-ui-density-title-leading: initial;
     --surf-ui-density-title-tracking: initial;
+    --surf-ui-density-heading-size: initial;
+    --surf-ui-density-heading-leading: initial;
+    --surf-ui-density-heading-tracking: initial;
+    --surf-ui-density-metric-size: initial;
+    --surf-ui-density-metric-leading: initial;
+    --surf-ui-density-metric-tracking: initial;
   }
   /* Compact, for a region people scan more than they edit. A part reads a role with
    * its own default after it, var(--surf-ui-density-gap, …), so only a compact scope
    * changes it; a value the author sets still wins. The page's spacing takes the
-   * compact roles on a phone too, and a target keeps the 24px WCAG 2.2 AA floor
-   * instead of growing to 44px. */
+   * compact roles on a phone too. With a mouse a target keeps the 24px WCAG 2.2 AA
+   * floor; a finger still gets 44px (below). */
   [data-ui-density='compact'],
   [data-density='compact'] {
     --surf-ui-density-item: var(--surf-density-item-compact);
@@ -297,17 +304,37 @@
     --surf-ui-density-section: var(--surf-density-section-compact);
     --surf-ui-density-row-padding: var(--surf-density-row-padding-compact);
     --surf-ui-density-row: max(
-      var(--surf-control-target-size-min),
+      var(--surf-control-target-size),
       var(--surf-density-row-compact)
     );
     /* A title repeated side by side, a card's or a panel's, is a label. */
     --surf-ui-density-title-size: var(--surf-type-label-size);
     --surf-ui-density-title-leading: var(--surf-type-label-leading);
     --surf-ui-density-title-tracking: var(--surf-type-label-tracking);
+    /* A page's title and a metric step down a role the same way: the title to the
+       page role (24px), a metric to the section role (20px), so a figure doesn't
+       outweigh the chart beside it. */
+    --surf-ui-density-heading-size: var(--surf-type-page-size);
+    --surf-ui-density-heading-leading: var(--surf-type-page-leading);
+    --surf-ui-density-heading-tracking: var(--surf-type-page-tracking);
+    --surf-ui-density-metric-size: var(--surf-type-section-size);
+    --surf-ui-density-metric-leading: var(--surf-type-section-leading);
+    --surf-ui-density-metric-tracking: var(--surf-type-section-tracking);
     --surf-layout-page-inset: var(--surf-density-padding-compact);
     --surf-layout-section-gap: var(--surf-density-section-compact);
     --surf-layout-gutter: var(--surf-density-gap-compact);
     --surf-control-target-size: var(--surf-control-target-size-min);
+  }
+  /* Density sets how close things sit, not how big a press is: on a coarse
+   * pointer, a finger, a compact control still takes the 44px target, as the
+   * on-call engineer opening a dense dashboard on a phone needs. To keep compact
+   * targets at 24px on touch too, set --surf-control-target-size to
+   * var(--surf-control-target-size-min) on the scope. */
+  @media (pointer: coarse) {
+    [data-ui-density='compact'],
+    [data-density='compact'] {
+      --surf-control-target-size: var(--surf-control-target-size-enhanced);
+    }
   }
   /* A density scope sets its own target, so a control inside takes it. A size
    * scheme refines this for its own height. */

@@ -21,6 +21,19 @@ import { ScrollArea } from './scroll-area.js'
 import { cx } from './parts.js'
 import { useLabels } from './label-context.js'
 
+/** Whether a media query matches, kept in step with it; false on the server. */
+function useMedia(query: string) {
+  return React.useSyncExternalStore(
+    (listener) => {
+      const list = matchMedia(query)
+      list.addEventListener('change', listener)
+      return () => list.removeEventListener('change', listener)
+    },
+    () => matchMedia(query).matches,
+    () => false,
+  )
+}
+
 export type TreeNode = {
   id: string
   label: string
@@ -47,8 +60,10 @@ export type TreeProps = {
   onSelectedIdsChange?: (ids: string[]) => void
   selectionMode?: 'single' | 'multiple'
   height?: number
-  /** A row's height in px: the size's tree row, 44px on touch, or the 32px row of
-   * compact density, on touch too. */
+  /** A row's height in px: a table row's at the size, 34, 38 or 46px, or 30px in
+   * compact density, and 44px on touch at either density. Rows sit half the
+   * density's item space apart, as a table's do, so a tree beside a table keeps
+   * its pitch: 42px by default, 32px compact. */
   rowHeight?: number
   size?: ComponentSize
   virtualized?: boolean
@@ -80,25 +95,20 @@ export function Tree({
   const density = useComponentDensity()
   const provided = useLabels<TreeLabels>('tree')
   const labels: Partial<TreeLabels> = { ...provided, ...ownLabels }
-  const touchFloor = React.useSyncExternalStore(
-    (listener) => {
-      const query = matchMedia('(max-width: 760px), (pointer: coarse)')
-      query.addEventListener('change', listener)
-      return () => query.removeEventListener('change', listener)
-    },
-    () => matchMedia('(max-width: 760px), (pointer: coarse)').matches,
-    () => false,
-  )
-  // The rows are measured here, so these follow the size tokens and
-  // --surf-density-row-compact: a compact row is 32px whatever the size.
+  const narrowOrTouch = useMedia('(max-width: 760px), (pointer: coarse)')
+  const touch = useMedia('(pointer: coarse)')
+  // The rows are measured here, so these follow --surf-size-tree-row-* and a
+  // compact table's row. Density sets how close rows sit, not how big a press
+  // is: a finger gets 44px in compact too.
+  const compact = density === 'compact'
   const rowHeight =
     explicitRowHeight ??
-    (density === 'compact'
-      ? 32
-      : Math.max(
-          touchFloor && scheme ? 44 : 0,
-          scheme === 'small' ? 36 : scheme === 'large' ? 52 : 44,
-        ))
+    Math.max(
+      (compact ? touch : narrowOrTouch && scheme) ? 44 : 0,
+      compact ? 30 : scheme === 'small' ? 34 : scheme === 'large' ? 46 : 38,
+    )
+  const rowSpace = compact ? 2 : 4
+  const pitch = rowHeight + rowSpace
   const rootId = React.useId()
   const model = React.useMemo(() => {
     const data = new Map<string, TreeNode>()
@@ -203,7 +213,7 @@ export function Tree({
   const virtualizer = useVirtualizer<HTMLDivElement, Element>({
     count: items.length,
     getScrollElement: () => viewport.current,
-    estimateSize: () => rowHeight,
+    estimateSize: () => pitch,
     getItemKey: (index) => items[index].getId(),
     overscan: 4,
     enabled: virtualized,
@@ -224,14 +234,13 @@ export function Tree({
     if (virtualized)
       virtualizer.scrollToIndex(item.getItemMeta().index, { align: 'auto' })
     else if (viewport.current) {
-      const top = item.getItemMeta().index * rowHeight
+      const top = item.getItemMeta().index * pitch
       if (top < viewport.current.scrollTop) viewport.current.scrollTop = top
       else if (
-        top + rowHeight >
+        top + pitch >
         viewport.current.scrollTop + viewport.current.clientHeight
       )
-        viewport.current.scrollTop =
-          top + rowHeight - viewport.current.clientHeight
+        viewport.current.scrollTop = top + pitch - viewport.current.clientHeight
     }
     const element = item.getElement()
     if (element) {
@@ -256,7 +265,7 @@ export function Tree({
   }, [focused, items, tree])
   React.useEffect(() => {
     virtualizer.measure()
-  }, [rowHeight, virtualizer])
+  }, [pitch, virtualizer])
   function select(item: ItemInstance<TreeNode>, range = false) {
     const id = item.getId()
     if (item.getItemData().disabled) return
@@ -382,7 +391,7 @@ export function Tree({
     ? virtualizer
         .getVirtualItems()
         .map((row) => ({ index: row.index, start: row.start }))
-    : items.map((_, index) => ({ index, start: index * rowHeight }))
+    : items.map((_, index) => ({ index, start: index * pitch }))
   return (
     <ScrollArea
       orientation='vertical'
@@ -422,7 +431,7 @@ export function Tree({
           style={{
             blockSize: virtualized
               ? virtualizer.getTotalSize()
-              : items.length * rowHeight,
+              : items.length * pitch,
           }}
         >
           {rows.map(({ index, start }) => {
@@ -448,7 +457,7 @@ export function Tree({
                 style={{
                   position: 'absolute',
                   insetInline: 0,
-                  top: start,
+                  top: start + rowSpace / 2,
                   blockSize: rowHeight,
                   paddingInlineStart: `calc(var(--surf-space-2) + ${Math.min(item.getItemMeta().level, 8)} * var(--surf-space-4))`,
                 }}
