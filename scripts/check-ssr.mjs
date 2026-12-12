@@ -101,6 +101,7 @@ const markers = {
     'surf-card',
     'surf-pagination',
     'surf-filter-bar',
+    'surf-split-pane-handle',
     'surf-tree-scroll',
     'surf-log-stream-viewport',
     'surf-log-stream-line',

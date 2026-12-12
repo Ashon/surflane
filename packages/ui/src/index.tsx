@@ -577,6 +577,7 @@ export {
 // Structure
 export { ScrollArea } from './scroll-area.js'
 export { Separator } from './separator.js'
+export { SplitPane, type SplitPaneProps } from './split-pane.js'
 
 // Feedback
 export {

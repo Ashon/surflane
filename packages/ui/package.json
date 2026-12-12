@@ -109,6 +109,7 @@
     "./scatter-chart.css": "./dist/css/scatter-chart.css",
     "./scroll-area.css": "./dist/css/scroll-area.css",
     "./separator.css": "./dist/css/separator.css",
+    "./split-pane.css": "./dist/css/split-pane.css",
     "./progress.css": "./dist/css/progress.css",
     "./meter.css": "./dist/css/meter.css",
     "./toast.css": "./dist/css/toast.css",
@@ -415,6 +416,10 @@
     "./separator": {
       "types": "./dist/separator.d.ts",
       "import": "./dist/separator.js"
+    },
+    "./split-pane": {
+      "types": "./dist/split-pane.d.ts",
+      "import": "./dist/split-pane.js"
     },
     "./progress": {
       "types": "./dist/progress.d.ts",

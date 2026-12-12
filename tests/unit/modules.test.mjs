@@ -42,6 +42,7 @@ const client = [
   'state-timeline',
   'heatmap',
   'log-stream',
+  'split-pane',
   'theme-switch',
 ]
 

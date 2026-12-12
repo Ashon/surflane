@@ -1,0 +1,154 @@
+/* Split pane. */
+@layer surflane.tokens, surflane.themes, surflane.base, surflane.components,
+  surflane.sizes;
+@import './base.css';
+
+@layer surflane.components {
+  /* The root is the container the stacking step measures; each pane is a region its
+     own components measure, so a table in a 360px pane lays out for 360px. */
+  .surf-split-pane {
+    container: surf-split / inline-size;
+    min-inline-size: 0;
+  }
+  .surf-split-pane[data-orientation='vertical'] {
+    block-size: 100%;
+  }
+  .surf-split-pane-track {
+    --surf-split-pane-shown: min(
+      clamp(
+        var(--surf-split-pane-min),
+        var(--surf-split-pane-size),
+        var(--surf-split-pane-max)
+      ),
+      max(var(--surf-split-pane-min), 100% - var(--surf-split-pane-rest))
+    );
+    display: grid;
+    block-size: 100%;
+  }
+  .surf-split-pane[data-collapsed] > .surf-split-pane-track {
+    --surf-split-pane-shown: 0px;
+  }
+  .surf-split-pane[data-orientation='horizontal'][data-sized='start']
+    > .surf-split-pane-track {
+    grid-template-areas: 'sized handle rest';
+    grid-template-columns: var(--surf-split-pane-shown) auto minmax(0, 1fr);
+  }
+  .surf-split-pane[data-orientation='horizontal'][data-sized='end']
+    > .surf-split-pane-track {
+    grid-template-areas: 'rest handle sized';
+    grid-template-columns: minmax(0, 1fr) auto var(--surf-split-pane-shown);
+  }
+  .surf-split-pane[data-orientation='vertical'][data-sized='start']
+    > .surf-split-pane-track {
+    grid-template-areas: 'sized' 'handle' 'rest';
+    grid-template-rows: var(--surf-split-pane-shown) auto minmax(0, 1fr);
+  }
+  .surf-split-pane[data-orientation='vertical'][data-sized='end']
+    > .surf-split-pane-track {
+    grid-template-areas: 'rest' 'handle' 'sized';
+    grid-template-rows: minmax(0, 1fr) auto var(--surf-split-pane-shown);
+  }
+  /* Each pane scrolls on its own when the split has a height, and is a region. */
+  .surf-split-pane-pane {
+    grid-area: rest;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    container: surf-region / inline-size;
+  }
+  .surf-split-pane-pane[data-sized] {
+    grid-area: sized;
+  }
+  .surf-split-pane[data-collapsed] .surf-split-pane-pane[data-sized] {
+    display: none;
+  }
+  /* The separator is the line between the panes; its grip reaches past the line so
+     a pointer finds it, and it takes the focus color while held or hovered. */
+  .surf-split-pane-handle {
+    grid-area: handle;
+    position: relative;
+    z-index: 1;
+    background: var(--surf-line);
+    touch-action: none;
+  }
+  .surf-split-pane[data-orientation='horizontal'] .surf-split-pane-handle {
+    inline-size: 1px;
+    cursor: col-resize;
+  }
+  .surf-split-pane[data-orientation='vertical'] .surf-split-pane-handle {
+    block-size: 1px;
+    cursor: row-resize;
+  }
+  .surf-split-pane-handle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .surf-split-pane[data-orientation='horizontal']
+    .surf-split-pane-handle::before {
+    inset-inline: calc(var(--surf-space-1) * -1.5);
+  }
+  .surf-split-pane[data-orientation='vertical']
+    .surf-split-pane-handle::before {
+    inset-block: calc(var(--surf-space-1) * -1.5);
+  }
+  .surf-split-pane-handle:focus-visible,
+  .surf-split-pane[data-dragging] .surf-split-pane-handle {
+    background: var(--surf-interaction-focus);
+    box-shadow: 0 0 0 1px var(--surf-interaction-focus);
+  }
+  @media (hover: hover) {
+    .surf-split-pane-handle:hover {
+      background: var(--surf-interaction-focus);
+      box-shadow: 0 0 0 1px var(--surf-interaction-focus);
+    }
+  }
+  .surf-split-pane-handle:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+    outline-offset: var(--surf-focus-ring-offset);
+  }
+  /* While dragging, text in the panes is not selected and the cursor holds. */
+  .surf-split-pane[data-dragging] {
+    user-select: none;
+  }
+  .surf-split-pane[data-dragging][data-orientation='horizontal'] {
+    cursor: col-resize;
+  }
+  .surf-split-pane[data-dragging][data-orientation='vertical'] {
+    cursor: row-resize;
+  }
+  /* In a narrow container side-by-side panes stack in reading order at their own
+     heights, scrolling together within any height the split was given, and the
+     separator leaves with any collapse. */
+  @container surf-split (width < 40rem) {
+    .surf-split-pane[data-orientation='horizontal'] > .surf-split-pane-track {
+      display: flex;
+      flex-direction: column;
+      gap: var(--surf-space-6);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .surf-split-pane[data-orientation='horizontal'] .surf-split-pane-handle {
+      display: none;
+    }
+    .surf-split-pane[data-orientation='horizontal'] .surf-split-pane-pane {
+      flex: none;
+      overflow: visible;
+    }
+    .surf-split-pane[data-orientation='horizontal'][data-collapsed]
+      .surf-split-pane-pane[data-sized] {
+      display: block;
+    }
+  }
+  @media (forced-colors: active) {
+    .surf-split-pane-handle {
+      background: CanvasText;
+    }
+    .surf-split-pane-handle:focus-visible,
+    .surf-split-pane[data-dragging] .surf-split-pane-handle {
+      background: Highlight;
+      box-shadow: 0 0 0 1px Highlight;
+    }
+  }
+}

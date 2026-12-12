@@ -66,6 +66,7 @@ import { doc as responsiveNavigation } from './docs/responsive-navigation.en'
 import { doc as scrollArea } from './docs/scroll-area.en'
 import { doc as select } from './docs/select.en'
 import { doc as separator } from './docs/separator.en'
+import { doc as splitPane } from './docs/split-pane.en'
 import { doc as sheet } from './docs/sheet.en'
 import { doc as skeleton } from './docs/skeleton.en'
 import { doc as slider } from './docs/slider.en'
@@ -171,6 +172,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   'scroll-area': scrollArea,
   select,
   separator,
+  'split-pane': splitPane,
   sheet,
   skeleton,
   slider,

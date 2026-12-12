@@ -75,6 +75,7 @@ export const exampleGroups = {
   datePicker: ['date-picker'],
   tree: ['tree'],
   logStream: ['log-stream'],
+  splitPane: ['split-pane'],
   commandSearch: ['command-search'],
   asyncJob: ['async-job'],
   errorRecovery: ['error-recovery'],

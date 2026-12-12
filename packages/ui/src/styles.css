@@ -87,6 +87,7 @@
 @import './typography.css';
 @import './markdown.css';
 @import './separator.css';
+@import './split-pane.css';
 @import './pagination.css';
 @import './bottom-navigation.css';
 @import './page-header.css';

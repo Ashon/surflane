@@ -58,6 +58,7 @@ import {
   ScrollArea,
   Select,
   Separator,
+  SplitPane,
   Sheet,
   SizeProvider,
   Skeleton,
@@ -926,6 +927,10 @@ export function Data() {
         selectionMode='multiple'
       />
       <Tree nodes={manifest} label='Manifest (static)' virtualized={false} />
+      <SplitPane label='Berths' defaultSize={240} collapsible>
+        <p>North pier, East quay, South dock</p>
+        <p>North pier: 3 ships waiting</p>
+      </SplitPane>
       <LogStream
         label='Berth log'
         timeZone='UTC'

@@ -149,6 +149,8 @@ export const catalogKo: {
       '항목마다 두 측정값을 점으로 놓고, 기준선으로 사분면을 나눕니다.',
     '/components/scroll-area': '레이아웃 안에 가로·세로 스크롤을 추가합니다.',
     '/components/separator': '전체 너비 또는 안쪽 경계를 그립니다.',
+    '/components/split-pane':
+      '두 칸을 나란히 두고, 그 사이의 선으로 크기를 조절합니다.',
     '/components/progress': '작업 완료 정도나 실행 중임을 보여 줍니다.',
     '/components/meter': '알려진 범위 안의 측정값을 보여 줍니다.',
     '/components/toast': '흐름을 막지 않고 작업 결과를 알립니다.',

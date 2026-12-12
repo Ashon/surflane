@@ -19,6 +19,7 @@ const views: Record<ExampleGroup, ComponentType<ExampleProps>> = {
   datePicker: lazy(() => import('./DatePickerExample'), 'DatePickerExample'),
   tree: lazy(() => import('./TreeExample'), 'TreeExample'),
   logStream: lazy(() => import('./LogStreamExample'), 'LogStreamExample'),
+  splitPane: lazy(() => import('./SplitPaneExample'), 'SplitPaneExample'),
   commandSearch: lazy(
     () => import('./CommandSearchExample'),
     'CommandSearchExample',

@@ -462,6 +462,13 @@ const definitions: [string, string, string, string, 0 | 1 | 2 | 3][] = [
     1,
   ],
   [
+    'split-pane',
+    'Split pane',
+    'Structure',
+    'Puts two panes side by side, with a line between them that resizes them.',
+    2,
+  ],
+  [
     'progress',
     'Progress',
     'Feedback',
@@ -549,6 +556,7 @@ const nonBase = new Set([
   'heatmap',
   'tree',
   'log-stream',
+  'split-pane',
   'line-chart',
   'area-chart',
   'bar-chart',
