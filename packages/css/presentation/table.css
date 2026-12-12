@@ -233,6 +233,17 @@
   .surf-scroll-root.surf-table-bleed:has(.surf-table[data-density='default']) {
     --surf-table-bleed: var(--surf-ui-table-padding-x, var(--surf-space-4));
   }
+  /* Focus never lands under the sticky parts (WCAG 2.4.11): the Container measures
+     how much of it the sticky header and first column cover, and scrolls a focused
+     control clear of them, its ring included. */
+  .surf-table-container > .surf-scroll-viewport {
+    scroll-padding-block-start: calc(
+      var(--surf-table-sticky-block, 0px) + var(--surf-space-1)
+    );
+    scroll-padding-inline-start: calc(
+      var(--surf-table-sticky-inline, 0px) + var(--surf-space-1)
+    );
+  }
   /* A sticky header needs a Container with a bounded block size that scrolls
    * vertically. --surf-table-surface matches the surface behind the table; --table-surface
    * is its earlier, deprecated name. */

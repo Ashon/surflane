@@ -2,7 +2,7 @@
 import * as React from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import { cx, skin } from './parts.js'
-import { Button, LinkButton, type ButtonProps } from './button.js'
+import { ButtonBase, LinkButton, type ButtonBaseProps } from './button.js'
 import { Icon } from './icon.js'
 import { Tooltip } from './tooltip.js'
 import { commandKey } from './platform.js'
@@ -101,8 +101,14 @@ const Root = function AppShellRoot({
   }, [])
   React.useEffect(() => {
     if (!shortcut) return
+    // Not while an input method composes (Korean, Japanese), on a held key's
+    // repeats, or when something nearer, such as an editor, took the key.
     const toggle = (event: KeyboardEvent) => {
       if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.repeat ||
         event.key.toLowerCase() !== 'b' ||
         event.altKey ||
         event.shiftKey ||
@@ -144,7 +150,7 @@ export type AppShellSidebarToggleLabels = {
    * platform's: ⌘B on Apple platforms, Ctrl+B elsewhere. */
   shortcut: string
 }
-export type AppShellSidebarToggleProps = Omit<ButtonProps, 'children'> & {
+export type AppShellSidebarToggleProps = Omit<ButtonBaseProps, 'children'> & {
   labels?: Partial<AppShellSidebarToggleLabels>
   children?: React.ReactNode
 }
@@ -168,7 +174,7 @@ const SidebarToggle = function AppShellSidebarToggle({
       label={label}
       shortcut={shell.shortcut ? (labels?.shortcut ?? ['mod', 'b']) : undefined}
     >
-      <Button
+      <ButtonBase
         variant='ghost'
         size='icon'
         {...props}
@@ -183,7 +189,7 @@ const SidebarToggle = function AppShellSidebarToggle({
         }}
       >
         {children ?? <Icon name='sidebar' />}
-      </Button>
+      </ButtonBase>
     </Tooltip>
   )
 }

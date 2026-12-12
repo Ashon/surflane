@@ -128,7 +128,6 @@ function ToastDemo({ layout }: { layout: 'stack' | 'list' }) {
     previewToast.info(t.previewItemArchived, {
       id: 'archive-preview',
       description: t.undoRestores,
-      timeout: 0,
       action: {
         label: t.undo,
         onClick: () => {

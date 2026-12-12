@@ -19,6 +19,7 @@
     padding: var(--surf-ui-density-padding, var(--surf-space-4));
     max-height: var(--available-height);
     overflow: auto;
+    overscroll-behavior: contain;
   }
   .surf-popover[data-size='small'] {
     --surf-popover-width: var(--surf-size-popover-small);

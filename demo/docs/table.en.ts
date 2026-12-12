@@ -11,7 +11,7 @@ export const doc: ComponentDoc = {
   anatomy:
     'Container(ScrollArea) → Root(table, density, layout, stickyHeader) → Caption + Columns(Column)? + Head(Row/HeaderCell or SortHeader) + Body(Row/Cell, Truncate, or Message)',
   keyboard:
-    "Tab moves through sort buttons, row selection checkboxes, and actions. Rows aren't focus targets. On small screens, the labeled region takes focus and scrolls horizontally. SortHeader sets aria-sort on the sorted column only, and its button keeps the column's visible name.",
+    "Tab moves through sort buttons, row selection checkboxes, and actions. Rows aren't focus targets. On small screens, the labeled region takes focus and scrolls horizontally. SortHeader sets aria-sort on the sorted column only, and its button keeps the column's visible name. Screen readers don't reliably speak a change of aria-sort, so announce the new order, such as \"Sorted by Name, ascending\", in a role=status region the screen already renders, as the Data table pattern does.",
   tokens: [
     '--surf-space-1',
     '--surf-space-3',

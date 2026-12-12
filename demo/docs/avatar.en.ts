@@ -4,7 +4,7 @@ export const doc: ComponentDoc = {
     "Show a user image, with initials or an SVG as the fallback when the image is missing or fails. Set the alt text or Root name so a nearby name isn't announced twice. Status is a decorative badge, separate from the image. Expose the actual status through Root's aria-description or adjacent text.",
     'For things without a picture, such as projects, sessions or hosts, set category={categoryFor(name)}: the same name always gets the same of twelve category hues, as a tint behind initials in ink.',
     "Round is someone: a person, or an agent at work. Square is somewhere: shape='square' marks a product, a workspace or a project you go into, as its own image or its initial, such as AppShell.Brand's mark or a project's Link icon in the sidebar.",
-    "Status.tone colors the marker as StatusBadge's tones do, and live pulses it while work runs, such as a session working now. Reduced motion keeps it still. Say the state in text too, such as a StatusBadge beside the name. Where there is no avatar, such as beside a group's count, StatusDot is the same dot on its own.",
+    "Status.tone colors the marker as StatusBadge's tones do, and live pulses it three times as work starts, such as a session beginning a run, then holds it still. Reduced motion keeps it still. Say the state in text too, such as a StatusBadge beside the name. Where there is no avatar, such as beside a group's count, StatusDot is the same dot on its own.",
   ],
   avoid: [
     "Don't make the Avatar span itself an account menu. Wrap it in a named button or Popover.Trigger instead.",
@@ -67,6 +67,10 @@ export const doc: ComponentDoc = {
       'neutral | info | success | danger | caution | progress',
       'success',
     ],
-    ['Status.live', 'pulses the marker while work runs', 'false'],
+    [
+      'Status.live',
+      'pulses the marker three times as work starts, then holds',
+      'false',
+    ],
   ],
 }

@@ -40,7 +40,7 @@ export const doc: ComponentDoc = {
     ],
     [
       'labels',
-      'range, refresh and refreshNow: the names of the selects and the button',
+      'range, refresh and refreshNow: the names of the selects and the button; rangeOption and intervalOption name the built-in options, as koLabels does',
       'English',
     ],
     ['size', 'small | default | large', 'surrounding size'],

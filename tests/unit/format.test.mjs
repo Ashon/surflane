@@ -23,7 +23,10 @@ test('a missing value reads as missing, and zero is a value', () => {
 
 test('signed values mark gains and losses, and zero stays unsigned', () => {
   assert.equal(formatPercent(0.05, { signed: true, locale: 'en-US' }), '+5%')
-  assert.equal(formatPercent(-0.05, { signed: true, locale: 'en-US' }), '-5%')
+  assert.equal(
+    formatPercent(-0.05, { signed: true, locale: 'en-US' }),
+    '\u22125%',
+  )
   assert.equal(formatNumber(0, { signed: true, locale: 'en-US' }), '0')
 })
 

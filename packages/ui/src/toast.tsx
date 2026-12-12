@@ -61,9 +61,10 @@ const Close = function Close({
 }: React.ComponentPropsWithoutRef<typeof BaseToast.Close> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<{ close: string }>('toast')
   return (
     <BaseToast.Close
-      aria-label='Dismiss notification'
+      aria-label={labels.close ?? 'Dismiss notification'}
       aria-hidden={false}
       data-variant='ghost'
       data-size='icon-small'
@@ -317,14 +318,23 @@ const step = (value: unknown, type: string, timeout?: number) =>
  * needs separate notifications. */
 export function createToaster(): ToastHelper {
   const manager = BaseToast.createToastManager()
+  // An error, or a toast that offers an action such as Undo, stays until it is
+  // dismissed: nobody should have to read or reach it against a timer (WCAG 2.2.1).
+  // Its own timeout still wins.
   const add =
     (type?: string, timeout?: number) =>
-    (title: React.ReactNode, options: ToastOptions = {}) =>
-      manager.add({
-        ...(timeout === undefined ? {} : { timeout }),
+    (title: React.ReactNode, options: ToastOptions = {}) => {
+      const stays =
+        type === 'error' ||
+        options.action !== undefined ||
+        options.actionProps !== undefined
+      const fixed = timeout ?? (stays ? 0 : undefined)
+      return manager.add({
+        ...(fixed === undefined ? {} : { timeout: fixed }),
         ...settle(options, type),
         title,
       })
+    }
   return Object.assign(add(), {
     info: add('info'),
     success: add('success'),

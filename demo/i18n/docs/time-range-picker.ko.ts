@@ -16,7 +16,8 @@ export const doc: DocKo = {
       '새로 고침 사이의 ms, 0은 끔. 빼면 간격 Select가 없습니다',
     onRefresh:
       '버튼과, 페이지가 보이는 동안 매 간격마다 실행됩니다. 빼면 버튼이 없습니다',
-    labels: 'range, refresh, refreshNow: Select와 버튼의 이름',
+    labels:
+      'range, refresh, refreshNow: Select와 버튼의 이름. rangeOption과 intervalOption은 기본 선택지의 이름을 짓습니다. koLabels가 그렇게 합니다',
     size: 'small | default | large',
   },
 }

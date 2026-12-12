@@ -74,6 +74,8 @@
   /* Labels wrap; an icon button stays square. */
   .surf-filter-bar-actions > .surf-button:where(:not([data-size^='icon'])) {
     height: auto;
-    padding-block: var(--surf-space-2);
+    /* One line of label lands on the control height, as the fields beside it do;
+       a wrapped label still grows. */
+    padding-block: calc((var(--surf-control-height) - 1lh - 2px) / 2);
   }
 }

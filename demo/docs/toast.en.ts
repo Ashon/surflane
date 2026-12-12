@@ -61,7 +61,7 @@ await toast.promise(deploy(), {
     ],
     [
       'toast.success / error / warning / info / loading',
-      'success, danger, caution, info and progress tones; loading stays until updated',
+      'success, danger, caution, info and progress tones; loading stays until updated, and error, or any toast with an action, until dismissed',
       '—',
     ],
     [

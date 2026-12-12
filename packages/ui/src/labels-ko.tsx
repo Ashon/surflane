@@ -7,6 +7,15 @@ import {
 } from './labels.js'
 
 const kilo = 1024
+// A span in its largest whole unit: 15분, 1시간, 7일.
+const span = (ms: number) =>
+  ms % 86_400_000 === 0
+    ? `${ms / 86_400_000}일`
+    : ms % 3_600_000 === 0
+      ? `${ms / 3_600_000}시간`
+      : ms % 60_000 === 0
+        ? `${ms / 60_000}분`
+        : `${ms / 1000}초`
 /** Korean labels for every group. Modifier key names stay English, as Korean
  * keyboards print them. */
 export const koLabels: SurflaneLabels = {
@@ -17,6 +26,7 @@ export const koLabels: SurflaneLabels = {
     skip: '본문으로 건너뛰기',
     closeMenu: '메뉴 닫기',
   },
+  autocomplete: { trigger: '제안 보기', clear: '입력 지우기' },
   banner: { dismiss: '닫기' },
   chart: {
     missing: '없음',
@@ -57,6 +67,7 @@ export const koLabels: SurflaneLabels = {
     group: '그룹',
     quadrant: '사분면',
   },
+  combobox: { trigger: '옵션 보기', clear: '선택 지우기' },
   codeBlock: {
     label: '코드',
     copy: '코드 복사',
@@ -137,6 +148,7 @@ export const koLabels: SurflaneLabels = {
     copied: '복사함',
     copyError: '복사할 수 없음',
   },
+  numberField: { increment: '값 늘리기', decrement: '값 줄이기' },
   pagination: {
     label: '페이지 탐색',
     previous: '이전 페이지',
@@ -159,6 +171,8 @@ export const koLabels: SurflaneLabels = {
     range: '시간 범위',
     refresh: '새로 고침 간격',
     refreshNow: '지금 새로 고침',
+    rangeOption: (ms) => `최근 ${span(ms)}`,
+    intervalOption: (ms) => (ms === 0 ? '끔' : `${span(ms)}마다`),
   },
   toast: { region: '알림', close: '알림 닫기' },
   tree: {

@@ -19,7 +19,7 @@ export const doc: DocKo = {
     'toast(title, options)':
       '중립 토스트를 띄우고 ID를 돌려줍니다. options: description, timeout, priority, id, action {label, onClick}, actionProps, data',
     'toast.success / error / warning / info / loading':
-      'success, danger, caution, info, progress 톤. loading은 업데이트할 때까지 남습니다',
+      'success, danger, caution, info, progress 톤. loading은 업데이트할 때까지, error와 액션이 있는 토스트는 닫을 때까지 남습니다',
     'toast.promise / update / dismiss':
       'loading → success | error (문자열, 옵션, 함수 단계); 토스트 변경; 하나 또는 전부 닫기',
     'Toaster.limit / timeout / label / closeLabel / layout / swipeDirection':

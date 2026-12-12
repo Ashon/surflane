@@ -3,7 +3,9 @@ import { components, itemHref, patterns } from '../demo/catalog'
 import { waitForCatalogReady } from './catalog-ready'
 
 // Under prefers-reduced-motion every component transition and animation is off
-// (the motion foundation's rule), on every page that shows components.
+// (the motion foundation's rule), on every page that shows components. The one
+// exception is the opacity pulse that says work is under way (Spinner, an
+// indeterminate Progress): it changes opacity only, so nothing moves.
 test.use({ reducedMotion: 'reduce' })
 
 const routes = [
@@ -24,6 +26,7 @@ for (const route of routes)
             .some((value) => parseFloat(value) > 0)
           const animation =
             style.animationName !== 'none' &&
+            style.animationName !== 'surf-progress-pulse' &&
             parseFloat(style.animationDuration) > 0
           if (transitions || animation)
             found.add(

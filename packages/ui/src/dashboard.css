@@ -25,6 +25,7 @@
     );
     gap: var(--surf-dashboard-gap);
     min-inline-size: 0;
+    container-type: inline-size;
   }
   /* columns caps the count: a column is never narrower than its share of that many. */
   .surf-dashboard[data-columns] {
@@ -205,7 +206,27 @@
     min-inline-size: 0;
     min-block-size: 0;
   }
-  /* A phone shows one panel a row, whatever it spans. */
+  /* A span never asks for more columns than fit, so the panels after it keep their
+     width. The thresholds are three and two 20rem columns with the widest gutter;
+     container conditions can't read tokens. A columns cap of two or one caps the
+     spans the same way. A phone shows one panel a row, whatever it spans. */
+  :where(.surf-dashboard[data-columns='2'])
+    > .surf-dashboard-panel[data-span='3'] {
+    grid-column: span 2;
+  }
+  :where(.surf-dashboard[data-columns='1']) > .surf-dashboard-panel[data-span] {
+    grid-column: auto;
+  }
+  @container (width < 63rem) {
+    .surf-dashboard-panel[data-span='3'] {
+      grid-column: span 2;
+    }
+  }
+  @container (width < 41.5rem) {
+    .surf-dashboard-panel[data-span] {
+      grid-column: auto;
+    }
+  }
   @media (max-width: 760px) {
     .surf-dashboard-panel[data-span] {
       grid-column: auto;

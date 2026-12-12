@@ -388,6 +388,33 @@ test('the shell keeps and remembers its sidebar state, with a shortcut and rail 
   )
   // The shortcut toggles from anywhere but a text field.
   await page.locator('body').click({ position: { x: 5, y: 5 } })
+  // Not while an input method composes, on a repeat, or once something nearer
+  // handled the key.
+  await page.evaluate(() => {
+    const press = (init: KeyboardEventInit) =>
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'b',
+          ctrlKey: true,
+          metaKey: true,
+          bubbles: true,
+          cancelable: true,
+          ...init,
+        }),
+      )
+    press({ isComposing: true })
+    press({ repeat: true })
+    const handled = new KeyboardEvent('keydown', {
+      key: 'b',
+      ctrlKey: true,
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    })
+    handled.preventDefault()
+    document.body.dispatchEvent(handled)
+  })
+  await expect(shell).toHaveAttribute('data-sidebar', 'expanded')
   await page.keyboard.press('ControlOrMeta+b')
   await expect(shell).toHaveAttribute('data-sidebar', 'collapsed')
   // On the rail, a link's name appears as a tooltip.

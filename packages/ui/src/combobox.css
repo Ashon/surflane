@@ -25,6 +25,7 @@
     max-width: calc(100vw - 24px);
     max-height: var(--available-height);
     overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--surf-space-1);
     border: 1px solid var(--surf-menu-border);
     border-radius: var(--surf-radius-md);
@@ -43,6 +44,7 @@
   .surf-combobox-popup .surf-combobox-list {
     max-height: min(280px, var(--available-height));
     overflow: auto;
+    overscroll-behavior: contain;
   }
   /* Select, Menu and Combobox items share one row: the control height. */
   /* An option is a row: 32px in compact density, on touch too. */

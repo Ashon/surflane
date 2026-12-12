@@ -310,10 +310,12 @@ test('a status dot takes its tone beside the words that name it; live pulses, at
     'caution',
     'neutral',
   ])
+  // Live pulses as the state begins and then holds, under five seconds.
   expect([working.animation, working.count]).toEqual([
     'surf-status-dot-pulse',
-    'infinite',
+    '3',
   ])
+  expect(working.seconds * 3).toBeLessThan(5)
   // Blinking past five seconds would need a control to stop it.
   expect([waiting.animation, waiting.count]).toEqual([
     'surf-status-dot-blink',

@@ -117,7 +117,7 @@
     background: var(--surf-status-progress-mark);
   }
   .surf-avatar-status[data-live] {
-    animation: surf-progress-pulse var(--surf-motion-pulse) ease-in-out infinite;
+    animation: surf-progress-pulse var(--surf-motion-pulse) ease-in-out 3;
   }
   @media (prefers-reduced-motion: reduce) {
     .surf-avatar-status[data-live] {
@@ -126,7 +126,8 @@
   }
   /* Forced colors drop the fill, so the marker keeps a system color. */
   @media (forced-colors: active) {
-    .surf-avatar-status {
+    .surf-avatar-status,
+    .surf-avatar-status[data-tone] {
       background: CanvasText;
     }
   }

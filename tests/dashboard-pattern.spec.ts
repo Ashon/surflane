@@ -310,3 +310,40 @@ test("a panel's toolbar follows its title, takes the next line when the panel is
   )
   expect(Math.abs(narrow.toolbar.x - narrow.title.x)).toBeLessThanOrEqual(1)
 })
+
+test('a span steps down when its dashboard is narrower than the columns it asks for', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto('/patterns/dashboard')
+  await waitForCatalogReady(page)
+  // A dashboard beside an open sidebar, or in a split pane: narrower than three
+  // columns although the window is wide.
+  const widths = await page.evaluate(async () => {
+    const host = document.createElement('div')
+    document.body.append(host)
+    const result: Record<number, number[]> = {}
+    for (const width of [560, 700, 900]) {
+      host.style.inlineSize = `${width}px`
+      host.innerHTML = `<div class="surf-dashboard" data-columns="3" style="--surf-dashboard-columns: 3">
+        ${['3', '2', '1', '1']
+          .map(
+            (span) =>
+              `<section class="surf-dashboard-panel" data-span="${span}"><div>panel</div></section>`,
+          )
+          .join('')}
+      </div>`
+      await new Promise(requestAnimationFrame)
+      result[width] = [...host.querySelectorAll('.surf-dashboard-panel')].map(
+        (panel) => panel.getBoundingClientRect().width,
+      )
+    }
+    host.remove()
+    return result
+  })
+  for (const [width, panels] of Object.entries(widths))
+    for (const panel of panels)
+      expect(panel, `${width}px dashboard`).toBeGreaterThanOrEqual(
+        Math.min(320, Number(width)) - 1,
+      )
+})

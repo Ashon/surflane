@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import { Icon } from './icon.js'
+import { useLabels } from './label-context.js'
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { OwnPortal, defined, part, scopedPortal, skin } from './parts.js'
 import { useResetValue } from './form-state.js'
@@ -57,6 +58,8 @@ const ComboContent = function ComboContent({
     </OwnPortal>
   )
 }
+/** The names of Combobox's icon buttons. */
+export type ComboboxLabels = { trigger: string; clear: string }
 const ComboTrigger = function ComboTrigger({
   children,
   className,
@@ -65,9 +68,10 @@ const ComboTrigger = function ComboTrigger({
 }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Trigger> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<ComboboxLabels>('combobox')
   return (
     <BaseCombobox.Trigger
-      aria-label='Show options'
+      aria-label={labels.trigger ?? 'Show options'}
       {...props}
       ref={ref}
       className={skin('surf-combobox-action', className)}
@@ -84,9 +88,10 @@ const ComboClear = function ComboClear({
 }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Clear> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<ComboboxLabels>('combobox')
   return (
     <BaseCombobox.Clear
-      aria-label='Clear selection'
+      aria-label={labels.clear ?? 'Clear selection'}
       {...props}
       ref={ref}
       className={skin('surf-combobox-action', className)}

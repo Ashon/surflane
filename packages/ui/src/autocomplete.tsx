@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import { Icon } from './icon.js'
+import { useLabels } from './label-context.js'
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { Combobox } from './combobox.js'
 import { part, scopedPortal, skin } from './parts.js'
@@ -38,6 +39,8 @@ const AutocompleteRoot: typeof BaseAutocomplete.Root =
       </BaseAutocomplete.Root>
     )
   }
+/** The names of Autocomplete's icon buttons. */
+export type AutocompleteLabels = { trigger: string; clear: string }
 const AutoTrigger = function AutoTrigger({
   className,
   children,
@@ -46,9 +49,10 @@ const AutoTrigger = function AutoTrigger({
 }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Trigger> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<AutocompleteLabels>('autocomplete')
   return (
     <BaseAutocomplete.Trigger
-      aria-label='Show suggestions'
+      aria-label={labels.trigger ?? 'Show suggestions'}
       {...props}
       ref={ref}
       className={skin('surf-combobox-action', className)}
@@ -63,7 +67,14 @@ const AutoClear = function AutoClear({
 }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Clear> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
-  return <Combobox.Clear aria-label='Clear input' {...props} ref={ref} />
+  const labels = useLabels<AutocompleteLabels>('autocomplete')
+  return (
+    <Combobox.Clear
+      aria-label={labels.clear ?? 'Clear input'}
+      {...props}
+      ref={ref}
+    />
+  )
 }
 export const Autocomplete = {
   ...BaseAutocomplete,

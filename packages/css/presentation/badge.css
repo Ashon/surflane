@@ -77,10 +77,11 @@
   .surf-status-dot[data-tone='progress'] {
     background: var(--surf-status-progress-mark);
   }
-  /* Live pulses while the state is under way, as an avatar's marker does. */
+  /* Live pulses three times as the state begins, as an avatar's marker does, then
+     holds: a list of running jobs doesn't flicker beside the text people read,
+     and nothing moves past five seconds without a way to stop it (WCAG 2.2.2). */
   .surf-status-dot[data-live] {
-    animation: surf-status-dot-pulse var(--surf-motion-pulse) ease-in-out
-      infinite;
+    animation: surf-status-dot-pulse var(--surf-motion-pulse) ease-in-out 3;
   }
   /* Attention blinks three times as the state arrives, such as waiting for an
      answer, then holds still: blinking past five seconds would need a way to stop
@@ -106,7 +107,8 @@
   /* Forced colors drop the fill, so the dot keeps a system color; the words
      nearby, or its label, tell the states apart. */
   @media (forced-colors: active) {
-    .surf-status-dot {
+    .surf-status-dot,
+    .surf-status-dot[data-tone] {
       background: CanvasText;
     }
   }

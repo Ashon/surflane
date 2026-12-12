@@ -35,6 +35,12 @@ export type TimeRangePickerLabels = {
   refresh: string
   /** The button that refreshes now. */
   refreshNow: string
+  /** Names a default span, such as "Last hour" for 3,600,000. Used only for the
+   * built-in options; ranges you pass keep their own labels. */
+  rangeOption?: (ms: number) => string
+  /** Names a default refresh interval, 0 being off. Used only for the built-in
+   * options. */
+  intervalOption?: (ms: number) => string
 }
 const pickerLabels: TimeRangePickerLabels = {
   range: 'Time range',
@@ -69,10 +75,10 @@ export const TimeRangePicker = function TimeRangePicker({
   label,
   range,
   onRangeChange,
-  ranges = timeRangeOptions,
+  ranges: ownRanges,
   refreshInterval,
   onRefreshIntervalChange,
-  refreshIntervals: intervals = refreshIntervalOptions,
+  refreshIntervals: ownIntervals,
   onRefresh,
   labels,
   size,
@@ -82,6 +88,18 @@ export const TimeRangePicker = function TimeRangePicker({
 }: TimeRangePickerProps & { ref?: React.Ref<HTMLDivElement> }) {
   const provided = useLabels<TimeRangePickerLabels>('timeRangePicker')
   const text = { ...pickerLabels, ...provided, ...labels }
+  const ranges =
+    ownRanges ??
+    timeRangeOptions.map((option) => ({
+      ...option,
+      label: text.rangeOption?.(option.value) ?? option.label,
+    }))
+  const intervals =
+    ownIntervals ??
+    refreshIntervalOptions.map((option) => ({
+      ...option,
+      label: text.intervalOption?.(option.value) ?? option.label,
+    }))
   const refresh = React.useRef(onRefresh)
   refresh.current = onRefresh
   // The interval pauses while the page is hidden, and refreshes once it shows again.

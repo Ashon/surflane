@@ -87,6 +87,7 @@
   .surf-menu {
     max-height: min(360px, var(--available-height));
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--surf-scrollbar-thumb) transparent;
   }

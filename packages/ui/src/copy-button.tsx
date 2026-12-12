@@ -2,7 +2,7 @@
 import * as React from 'react'
 import { Icon } from './icon.js'
 import { skin } from './parts.js'
-import { Button } from './button.js'
+import { ButtonBase as Button } from './button.js'
 import { Tooltip } from './tooltip.js'
 import { useLabels } from './label-context.js'
 

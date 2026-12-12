@@ -47,12 +47,17 @@ function format(
   }: NumberFormatOptions,
 ) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return missing
-  return formatter(locale, {
+  const parts = formatter(locale, {
     ...base,
     ...(compact ? { notation: 'compact' as const } : {}),
     ...(signed ? { signDisplay: 'exceptZero' as const } : {}),
     ...digits(precision),
-  }).format(value)
+  }).formatToParts(value)
+  // Intl writes a hyphen-minus; the minus sign is as wide as + in tabular figures,
+  // so signed columns line up.
+  return parts
+    .map((part) => (part.type === 'minusSign' ? '\u2212' : part.value))
+    .join('')
 }
 
 /** A plain number: 1,234.5. */

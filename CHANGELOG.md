@@ -2,6 +2,32 @@
 
 `@surflane/design-tokens`, `@surflane/css` and `@surflane/ui` are released together with the same version. During 0.x, a minor version may change public API or visual contracts; patch versions do not.
 
+## Unreleased
+
+### Changed
+
+- **API.** A `Button` or `LinkButton` of an icon size (`icon`, `icon-small`, `icon-large`) requires `aria-label` or `aria-labelledby` in its type, as `Table.Container`'s `label` and a chart's `title` already do: an icon says nothing to assistive technology, and nothing else caught an unnamed one outside the catalog. A size held in a `ButtonSize` variable requires one too, since it may be an icon size. Parts that name their own button, such as `CopyButton` and AppShell's toggles, are unchanged. To migrate, name each icon button by its action, such as `aria-label='Refresh'`.
+- **Behavior.** `toast.error()`, and any toast with an `action` or `actionProps`, stays until it is dismissed, as `loading` does. Nobody should have to read a failure, or reach Undo, against a five-second timer (WCAG 2.2.1); the catalog's own Undo toast had to set `timeout: 0` by hand. A toast's own `timeout` still wins.
+- **Visual.** `StatusDot live` and `Avatar.Status live` pulse three times as the state begins, then hold, as `attention` already did. A list of running jobs no longer flickers beside the text people read, and nothing moves past five seconds without a way to stop it (WCAG 2.2.2).
+- Formatted numbers write a minus sign (U+2212) instead of a hyphen-minus, as `signed` always promised: it is as wide as `+` in tabular figures, so signed columns line up. Code that parses formatted text back, which the Content foundation already rules out, would need to accept it.
+- Under reduced motion, a Spinner and an indeterminate Progress breathe in place, an opacity change, instead of stopping. A stopped spinner read as a frozen screen, and an indeterminate bar held at 40% read as 40% done. The bar fills its track while it breathes.
+
+### Fixed
+
+- A control that takes focus inside a scrolled `Table.Container` with `stickyHeader` or `stickyColumn` is scrolled clear of the sticky parts. Shift+Tab back up a scrolled table left the focused button, and its ring, fully under the sticky header (WCAG 2.4.11). The container measures the sticky header's height and the sticky column's width into `scroll-padding`.
+- A `Dashboard.Panel` span asks for no more columns than its dashboard fits. Spans stepped down only below a 760px window, so a span of 3 in a dashboard narrower than three columns, beside an open sidebar or in a split pane, squeezed the next panel to a few pixels. The dashboard is now a size container: a span of 3 becomes 2 below three columns, and every span 1 below two. A `columns` cap of 2 or 1 caps spans the same way.
+- In forced colors, a toned `StatusDot` and `Avatar.Status` show as `CanvasText`. The tone rules outranked the forced-colors rule, so a progress or caution dot disappeared.
+- Menus, Combobox and Autocomplete lists and Popovers keep a scroll inside them: reaching the end no longer scrolls the page behind.
+- A `FilterBar` action button is as tall as the fields beside it, 36px at the default size; it was 38px. A wrapped label still grows.
+- `koLabels` names every built-in control. Combobox's and Autocomplete's trigger and clear buttons, NumberField's step buttons and a composed `Toast.Close` had English names outside any labels group, so Korean screen-reader users heard English on the most common form parts. They read the new `combobox`, `autocomplete` and `numberField` groups and the `toast` group. `TimeRangePicker`'s built-in spans and intervals take names from `rangeOption` and `intervalOption` in its group, which `koLabels` fills ("최근 1시간", "1분마다"); options you pass keep their own labels.
+- AppShell's sidebar shortcut ignores a key pressed while an input method composes, a held key's repeats and a key something nearer already handled. A Korean user composing in an editor could toggle the sidebar.
+- A ScatterChart point's hit target is 24px across, from 20px (WCAG 2.5.8).
+
+### Documentation
+
+- The Collections guide said to show "0 or a dash" for a missing value, against the Content foundation's rule. It now says to show the formatters' dash, never 0: zero is a value, and missing is not.
+- Table's keyboard notes say to announce a new sort order in a status region, since screen readers don't reliably speak a change of `aria-sort`. The Async job pattern renders its run status region before the first run, so the first status is announced.
+
 ## 0.26.0
 
 ### Changed

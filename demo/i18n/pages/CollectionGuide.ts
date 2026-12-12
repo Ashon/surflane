@@ -59,7 +59,7 @@ const en = {
     ],
     [
       'Missing values',
-      'Keep the part and show 0 or a dash, so the parts after it stay in place.',
+      "Keep the part and show the formatters' dash (—), never 0: zero is a value, and missing is not. The parts after it stay in place.",
     ],
     [
       'Details',
@@ -239,7 +239,7 @@ export const text: Record<Locale, typeof en> = {
       ],
       [
         '빈 값',
-        '부분을 빼지 말고 0이나 대시를 보이세요. 그래야 뒤의 부분이 제자리를 지킵니다.',
+        '부분을 빼지 말고 서식 함수의 대시(—)를 보이세요. 0은 값이고 빈 값은 값이 아니므로 0을 쓰지 않습니다. 그래야 뒤의 부분이 제자리를 지킵니다.',
       ],
       [
         '상세',

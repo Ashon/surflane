@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import { Icon } from './icon.js'
+import { useLabels } from './label-context.js'
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { part, skin } from './parts.js'
 import { useRootRef, useResetValue } from './form-state.js'
@@ -37,6 +38,8 @@ const NumberRoot = function NumberRoot({
     />
   )
 }
+/** The names of NumberField's step buttons. */
+export type NumberFieldLabels = { increment: string; decrement: string }
 const NumberIncrement = function NumberIncrement({
   className,
   children,
@@ -45,9 +48,10 @@ const NumberIncrement = function NumberIncrement({
 }: React.ComponentPropsWithoutRef<typeof BaseNumberField.Increment> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<NumberFieldLabels>('numberField')
   return (
     <BaseNumberField.Increment
-      aria-label='Increase value'
+      aria-label={labels.increment ?? 'Increase value'}
       {...props}
       ref={ref}
       className={skin('surf-number-step', className)}
@@ -64,9 +68,10 @@ const NumberDecrement = function NumberDecrement({
 }: React.ComponentPropsWithoutRef<typeof BaseNumberField.Decrement> & {
   ref?: React.Ref<HTMLButtonElement>
 }) {
+  const labels = useLabels<NumberFieldLabels>('numberField')
   return (
     <BaseNumberField.Decrement
-      aria-label='Decrease value'
+      aria-label={labels.decrement ?? 'Decrease value'}
       {...props}
       ref={ref}
       className={skin('surf-number-step', className)}

@@ -254,3 +254,46 @@ for (const works of [true, false])
       )
     await expect(button).toBeFocused()
   })
+
+test('a control focused in a scrolled sticky table is never covered by the sticky header or column', async ({
+  page,
+}) => {
+  await open(page)
+  const viewport = page
+    .locator('#guidelines')
+    .getByRole('region', { name: 'Service inventory, scrollable' })
+  // Rows of a real console table carry controls; give the first rows one each.
+  await viewport.evaluate((element) => {
+    const rows = element.querySelectorAll('tbody tr')
+    for (const [index, row] of [...rows].slice(0, 4).entries()) {
+      const button = document.createElement('button')
+      button.textContent = `Act ${index + 1}`
+      button.className = 'sticky-probe'
+      row.cells[2].append(button)
+    }
+  })
+  const covered = async () =>
+    page.evaluate(() => {
+      const focused = document.activeElement as HTMLElement
+      const box = focused.getBoundingClientRect()
+      const points = [
+        [box.left + 2, box.top + 2],
+        [box.right - 2, box.top + 2],
+        [box.left + box.width / 2, box.top + box.height / 2],
+      ]
+      return points.some(([x, y]) => {
+        const hit = document.elementFromPoint(x, y)
+        return !hit || (hit !== focused && !focused.contains(hit))
+      })
+    })
+  await page.locator('.sticky-probe').last().focus()
+  await viewport.evaluate((element) => {
+    element.scrollTop = 120
+    element.scrollLeft = 200
+  })
+  for (const name of ['Act 3', 'Act 2', 'Act 1']) {
+    await page.keyboard.press('Shift+Tab')
+    await expect(page.getByRole('button', { name, exact: true })).toBeFocused()
+    expect(await covered(), name).toBe(false)
+  }
+})

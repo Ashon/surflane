@@ -1,6 +1,6 @@
 'use client'
 import * as React from 'react'
-import { Button, type ButtonProps } from './button.js'
+import { ButtonBase as Button, type ButtonBaseProps } from './button.js'
 import { Icon } from './icon.js'
 import { useLabels } from './label-context.js'
 import { skin } from './parts.js'
@@ -29,7 +29,7 @@ export function useNarrowerThan(width: number | undefined) {
     () => false,
   )
 }
-export type AppShellMenuTriggerProps = Omit<ButtonProps, 'children'> & {
+export type AppShellMenuTriggerProps = Omit<ButtonBaseProps, 'children'> & {
   /** The button's name. Say what it opens. */
   label?: string
   children?: React.ReactNode

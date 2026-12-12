@@ -12,6 +12,7 @@ import {
   StatusBadge,
   type StatusTone,
   Toggle,
+  VisuallyHidden,
 } from '@surflane/ui'
 import { CatalogCodeBlock as CodeBlock } from './CatalogCodeBlock'
 import { useLocale } from './i18n'
@@ -260,6 +261,11 @@ export function AsyncJobExample() {
           </>
         )}
       </Inline>
+      {/* The status region is there before the first run, so its first words are
+          a change it announces. */}
+      <VisuallyHidden role='status' aria-label={t.runStatusLabel}>
+        {run ? phaseLabels[run.phase] : ''}
+      </VisuallyHidden>
       {run && (
         <Stack gap={5} role='region' aria-label={t.runDetailsLabel}>
           <h3 ref={result} tabIndex={-1}>
@@ -268,7 +274,7 @@ export function AsyncJobExample() {
           <Text color='secondary'>
             {run.id} / {run.target}
           </Text>
-          <div role='status' aria-label={t.runStatusLabel}>
+          <div>
             <StatusBadge tone={tones[run.phase]}>
               {phaseLabels[run.phase]}
             </StatusBadge>

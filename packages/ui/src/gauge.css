@@ -38,11 +38,14 @@
     height: inherit;
     animation: surf-progress-pulse var(--surf-motion-pulse) ease-in-out infinite;
   }
+  /* Reduced motion keeps a bar of unknown length from reading as a value: it fills
+     the track and breathes in place, an opacity change and no movement. */
   @media (prefers-reduced-motion: reduce) {
-    .surf-gauge-indicator,
-    .surf-gauge-indicator[data-indeterminate] {
-      animation: none;
+    .surf-gauge-indicator {
       transition: none;
+    }
+    .surf-gauge-indicator[data-indeterminate] {
+      width: 100%;
     }
   }
   @media (forced-colors: active) {

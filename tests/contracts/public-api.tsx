@@ -69,7 +69,12 @@ const sizes: ButtonSize[] = [
 // @ts-expect-error variant='default' is now primary
 ;<Button variant='default' />
 variants.forEach((variant) => <DirectButton variant={variant} />)
-sizes.forEach((size) => <Button size={size} />)
+sizes.forEach((size) => <Button size={size} aria-label='Refresh' />)
+// A button of an icon size shows only its icon, so it takes a name.
+// @ts-expect-error an icon button needs aria-label or aria-labelledby
+;<Button size='icon' />
+;<Button size='icon-small' aria-labelledby='refresh-label' />
+;<Button size='small'>Refresh</Button>
 // Text a component shows or names can be replaced, typed per component.
 const labels:
   | [

@@ -25,9 +25,12 @@
       transform: rotate(360deg);
     }
   }
+  /* Reduced motion stops the turn, not the sign of work: the ring breathes in
+     place, an opacity change and no movement. */
   @media (prefers-reduced-motion: reduce) {
     .surf-spinner > svg {
-      animation: none;
+      animation: surf-progress-pulse var(--surf-motion-pulse) ease-in-out
+        infinite;
       transition: none;
     }
   }

@@ -105,21 +105,25 @@ test('Feedback pages pass accessibility, narrow view, dark theme and reduced mot
       ).toBeTruthy()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     }
-    for (const selector of [
-      '.surf-spinner > svg',
-      '.surf-skeleton',
-      '.surf-gauge-indicator',
+    // Nothing moves: a skeleton and a determinate bar hold still, and work under
+    // way only breathes, an opacity change.
+    for (const [selector, animation] of [
+      ['.surf-spinner > svg', 'surf-progress-pulse'],
+      ['.surf-skeleton', 'none'],
+      ['.surf-gauge-indicator:not([data-indeterminate])', 'none'],
+      ['.surf-gauge-indicator[data-indeterminate]', 'surf-progress-pulse'],
     ]) {
       const el = page.locator(selector).first()
       if (await el.count())
         expect(
           await el.evaluate((e) => getComputedStyle(e).animationName),
-        ).toBe('none')
+          selector,
+        ).toBe(animation)
     }
   }
 })
 
-test('Unknown progress stops pulsing with reduced motion and remains visible in forced colors', async ({
+test('Unknown progress fills its track and only breathes with reduced motion, and remains visible in forced colors', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' })
@@ -127,9 +131,17 @@ test('Unknown progress stops pulsing with reduced motion and remains visible in 
   await waitForCatalogReady(page)
   await page.getByRole('button', { name: 'Wait for worker' }).click()
   const indicator = page.locator('.surf-gauge-indicator')
+  // It breathes in place across the whole track, so it never reads as a value.
   expect(
     await indicator.evaluate((e) => getComputedStyle(e).animationName),
-  ).toBe('none')
+  ).toBe('surf-progress-pulse')
+  expect(
+    await indicator.evaluate(
+      (e) =>
+        e.getBoundingClientRect().width ===
+        e.parentElement!.getBoundingClientRect().width,
+    ),
+  ).toBe(true)
   const colors = await indicator.evaluate((e) => ({
     fill: getComputedStyle(e).backgroundColor,
     track: getComputedStyle(e.parentElement!).backgroundColor,

@@ -12,7 +12,7 @@ test('number helpers share locale, sign, precision and missing rules', () => {
   expect(formatNumber(1234.5, { locale: 'en-US' })).toBe('1,234.5')
   expect(formatNumber(0, { locale: 'en-US', signed: true })).toBe('0')
   expect(formatNumber(12, { locale: 'en-US', signed: true })).toBe('+12')
-  expect(formatNumber(-12, { locale: 'en-US', signed: true })).toBe('-12')
+  expect(formatNumber(-12, { locale: 'en-US', signed: true })).toBe('\u221212')
   expect(formatNumber(1_250_000, { locale: 'en-US', compact: true })).toBe(
     '1.3M',
   )
@@ -27,7 +27,7 @@ test('number helpers share locale, sign, precision and missing rules', () => {
   expect(formatPercent(0.0321, { locale: 'en-US' })).toBe('3.2%')
   expect(formatPercent(0.0321, { locale: 'en-US', signed: true })).toBe('+3.2%')
   expect(formatPercent(-0.005, { locale: 'en-US', precision: 2 })).toBe(
-    '-0.50%',
+    '\u22120.50%',
   )
 })
 
@@ -389,12 +389,12 @@ test('DivergingBar grows a signed value from a center line on a shared scale', a
   expect(top.color).toBe(await colorOf(page, '--surf-trend-up-fg'))
   const banks = await measure('Banks, +1.1%p against the market')
   expect(banks.end - banks.start).toBeCloseTo((1.1 / 4.2) * 0.5, 2)
-  const autos = await measure('Autos, -0.6%p against the market')
+  const autos = await measure('Autos, \u22120.6%p against the market')
   expect(autos.end).toBeCloseTo(0.5, 2)
   expect(autos.start).toBeCloseTo(0.5 - (0.6 / 4.2) * 0.5, 2)
   expect(autos.color).toBe(await colorOf(page, '--surf-trend-down-fg'))
   // A neutral trend draws both ways in the brand mark.
-  const bonds = await measure('Bonds, -3.2%p against target')
+  const bonds = await measure('Bonds, \u22123.2%p against target')
   expect(bonds.color).toBe(await colorOf(page, '--surf-brand-mark'))
   // Right to left, a rise grows toward the left from the same center.
   await page.evaluate(() => (document.documentElement.dir = 'rtl'))
@@ -415,9 +415,9 @@ test('a diverging BarList ranks signed values from one center line', async ({
   await expect(rows).toHaveText([
     /Semiconductors\s*\+4\.2%p/,
     /Banks\s*\+1\.1%p/,
-    /Autos\s*-0\.6%p/,
-    /Chemicals\s*-2\.8%p/,
-    /Retail\s*-3\.5%p/,
+    /Autos\s*\u22120\.6%p/,
+    /Chemicals\s*\u22122\.8%p/,
+    /Retail\s*\u22123\.5%p/,
   ])
   const tracks = await rows.evaluateAll((items) =>
     items.map((item) => {

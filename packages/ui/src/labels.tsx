@@ -1,7 +1,9 @@
 'use client'
 import * as React from 'react'
 import { LabelsContext, type LabelGroups } from './label-context.js'
+import type { AutocompleteLabels } from './autocomplete.js'
 import type { ChartLabels } from './chart.js'
+import type { ComboboxLabels } from './combobox.js'
 import type { ScatterChartLabels } from './scatter-chart.js'
 import type { CodeBlockLabels } from './code.js'
 import type { CopyButtonLabels } from './copy-button.js'
@@ -11,6 +13,7 @@ import type { DescriptionListLabels } from './description-list.js'
 import type { FileUploadLabels } from './file-upload.js'
 import type { KbdLabels } from './kbd.js'
 import type { MarkdownLabels } from './markdown.js'
+import type { NumberFieldLabels } from './number-field.js'
 import type { PaginationLabels } from './pagination.js'
 import type { SelectMultipleLabels } from './select.js'
 import type { ThemeSwitchLabels } from './theme-switch.js'
@@ -29,8 +32,12 @@ export type SurflaneLabels = {
     skip: string
     closeMenu: string
   }
+  /** Autocomplete's trigger and clear buttons. */
+  autocomplete: AutocompleteLabels
   banner: { dismiss: string }
   chart: ChartLabels
+  /** Combobox's trigger and clear buttons. */
+  combobox: ComboboxLabels
   /** CodeBlock's scroll region name and copy action. */
   codeBlock: CodeBlockLabels & { label: string }
   copyButton: CopyButtonLabels
@@ -42,6 +49,8 @@ export type SurflaneLabels = {
   fileUpload: FileUploadLabels
   kbd: KbdLabels
   markdown: MarkdownLabels & { label: string }
+  /** NumberField's step buttons. */
+  numberField: NumberFieldLabels
   pagination: PaginationLabels & { label: string }
   /** Sheet and Drawer. */
   panel: { close: string; focusBoundary: string }
@@ -51,7 +60,8 @@ export type SurflaneLabels = {
   syntaxHighlighter: { label: string }
   themeSwitch: ThemeSwitchLabels
   timeRangePicker: TimeRangePickerLabels
-  /** Toaster's region and each toast's dismiss button. */
+  /** Toaster's region and each toast's dismiss button, a composed Toast.Close's
+   * too. */
   toast: { region: string; close: string }
   tree: TreeLabels
 }

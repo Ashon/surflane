@@ -513,11 +513,12 @@ export const ScatterChart = function ScatterChart({
                             shape.payload && setActiveId(shape.payload.id)
                           }
                         >
-                          {/* A touch target wider than the marker. */}
+                          {/* A touch target wider than the marker: 24px
+                              across, the WCAG 2.5.8 minimum. */}
                           <circle
                             cx={shape.cx}
                             cy={shape.cy}
-                            r={10}
+                            r={12}
                             fill='transparent'
                           />
                           <Marker
