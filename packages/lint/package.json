@@ -32,7 +32,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "surflane-lint": "./bin/surflane-lint.js"
+    "surflane-lint": "bin/surflane-lint.js"
   },
   "engines": {
     "node": ">=22"
