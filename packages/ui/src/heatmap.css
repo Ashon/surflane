@@ -72,6 +72,12 @@
     min-width: 0;
     overflow-x: auto;
   }
+  /* A browser that makes a scrolling frame a Tab stop, as Firefox does while the
+     cells overflow, shows the ring inside it. */
+  .surf-heatmap-frame:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+    outline-offset: calc(var(--surf-focus-ring-width) * -1);
+  }
   /* Cells keep a 2px seam of the page between them, so neighbors of one step stay
      two cells. */
   .surf-heatmap-table {

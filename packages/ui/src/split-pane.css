@@ -57,6 +57,12 @@
     overscroll-behavior: contain;
     container: surf-region / inline-size;
   }
+  /* A browser that makes a scrolling pane a Tab stop, as Firefox does while its
+     content overflows, shows the ring inside the pane. */
+  .surf-split-pane-pane:focus-visible {
+    outline: var(--surf-focus-ring-width) solid var(--surf-interaction-focus);
+    outline-offset: calc(var(--surf-focus-ring-width) * -1);
+  }
   .surf-split-pane-pane[data-sized] {
     grid-area: sized;
   }
